@@ -11,6 +11,7 @@ import shutil
 
 LECTURES = (
     ('lecture-02', 'Lecture 02 · Getting Started with Python'),
+    ('lecture-03', 'Lecture 03 · Control Structures and Logic'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
@@ -92,11 +93,12 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url):
     # The reading page has its own title. Start its notebook content at Contents.
     first_cell = notebook['cells'][0]
     if first_cell['cell_type'] == 'markdown':
-        marker = '\n---\n\n## Contents\n'
-        cover, separator, contents = ''.join(first_cell['source']).partition(marker)
-        if separator and cover.startswith('# *面向数据与计算的 Python 编程*'):
-            contents = re.sub(r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n<br>\n', '\n', contents)
-            first_cell['source'] = '## Contents\n' + contents
+        cover, separator, contents = ''.join(first_cell['source']).partition('\n---\n\n')
+        if (separator and cover.startswith('# *面向数据与计算的 Python 编程*')
+                and contents.startswith(('## Contents\n', '## Contents:\n'))):
+            first_cell['source'] = re.sub(
+                r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents,
+            )
 
     # Keep Lecture 24's published URLs and scope the other notebooks' explicit labels.
     replace_anchors(notebook, '' if slug == 'lecture-24-part-1' else f'{slug}-')

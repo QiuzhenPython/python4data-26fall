@@ -14,6 +14,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-02}})
 - [幻灯片放映]({{slides:lecture-02}})
 
+### Lecture 03 · Control Structures and Logic
+
+本讲介绍条件语句、循环、布尔逻辑，以及常见的迭代写法。
+
+- [阅读讲义](lectures/lecture-03.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-03}})
+- [幻灯片放映]({{slides:lecture-03}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

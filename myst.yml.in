@@ -8,6 +8,8 @@ project:
       children:
         - file: lectures/lecture-02.ipynb
           title: Lecture 02 · Getting Started with Python
+        - file: lectures/lecture-03.ipynb
+          title: Lecture 03 · Control Structures and Logic
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
