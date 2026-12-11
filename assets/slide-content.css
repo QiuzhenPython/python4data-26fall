@@ -1,0 +1,206 @@
+/* Course typography and cell styling for RISE Lite presentations. */
+.rise-lite-overlay {
+  --jp-content-font-family: Arial, sans-serif;
+  --jp-content-font-size1: 16px;
+  --jp-content-line-height: 1.5;
+  --jp-code-font-family: "Fira Code", Consolas, monospace;
+  --jp-code-font-size: 20px;
+  --jp-code-line-height: 1.4;
+  --course-code-background: #f6f8fa;
+  --course-inline-code-background: #e6e6e6;
+}
+
+body[data-jp-theme-light="false"] .rise-lite-overlay,
+.rise-lite-overlay.rise-lite-dark {
+  --course-code-background: #24292f;
+  --course-inline-code-background: #363636;
+}
+
+.rise-lite-overlay {
+  background-color: var(--jp-layout-color0);
+}
+
+.rise-lite-overlay .reveal {
+  color: var(--jp-content-font-color1);
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon {
+  font: 16px/1.5 var(--jp-content-font-family);
+  color: var(--jp-content-font-color1);
+  text-align: start;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--jp-content-font-family);
+  font-size: var(--course-heading-size) !important;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: var(--course-heading-top, 1em) 0 0.5em;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  text-shadow: none;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h1 {
+  --course-heading-size: 28px;
+  --course-heading-top: 1.4em;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h2 {
+  --course-heading-size: 26px;
+  --course-heading-top: 1.4em;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h3 {
+  --course-heading-size: 24px;
+  --course-heading-top: 1.2em;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h4 {
+  --course-heading-size: 22px;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h5 {
+  --course-heading-size: 20.8px;
+}
+
+.rise-lite-overlay .jp-RenderedHTMLCommon h6 {
+  --course-heading-size: 20px;
+  font-style: italic;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon :is(p, ul, ol, li) {
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon p {
+  margin: 0 0 0.75em;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon :is(ul, ol) {
+  display: block;
+  margin: 0 0 0.75em 0.4em;
+  padding-inline-start: 1.6em;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon :is(ul, ol) :is(ul, ol) {
+  margin-inline-start: 0.6em;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon li,
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon li > p:only-of-type {
+  margin-block: 0;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon li::marker {
+  color: currentColor;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon blockquote {
+  width: auto;
+  margin: 1em 0;
+  padding: 0.25em 1em;
+  border-inline-start: 3px solid var(--jp-border-color2);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-style: normal;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon a {
+  color: var(--jp-content-link-color);
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon :not(pre) > code {
+  background-color: var(--course-inline-code-background);
+  padding: 1px 3px;
+  border-radius: 3px;
+  font: inherit !important;
+  color: inherit !important;
+}
+
+.rise-lite-overlay .jp-Cell pre,
+.rise-lite-overlay .jp-Cell .cm-editor {
+  background: var(--course-code-background) !important;
+  border-radius: 6px;
+  font: 20px/1.4 var(--jp-code-font-family) !important;
+}
+
+.rise-lite-overlay .jp-Cell pre {
+  display: block;
+  width: auto;
+  margin: 0;
+  padding: 1px 10px 1px 18px !important;
+  overflow-x: auto;
+  white-space: pre;
+  box-shadow: none;
+}
+
+.rise-lite-overlay .jp-Cell pre code {
+  padding: 0;
+  font: inherit !important;
+  white-space: inherit;
+}
+
+.rise-lite-overlay .jp-Cell .cm-editor :is(.cm-scroller, .cm-content) {
+  font: inherit;
+}
+
+.rise-lite-overlay .jp-Cell .cm-editor .cm-content {
+  padding-block: 1px;
+}
+
+.rise-lite-overlay .jp-Cell .cm-editor .cm-line {
+  padding-inline: 18px 10px;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon table {
+  --course-inline-code-background: #e6e6e6;
+  --course-code-background: #f6f8fa;
+  width: auto;
+  min-width: 70%;
+  max-width: 100%;
+  margin: 0.75em auto;
+  table-layout: auto;
+  font-size: 20px;
+  line-height: 1.5;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon table :is(th, td) {
+  padding: 8px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon table th {
+  background: #4472c4;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon table td {
+  background: #fff;
+  color: #000;
+  font-size: 18px;
+  border-bottom: 1px solid #d6d6d6;
+}
+
+.rise-lite-overlay .jp-Cell .jp-RenderedHTMLCommon img {
+  display: block;
+  max-width: 100%;
+  max-height: none;
+  height: auto;
+  margin: 0 auto;
+}

@@ -12,7 +12,7 @@ from urllib.request import urlopen
 REVISION = '9d8c4e05c90075965d182528089c1041c7134d69'
 CHECKSUM = 'd78b11ad0e43b660dccf02ef5519324a8702239be79c711374f7eb03e8b88eb5'
 PATCH = Path(__file__).with_name('rise-lite-rendering.patch')
-COURSE_STYLE = PATCH.parents[1] / 'assets' / 'notebook.css'
+SLIDE_STYLE = PATCH.parents[1] / 'assets' / 'slide-content.css'
 
 
 def prepare_source(directory):
@@ -27,7 +27,7 @@ def prepare_source(directory):
     source = directory / f'RISE-lite-{REVISION}'
     subprocess.run(['patch', '-p1', '-i', str(PATCH.resolve())], cwd=source, check=True)
     with (source / 'style' / 'index.css').open('a', encoding='utf-8') as stylesheet:
-        stylesheet.write('\n' + COURSE_STYLE.read_text(encoding='utf-8'))
+        stylesheet.write('\n' + SLIDE_STYLE.read_text(encoding='utf-8'))
     return source
 
 

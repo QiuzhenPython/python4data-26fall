@@ -86,7 +86,6 @@ def main():
     grid-column-end: page-inset-end;
   }
 }''')
-    rules.append((root / 'assets' / 'notebook.css').read_text(encoding='utf-8'))
     stylesheet.write_text('\n'.join(rules), encoding='utf-8')
     config['site']['options']['style'] = str(stylesheet.relative_to(root))
     config_path.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding='utf-8')
