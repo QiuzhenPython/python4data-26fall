@@ -16,6 +16,8 @@ project:
           title: Lecture 06 · Modules and Packages
         - file: lectures/lecture-07.ipynb
           title: Lecture 07 · File Operations
+        - file: lectures/lecture-08.ipynb
+          title: Lecture 08 · Exception Handling
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb

@@ -46,6 +46,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-07}})
 - [幻灯片放映]({{slides:lecture-07}})
 
+### Lecture 08 · Exception Handling
+
+本讲介绍如何用 `try`、`except`、`else` 和 `finally` 处理异常，以及如何抛出和自定义异常。
+
+- [阅读讲义](lectures/lecture-08.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-08}})
+- [幻灯片放映]({{slides:lecture-08}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
