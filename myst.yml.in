@@ -4,6 +4,10 @@ project:
   toc:
     - file: index.md
       title: 课程首页
+    - title: Module 1 · Python Programming Foundations
+      children:
+        - file: lectures/lecture-02.ipynb
+          title: Lecture 02 · Getting Started with Python
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb

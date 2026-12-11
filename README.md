@@ -1,6 +1,6 @@
 # Python 课程网站本地试点
 
-Jupyter Book 2 提供课程首页和 Lecture 24 Part 1 阅读页。左侧课程导航会随构建列出 Notebook 的一到四级 Markdown 标题。点击标题可跳到右侧讲义中的对应位置。讲义开头的「在线运行 Lecture 24」会打开 JupyterLite 中的同一份讲义。
+Jupyter Book 2 提供课程首页、Lecture 02 和 Lecture 24 Part 1 阅读页。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，点击讲义开头的在线运行链接可在 JupyterLite 中打开同一份讲义。
 
 ## 本地预览
 
@@ -18,7 +18,7 @@ bash build.sh
 bash preview.sh
 ```
 
-`build.sh` 从课程目录的 `JupyterNoteBooks` 读取 Lecture 24 Part 1，为阅读版和运行版生成 Notebook 副本，并将两张附件图导出到副本旁的 `assets/`。编辑原讲义后，重新执行 `bash build.sh` 即可更新两种视图。
+`build.sh` 为每讲生成阅读版和运行版 Notebook，并将附件图片导出到副本旁的 `assets/`。Lecture 02 从 `source/` 下的公开副本构建。本地构建 Lecture 24 Part 1 时优先使用课程目录 `JupyterNoteBooks` 下的原始讲义。
 
 ## 在浏览器运行示例
 
@@ -30,4 +30,4 @@ bash preview.sh
 
 ## GitHub Pages
 
-GitHub Actions 从 `source/lecture-24-part-1.ipynb` 构建课程首页和 Lecture 24 Part 1，并为在线 Notebook 打包 Pyodide 及相关依赖。更新公开讲义时，将要发布的 `.ipynb` 复制到该路径，再提交到 `main`。部署日志在仓库的 Actions 中查看。
+GitHub Actions 从 `source/` 下的公开 Notebook 构建课程网站，并为在线运行打包 Pyodide 及相关依赖。更新公开讲义时，将准备发布的副本保存到 `source/` 下相应的位置，再提交到 `main`。部署日志在仓库的 Actions 中查看。

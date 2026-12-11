@@ -2,7 +2,7 @@
 _build/
 .cache/
 static/pyodide/
-lectures/lecture-24-part-1.ipynb
+lectures/*.ipynb
 lectures/assets/
 .jupyterlite.doit.db*
 index.md

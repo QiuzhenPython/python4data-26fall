@@ -79,9 +79,9 @@ def main():
                      '  font-size: 0.875rem;\n'
                      '  line-height: 1.35;\n'
                      '}\n')
-    rules.append('''/* Use the hidden outline's space on the Lecture 24 reading page. */
+    rules.append('''/* Use the hidden outline's space on lecture reading pages. */
 @media (min-width: 1024px) {
-  article.article-grid:has(> .myst-jp-nb-block a[href$="?path=lecture-24-part-1.ipynb"])
+  article.article-grid:has(> .myst-jp-nb-block a[href*="/lite/lab/index.html?path="][href$=".ipynb"])
     > :is(.myst-fm-block, .myst-jp-nb-block) {
     grid-column-end: page-inset-end;
   }

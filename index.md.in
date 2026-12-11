@@ -4,6 +4,16 @@ title: 面向数据与计算的 Python 编程
 
 清华大学求真书院 · 2026 秋季 · Haihua Xie
 
+## Module 1 · Python Programming Foundations
+
+### Lecture 02 · Getting Started with Python
+
+本讲介绍如何运行 Python 代码、使用变量和基本数据类型、处理输入输出，以及读懂常见报错。
+
+- [阅读讲义](lectures/lecture-02.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-02}})
+- [幻灯片放映]({{slides:lecture-02}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
@@ -11,7 +21,7 @@ title: 面向数据与计算的 Python 编程
 本讲介绍 scikit-learn 的常用接口，包括数据加载、特征预处理、模型评估与选择、Pipeline 和模型检查。
 
 - [阅读讲义](lectures/lecture-24-part-1.ipynb)
-- [在浏览器中运行 Notebook]({{run_notebook_url}})
-- [幻灯片放映]({{presentation_url}})
+- [在浏览器中运行 Notebook]({{run:lecture-24-part-1}})
+- [幻灯片放映]({{slides:lecture-24-part-1}})
 
-在左侧目录选择本讲。打开在线 Notebook 后，点击 Iris 或 StandardScaler 示例单元，再按 `Shift+Enter` 运行。
+在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。
