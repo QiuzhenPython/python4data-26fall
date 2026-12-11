@@ -70,6 +70,16 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-10}})
 - [幻灯片放映]({{slides:lecture-10}})
 
+## Module 2 · Advanced Python Programming
+
+### Lecture 11 · Iterators, Generators, Decorators and Context Managers
+
+本讲介绍如何逐项遍历数据、按需生成值、用装饰器扩展函数行为，以及用上下文管理器释放文件等资源。
+
+- [阅读讲义](lectures/lecture-11.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-11}})
+- [幻灯片放映]({{slides:lecture-11}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

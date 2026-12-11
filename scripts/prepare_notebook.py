@@ -18,6 +18,7 @@ LECTURES = (
     ('lecture-08', 'Lecture 08 · Exception Handling'),
     ('lecture-09', 'Lecture 09 · Writing Clean and Readable Code'),
     ('lecture-10', 'Lecture 10 · Object-Oriented Programming'),
+    ('lecture-11', 'Lecture 11 · Iterators, Generators, Decorators and Context Managers'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
