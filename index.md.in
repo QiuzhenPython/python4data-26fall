@@ -38,6 +38,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-06}})
 - [幻灯片放映]({{slides:lecture-06}})
 
+### Lecture 07 · File Operations
+
+本讲介绍文本与二进制文件的读写、字符编码，以及如何使用 `os.path` 处理文件路径。
+
+- [阅读讲义](lectures/lecture-07.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-07}})
+- [幻灯片放映]({{slides:lecture-07}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

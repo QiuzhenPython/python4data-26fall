@@ -14,6 +14,7 @@ LECTURES = (
     ('lecture-03', 'Lecture 03 · Control Structures and Logic'),
     ('lecture-04', 'Lecture 04 · Data Structures'),
     ('lecture-06', 'Lecture 06 · Modules and Packages'),
+    ('lecture-07', 'Lecture 07 · File Operations'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
@@ -46,7 +47,7 @@ def write_notebook(notebook, path):
 
 
 def replace_anchors(notebook, prefix=''):
-    anchors = re.compile(r'''^(?P<heading>#{1,6} [^\n]+?)?[ \t]*<a id=(['"])(?P<label>[^'"]+)\2></a>[ \t]*$''', re.M)
+    anchors = re.compile(r'''^(?P<heading>#{1,6} [^\n]+?)?[ \t]*<a id=(['"])(?P<label>[^'"]+)\2></a>[ \t]*(?:<p>[ \t]*)?$''', re.M)
     labels = {}
 
     def label(match):
