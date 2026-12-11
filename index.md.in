@@ -62,6 +62,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-09}})
 - [幻灯片放映]({{slides:lecture-09}})
 
+### Lecture 10 · Object-Oriented Programming
+
+本讲介绍 Python 的类和对象、封装、继承与多态，以及如何通过特殊方法支持 `len()`、`+` 等操作。
+
+- [阅读讲义](lectures/lecture-10.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-10}})
+- [幻灯片放映]({{slides:lecture-10}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

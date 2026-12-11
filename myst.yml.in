@@ -20,6 +20,8 @@ project:
           title: Lecture 08 · Exception Handling
         - file: lectures/lecture-09.ipynb
           title: Lecture 09 · Writing Clean and Readable Code
+        - file: lectures/lecture-10.ipynb
+          title: Lecture 10 · Object-Oriented Programming
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
