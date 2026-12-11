@@ -12,6 +12,7 @@ import shutil
 LECTURES = (
     ('lecture-02', 'Lecture 02 · Getting Started with Python'),
     ('lecture-03', 'Lecture 03 · Control Structures and Logic'),
+    ('lecture-04', 'Lecture 04 · Data Structures'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 

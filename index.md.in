@@ -22,6 +22,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-03}})
 - [幻灯片放映]({{slides:lecture-03}})
 
+### Lecture 04 · Data Structures
+
+本讲介绍列表、元组、集合和字典，以及栈、队列与列表推导式。
+
+- [阅读讲义](lectures/lecture-04.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-04}})
+- [幻灯片放映]({{slides:lecture-04}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
