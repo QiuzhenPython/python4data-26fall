@@ -12,6 +12,8 @@ project:
           title: Lecture 03 · Control Structures and Logic
         - file: lectures/lecture-04.ipynb
           title: Lecture 04 · Data Structures
+        - file: lectures/lecture-06.ipynb
+          title: Lecture 06 · Modules and Packages
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb

@@ -13,6 +13,7 @@ LECTURES = (
     ('lecture-02', 'Lecture 02 · Getting Started with Python'),
     ('lecture-03', 'Lecture 03 · Control Structures and Logic'),
     ('lecture-04', 'Lecture 04 · Data Structures'),
+    ('lecture-06', 'Lecture 06 · Modules and Packages'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
@@ -64,7 +65,7 @@ def replace_anchors(notebook, prefix=''):
                 cell['source'] = cell['source'].replace(f'](#{original})', f'](#{scoped})')
 
 
-def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url):
+def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, browser_path):
     filename = f'{slug}.ipynb'
     original = demo / 'source' / filename
     if slug == 'lecture-24-part-1':
@@ -80,14 +81,16 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url):
         'name': 'python',
     }
     archive = demo / 'lectures'
-    interactive = demo / '_build' / 'lite-content'
+    browser_file = demo / '_build' / 'lite-content' / browser_path
     extract_images(notebook, archive / 'assets', slug)
-    interactive.mkdir(parents=True, exist_ok=True)
+    browser_file.parent.mkdir(parents=True, exist_ok=True)
+    if browser_path.parent != Path('.'):
+        shutil.copytree(demo / 'source' / slug, browser_file.parent, dirs_exist_ok=True)
     browser_notebook = deepcopy(notebook)
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
             cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
-    write_notebook(browser_notebook, interactive / filename)
+    write_notebook(browser_notebook, browser_file)
 
     # The reading page has its own title. Start its notebook content at Contents.
     first_cell = notebook['cells'][0]
@@ -127,9 +130,12 @@ def main():
     web_root = os.environ.get('PUBLIC_SITE_URL', '').rstrip('/') or base_path
     homepage = (demo / 'index.md.in').read_text(encoding='utf-8')
     for slug, title in LECTURES:
-        run_url = f'{web_root}/lite/lab/index.html?path={slug}.ipynb'
+        browser_path = Path(f'{slug}.ipynb')
+        if (demo / 'source' / slug).is_dir():
+            browser_path = Path(slug) / browser_path
+        run_url = f'{web_root}/lite/lab/index.html?path={browser_path.as_posix()}'
         presentation_url = f'{run_url}&presentation=1'
-        prepare_lecture(demo, slug, title, base_path, run_url, presentation_url)
+        prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, browser_path)
         (interactive / f'{slug}.css').unlink(missing_ok=True)
         homepage = homepage.replace('{{run:' + slug + '}}', run_url)
         homepage = homepage.replace('{{slides:' + slug + '}}', presentation_url)

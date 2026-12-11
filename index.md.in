@@ -30,6 +30,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-04}})
 - [幻灯片放映]({{slides:lecture-04}})
 
+### Lecture 06 · Modules and Packages
+
+本讲介绍如何创建和导入模块、使用 `__name__`，以及组织包和使用相对导入。
+
+- [阅读讲义](lectures/lecture-06.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-06}})
+- [幻灯片放映]({{slides:lecture-06}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
