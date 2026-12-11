@@ -16,6 +16,7 @@ LECTURES = (
     ('lecture-06', 'Lecture 06 · Modules and Packages'),
     ('lecture-07', 'Lecture 07 · File Operations'),
     ('lecture-08', 'Lecture 08 · Exception Handling'),
+    ('lecture-09', 'Lecture 09 · Writing Clean and Readable Code'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 

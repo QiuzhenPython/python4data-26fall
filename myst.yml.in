@@ -18,6 +18,8 @@ project:
           title: Lecture 07 · File Operations
         - file: lectures/lecture-08.ipynb
           title: Lecture 08 · Exception Handling
+        - file: lectures/lecture-09.ipynb
+          title: Lecture 09 · Writing Clean and Readable Code
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb

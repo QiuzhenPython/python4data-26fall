@@ -54,6 +54,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-08}})
 - [幻灯片放映]({{slides:lecture-08}})
 
+### Lecture 09 · Writing Clean and Readable Code
+
+本讲介绍 PEP 8、命名和排版约定、常见的代码可读性问题，并通过成绩评定程序练习重构。
+
+- [阅读讲义](lectures/lecture-09.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-09}})
+- [幻灯片放映]({{slides:lecture-09}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
