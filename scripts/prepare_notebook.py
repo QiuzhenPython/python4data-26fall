@@ -83,8 +83,6 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url):
     interactive = demo / '_build' / 'lite-content'
     extract_images(notebook, archive / 'assets', slug)
     interactive.mkdir(parents=True, exist_ok=True)
-    slide_style = Path(filename).with_suffix('.css')
-    shutil.copyfile(demo / 'assets' / 'slides.css', interactive / slide_style)
     browser_notebook = deepcopy(notebook)
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
@@ -124,6 +122,7 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url):
 
 def main():
     demo = Path(__file__).resolve().parents[1]
+    interactive = demo / '_build' / 'lite-content'
     base_path = os.environ.get('BASE_URL', '').rstrip('/')
     web_root = os.environ.get('PUBLIC_SITE_URL', '').rstrip('/') or base_path
     homepage = (demo / 'index.md.in').read_text(encoding='utf-8')
@@ -131,11 +130,13 @@ def main():
         run_url = f'{web_root}/lite/lab/index.html?path={slug}.ipynb'
         presentation_url = f'{run_url}&presentation=1'
         prepare_lecture(demo, slug, title, base_path, run_url, presentation_url)
+        (interactive / f'{slug}.css').unlink(missing_ok=True)
         homepage = homepage.replace('{{run:' + slug + '}}', run_url)
         homepage = homepage.replace('{{slides:' + slug + '}}', presentation_url)
 
     (demo / 'index.md').write_text(homepage, encoding='utf-8')
-    shutil.copytree(demo / 'lectures' / 'assets', demo / '_build' / 'lite-content' / 'assets', dirs_exist_ok=True)
+    shutil.copytree(demo / 'lectures' / 'assets', interactive / 'assets', dirs_exist_ok=True)
+    shutil.copyfile(demo / 'assets' / 'lecture.css', interactive / 'lecture.css')
 
 
 if __name__ == '__main__':

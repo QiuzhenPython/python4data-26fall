@@ -12,7 +12,25 @@
 +import { MimeModel } from '@jupyterlab/rendermime';
 @@ -29,0 +31 @@
 +let startingPresentation = false;
-@@ -361 +363,10 @@
+@@ -342,2 +344,4 @@
+-  if (inferred !== notebookPath) {
+-    const inferredUrl = new URL(`../files/${inferred}`, window.location.href).href;
++  // Published lectures share one layout. Keep notebook-specific CSS as a fallback.
++  const layoutFiles = inferred !== notebookPath ? ['lecture.css', inferred] : ['lecture.css'];
++  for (const file of layoutFiles) {
++    const layoutUrl = new URL(`../files/${file}`, window.location.href).href;
+@@ -345 +349 @@
+-      const response = await fetch(inferredUrl);
++      const response = await fetch(layoutUrl);
+@@ -348 +352 @@
+-        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), inferredUrl);
++        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), layoutUrl);
+@@ -349,0 +354 @@
++        break;
+@@ -351 +356 @@
+-    } catch (error) { console.warn(`RISE Lite could not load ${inferredUrl}`, error); }
++    } catch (error) { console.warn(`RISE Lite could not load ${layoutUrl}`, error); }
+@@ -361 +366,10 @@
 -  if (activeDeck) return;
 +  if (activeDeck || startingPresentation) return;
 +  startingPresentation = true;
@@ -24,7 +42,7 @@
 +}
 +
 +async function createPresentation(panel: NotebookPanel, options: Options): Promise<void> {
-@@ -366,0 +378,11 @@
+@@ -366,0 +381,11 @@
 +  await Promise.all(notebook.widgets.map(async cell => {
 +    await cell.ready;
 +    if (cell.model.type !== 'markdown') return;
@@ -36,5 +54,5 @@
 +      }));
 +    }
 +  }));
-@@ -414,0 +437 @@
+@@ -414,0 +440 @@
 +    disableLayout: true,
