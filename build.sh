@@ -11,3 +11,5 @@ jupyter book build --html
 python scripts/localize_book_styles.py
 jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
+
+python scripts/render_homepage.py

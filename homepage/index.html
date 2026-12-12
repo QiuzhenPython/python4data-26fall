@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142942">
+  <meta name="description" content="{{ introduction|striptags }}">
+  <title>{{ title }} · {{ department }}</title>
+  <link rel="icon" type="image/png" href="course-home-icon.png">
+  <link rel="stylesheet" href="course-home.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#modules">跳到课程模块</a>
+  <header class="hero">
+    <div class="wrap hero-content">
+      <dl class="course-meta">
+        <div><dt>课程教师</dt><dd>{{ teacher }}</dd></div>
+        <div><dt>院系</dt><dd>{{ department }}</dd></div>
+        <div><dt>学期</dt><dd>{{ semester }}</dd></div>
+      </dl>
+      <h1>{{ title }}</h1>
+      <p class="course-intro">{{ introduction }}</p>
+      <nav class="module-nav" aria-label="课程模块">
+        {% for module in modules %}
+        <a href="#{{ module.id }}">
+          <span lang="en">Module {{ module.number }}</span>
+          <span class="nav-label">{{ module.label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="modules">
+    {% for module in modules %}
+    <section class="module" id="{{ module.id }}" aria-labelledby="{{ module.id }}-title">
+      <div class="module-index" lang="en">Module {{ module.number }}</div>
+      <div class="module-content">
+        <h2 id="{{ module.id }}-title" lang="en">{{ module.name }}</h2>
+        <p class="module-intro">{{ module.description }}</p>
+        {% if module.resources %}
+        <ul class="intro-links">
+          {% for resource in module.resources %}
+          <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}">{{ resource.label }}</a></li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if module.lectures %}
+        <ul class="lecture-list">
+          {% for lecture in module.lectures %}
+          <li class="lecture-row" data-lecture="{{ lecture.reading.slug }}">
+            <div class="lecture-info">
+              <h3>
+                <a href="{{ lecture.reading.href }}" aria-label="阅读 Lecture {{ lecture.number }} · {{ lecture.name }}">
+                  <span class="lecture-number" lang="en">Lecture {{ lecture.number }}</span>
+                  <span lang="en">{{ lecture.name }}</span>
+                </a>
+              </h3>
+              <p>{{ lecture.description }}</p>
+            </div>
+            <ul class="lecture-actions" aria-label="Lecture {{ lecture.number }} 的学习入口">
+              {% for action in lecture.actions %}
+              {% set action_text = 'Colab' if 'Colab' in action.label else '放映' if '放映' in action.label else '在线运行' %}
+              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action.label }}">{{ action_text }}</a></li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </section>
+    {% endfor %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

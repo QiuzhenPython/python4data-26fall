@@ -2,9 +2,20 @@
 title: 面向数据与计算的 Python 编程
 ---
 
-清华大学求真书院 · 2026 秋季 · Haihua Xie
+谢海华（Haihua Xie） · 清华大学求真书院 · 2026 年秋季
+
+从 Python 编程起步，用代码解决数学与数据问题。课程结合讲义、在线 Notebook 和案例，涵盖科学计算、数据分析、机器学习与深度学习。
+
+## Module 0 · Course Introduction
+
+了解课程的学习路径和 Notebook 的使用方式。打开入门讲义查看示例，或在浏览器中选择代码单元并按 `Shift+Enter` 运行。
+
+- [阅读入门讲义 · Lecture 02](lectures/lecture-02.ipynb)
+- [打开入门 Notebook]({{run:lecture-02}})
 
 ## Module 1 · Python Programming Foundations
+
+从变量、条件与循环学起，掌握数据结构、模块、文件读写、异常处理和面向对象编程。结合示例练习组织代码。
 
 ### Lecture 02 · Getting Started with Python
 
@@ -72,6 +83,8 @@ title: 面向数据与计算的 Python 编程
 
 ## Module 2 · Advanced Python Programming
 
+学习迭代器、生成器、装饰器和上下文管理器，并用函数式工具、正则表达式和标准库处理常见任务。
+
 ### Lecture 11 · Iterators, Generators, Decorators and Context Managers
 
 本讲介绍如何逐项遍历数据、按需生成值、用装饰器扩展函数行为，以及用上下文管理器释放文件等资源。
@@ -105,6 +118,8 @@ title: 面向数据与计算的 Python 编程
 - [幻灯片放映]({{slides:lecture-14}})
 
 ## Module 3 · Python for Scientific Computing
+
+用 NumPy、SciPy 和 SymPy 做数值与符号计算，用 Matplotlib 展示结果，并把数学模型转化为可以运行的程序。
 
 ### Lecture 15 · The Mathematics Library
 
@@ -164,6 +179,8 @@ title: 面向数据与计算的 Python 编程
 
 ## Module 4 · Python for Data Science
 
+用 Pandas 整理和探索数据，再用 scikit-learn 练习分类、回归、聚类与模型评估。
+
 ### Lecture 22 · Introduction to Pandas
 
 本讲介绍 Pandas 的 Series 和 DataFrame、数据读写和清洗、分组与合并，以及时间序列和多级索引。
@@ -222,6 +239,8 @@ title: 面向数据与计算的 Python 编程
 
 ## Module 5 · Python for Deep Learning
 
+认识 TensorFlow、PyTorch、Keras 和 JAX，通过分类与回归案例练习训练和评估深度学习模型。
+
 ### Lecture 28 · Introduction to Deep Learning Frameworks
 
 本讲用同一个二分类数据集介绍 TensorFlow、PyTorch、Keras 和 JAX。在 JupyterLite 中可运行 NumPy 分类练习，在 Colab 中可运行完整框架示例。
@@ -239,5 +258,3 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 NumPy 练习]({{run:lecture-29}})
 - [在 Colab 运行完整 Keras 示例](https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/lecture-29.ipynb)
 - [幻灯片放映]({{slides:lecture-29}})
-
-在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。

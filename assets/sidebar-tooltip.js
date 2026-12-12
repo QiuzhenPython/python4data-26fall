@@ -1,4 +1,17 @@
 (() => {
+  // The course homepage is a standalone document outside the book's client router.
+  const courseHome = new URL('./', document.currentScript.src);
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey
+        || event.altKey || event.shiftKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || (link.target && link.target !== '_self')) return;
+    const target = new URL(link.href);
+    if (target.origin !== courseHome.origin || target.pathname !== courseHome.pathname) return;
+    event.preventDefault();
+    location.assign(target);
+  }, {capture: true});
+
   const sidebarSelector = '.myst-primary-sidebar-toc';
   const labelSelector = `${sidebarSelector} :is(a.myst-toc-item, .myst-toc-item > :is(a, div)[title])`;
   const tooltip = document.createElement('div');
