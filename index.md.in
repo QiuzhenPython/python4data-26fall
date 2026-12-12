@@ -130,6 +130,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-17}})
 - [幻灯片放映]({{slides:lecture-17}})
 
+### Lecture 18 · Symbolic Computation with SymPy
+
+本讲介绍 SymPy 的符号代数、方程求解、微积分与几何，并用 `lambdify()` 将符号表达式转为可用于数值计算的函数。
+
+- [阅读讲义](lectures/lecture-18.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-18}})
+- [幻灯片放映]({{slides:lecture-18}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
