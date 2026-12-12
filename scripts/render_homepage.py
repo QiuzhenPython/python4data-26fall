@@ -56,10 +56,18 @@ def read_homepage(markdown, site):
         for entry in lecture_sections:
             heading, _, content = entry.partition('\n')
             lecture_id, _, name_text = heading.partition(' · ')
+            lecture_number = lecture_id.removeprefix('Lecture ')
             links = entry_links(content, site)
-            reading = next(link for link in links if link['slug'])
+            reading = next((link for link in links if link['slug']), None)
+            if reading is None:
+                preview = next((link for link in links
+                                if link['href'].startswith('course-materials/')
+                                and link['href'].endswith('.pdf')), None)
+                if preview is None:
+                    raise ValueError(f'{lecture_id} has no notebook or PDF preview')
+                reading = {**preview, 'slug': f'lecture-{lecture_number}'}
             lectures.append({
-                'number': lecture_id.removeprefix('Lecture '),
+                'number': lecture_number,
                 'name': name_text,
                 'description': paragraph(LINK.sub('', content).strip()),
                 'reading': reading,

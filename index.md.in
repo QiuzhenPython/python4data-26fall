@@ -17,6 +17,13 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
 从变量、条件与循环学起，掌握数据结构、模块、文件读写、异常处理和面向对象编程。结合示例练习组织代码。
 
+### Lecture 01 · Python Introduction & Development Environment
+
+了解 Python 的用途和课程结构，安装 Anaconda，并学习如何在 Jupyter Notebook、VS Code 和 PyCharm 中搭建开发环境。
+
+- [在线预览课件（PDF）](course-materials/lecture-01-python-introduction.pdf)
+- [下载课件（PPTX）](course-materials/lecture-01-python-introduction.pptx)
+
 ### Lecture 02 · Getting Started with Python
 
 本讲介绍如何运行 Python 代码、使用变量和基本数据类型、处理输入输出，以及读懂常见报错。

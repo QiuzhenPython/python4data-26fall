@@ -47,7 +47,7 @@
           <li class="lecture-row" data-lecture="{{ lecture.reading.slug }}">
             <div class="lecture-info">
               <h3>
-                <a href="{{ lecture.reading.href }}" aria-label="阅读 Lecture {{ lecture.number }} · {{ lecture.name }}">
+                <a href="{{ lecture.reading.href }}" aria-label="{{ '预览' if lecture.reading.href.endswith('.pdf') else '阅读' }} Lecture {{ lecture.number }} · {{ lecture.name }}">
                   <span class="lecture-number" lang="en">Lecture {{ lecture.number }}</span>
                   <span lang="en">{{ lecture.name }}</span>
                 </a>
@@ -56,8 +56,14 @@
             </div>
             <ul class="lecture-actions" aria-label="Lecture {{ lecture.number }} 的学习入口">
               {% for action in lecture.actions %}
-              {% set action_text = 'Colab' if 'Colab' in action.label else '放映' if '放映' in action.label else '在线运行' %}
-              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action.label }}">{{ action_text }}</a></li>
+              {% if action.href.endswith('.pdf') %}
+                {% set action_text = '在线预览' %}
+              {% elif action.href.endswith('.pptx') %}
+                {% set action_text = 'PPTX 下载' %}
+              {% else %}
+                {% set action_text = 'Colab' if 'Colab' in action.label else '放映' if '放映' in action.label else '在线运行' %}
+              {% endif %}
+              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action.label }}"{% if action.href.endswith('.pptx') %} download{% endif %}>{{ action_text }}</a></li>
               {% endfor %}
             </ul>
           </li>
