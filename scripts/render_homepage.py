@@ -96,6 +96,10 @@ def main():
     course = read_homepage((root / 'index.md').read_text(encoding='utf-8'), site)
     html = rendering.get_template('index.html').render(course)
     (site / 'index.html').write_text(html, encoding='utf-8')
+    guide = site / 'jupyterlite-guide'
+    guide.mkdir(exist_ok=True)
+    guide_html = rendering.get_template('jupyterlite-guide.html').render(course)
+    (guide / 'index.html').write_text(guide_html, encoding='utf-8')
     copyfile(templates / 'course-home.css', site / 'course-home.css')
     copyfile(root / 'assets' / 'favicon.png', site / 'course-home-icon.png')
 
