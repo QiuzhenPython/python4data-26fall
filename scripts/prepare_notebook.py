@@ -36,6 +36,7 @@ LECTURES = (
     ('lecture-25', 'Lecture 25 · Classification with scikit-learn – The CreditCard Example'),
     ('lecture-26', 'Lecture 26 · Regression with scikit-learn – The House Price Example'),
     ('lecture-27', 'Lecture 27 · Clustering with scikit-learn – The Customer Personality Example'),
+    ('lecture-28', 'Lecture 28 · Introduction to Deep Learning Frameworks'),
 )
 
 

@@ -220,4 +220,15 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-27}})
 - [幻灯片放映]({{slides:lecture-27}})
 
+## Module 5 · Python for Deep Learning
+
+### Lecture 28 · Introduction to Deep Learning Frameworks
+
+本讲用同一个二分类数据集介绍 TensorFlow、PyTorch、Keras 和 JAX。在 JupyterLite 中可运行 NumPy 分类练习，在 Colab 中可运行完整框架示例。
+
+- [阅读讲义](lectures/lecture-28.ipynb)
+- [在浏览器中运行 NumPy 练习]({{run:lecture-28}})
+- [在 Colab 运行完整框架示例](https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/lecture-28.ipynb)
+- [幻灯片放映]({{slides:lecture-28}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。
