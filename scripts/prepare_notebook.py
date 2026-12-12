@@ -30,6 +30,7 @@ LECTURES = (
     ('lecture-20', 'Lecture 20 · Math Visualization with Matplotlib'),
     ('lecture-21', 'Lecture 21 · Case Study – From Math Problem to Code'),
     ('lecture-22', 'Lecture 22 · Introduction to Pandas'),
+    ('lecture-23', 'Lecture 23 · Exploratory Data Analysis with Pandas – The Titanic Dataset'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 

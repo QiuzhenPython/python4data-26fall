@@ -172,6 +172,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-22}})
 - [幻灯片放映]({{slides:lecture-22}})
 
+### Lecture 23 · Exploratory Data Analysis with Pandas – The Titanic Dataset
+
+本讲使用 Titanic 历史数据演示探索性数据分析、可视化、特征工程和逻辑回归。
+
+- [阅读讲义](lectures/lecture-23.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-23}})
+- [幻灯片放映]({{slides:lecture-23}})
+
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
 
 本讲介绍 scikit-learn 的常用接口，包括数据加载、特征预处理、模型评估与选择、Pipeline 和模型检查。

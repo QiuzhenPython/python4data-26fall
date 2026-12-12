@@ -52,6 +52,8 @@ project:
       children:
         - file: lectures/lecture-22.ipynb
           title: Lecture 22 · Introduction to Pandas
+        - file: lectures/lecture-23.ipynb
+          title: Lecture 23 · Exploratory Data Analysis with Pandas – The Titanic Dataset
         - file: lectures/lecture-24-part-1.ipynb
           title: Lecture 24 · Scikit-learn (Part 1)
 site:

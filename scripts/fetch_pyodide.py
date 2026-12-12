@@ -16,6 +16,7 @@ EXTRA_WHEELS = (
     ('jupyterlab_widgets', '3.0.17'),
     ('openpyxl', '3.1.5'),
     ('et_xmlfile', '2.0.0'),
+    ('seaborn', '0.13.2'),
 )
 
 
