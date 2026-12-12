@@ -26,6 +26,7 @@ LECTURES = (
     ('lecture-16', 'Lecture 16 · Numerical Computation with NumPy'),
     ('lecture-17', 'Lecture 17 · Numerical Computation with SciPy'),
     ('lecture-18', 'Lecture 18 · Symbolic Computation with SymPy'),
+    ('lecture-19', 'Lecture 19 · Advanced NumPy'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 

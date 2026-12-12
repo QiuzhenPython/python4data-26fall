@@ -138,6 +138,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-18}})
 - [幻灯片放映]({{slides:lecture-18}})
 
+### Lecture 19 · Advanced NumPy
+
+本讲介绍 NumPy 向量化、性能测量、内存优化和 Layer Normalization，并用实测耗时图比较 Python 循环与 NumPy 向量化。
+
+- [阅读讲义](lectures/lecture-19.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-19}})
+- [幻灯片放映]({{slides:lecture-19}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

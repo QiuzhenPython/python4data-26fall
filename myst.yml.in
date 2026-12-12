@@ -42,6 +42,8 @@ project:
           title: Lecture 17 · Numerical Computation with SciPy
         - file: lectures/lecture-18.ipynb
           title: Lecture 18 · Symbolic Computation with SymPy
+        - file: lectures/lecture-19.ipynb
+          title: Lecture 19 · Advanced NumPy
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
