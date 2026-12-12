@@ -88,6 +88,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-12}})
 - [幻灯片放映]({{slides:lecture-12}})
 
+### Lecture 13 · Tour of the Standard Library (Selected)
+
+本讲选讲 Python 标准库中的正则表达式、常见数据结构，以及多线程与任务队列。
+
+- [阅读讲义](lectures/lecture-13.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-13}})
+- [幻灯片放映]({{slides:lecture-13}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
