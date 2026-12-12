@@ -33,6 +33,7 @@ LECTURES = (
     ('lecture-23', 'Lecture 23 · Exploratory Data Analysis with Pandas – The Titanic Dataset'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
     ('lecture-24-part-2', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 2)'),
+    ('lecture-25', 'Lecture 25 · Classification with scikit-learn – The CreditCard Example'),
 )
 
 

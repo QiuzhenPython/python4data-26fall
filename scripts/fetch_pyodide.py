@@ -63,7 +63,7 @@ def main():
     files = dict.fromkeys(('pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip'))
     pending = [
         'micropip', 'packaging', 'ipython', 'jedi',
-        'numpy', 'scipy', 'sympy', 'matplotlib', 'pandas', 'scikit-learn',
+        'numpy', 'scipy', 'sympy', 'matplotlib', 'pandas', 'scikit-learn', 'xgboost',
     ]
     while pending:
         package = re.sub(r'[-_.]+', '-', pending.pop()).lower()

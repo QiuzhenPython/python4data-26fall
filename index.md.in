@@ -196,4 +196,12 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-24-part-2}})
 - [幻灯片放映]({{slides:lecture-24-part-2}})
 
+### Lecture 25 · Classification with scikit-learn – The CreditCard Example
+
+本讲用 UCI 信用卡违约数据演示不平衡分类、交叉验证、特征处理，以及 Random Forest、XGBoost 和 SVC 的比较。
+
+- [阅读讲义](lectures/lecture-25.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-25}})
+- [幻灯片放映]({{slides:lecture-25}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。

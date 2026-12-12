@@ -58,6 +58,8 @@ project:
           title: Lecture 24 · Scikit-learn (Part 1)
         - file: lectures/lecture-24-part-2.ipynb
           title: Lecture 24 · Scikit-learn (Part 2)
+        - file: lectures/lecture-25.ipynb
+          title: Lecture 25 · Classification with scikit-learn
 site:
   template: book-theme
   options:
