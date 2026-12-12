@@ -10,6 +10,13 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 
+WIDGET_WHEELS = (
+    ('ipywidgets', '8.1.9'),
+    ('comm', '0.2.3'),
+    ('jupyterlab_widgets', '3.0.17'),
+)
+
+
 def fetch(base, name, checksum=None):
     for attempt in range(3):
         try:
@@ -22,6 +29,19 @@ def fetch(base, name, checksum=None):
             if attempt == 2:
                 raise
             sleep(2 ** attempt)
+
+
+def fetch_widget_wheels(directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    for name, version in WIDGET_WHEELS:
+        filename = f'{name}-{version}-py3-none-any.whl'
+        release = json.loads(fetch('https://pypi.org/pypi/', f'{name}/{version}/json'))
+        wheel = next(entry for entry in release['urls'] if entry['filename'] == filename)
+        checksum = wheel['digests']['sha256']
+        target = directory / filename
+        if target.is_file() and sha256(target.read_bytes()).hexdigest() == checksum:
+            continue
+        target.write_bytes(fetch('', wheel['url'], checksum))
 
 
 def main():
@@ -58,6 +78,8 @@ def main():
         list(pool.map(cache, files.items()))
     lock_file.write_bytes(lock_data)
     print(f'Bundled {len(files)} Pyodide runtime files.')
+
+    fetch_widget_wheels(root / 'pypi')
 
 
 if __name__ == '__main__':

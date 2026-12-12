@@ -44,6 +44,8 @@ project:
           title: Lecture 18 · Symbolic Computation with SymPy
         - file: lectures/lecture-19.ipynb
           title: Lecture 19 · Advanced NumPy
+        - file: lectures/lecture-20.ipynb
+          title: Lecture 20 · Math Visualization with Matplotlib
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb

@@ -27,6 +27,7 @@ LECTURES = (
     ('lecture-17', 'Lecture 17 · Numerical Computation with SciPy'),
     ('lecture-18', 'Lecture 18 · Symbolic Computation with SymPy'),
     ('lecture-19', 'Lecture 19 · Advanced NumPy'),
+    ('lecture-20', 'Lecture 20 · Math Visualization with Matplotlib'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
@@ -36,6 +37,7 @@ def extract_images(notebook, assets, slug):
         '4e363585-1e0a-4964-a443-fdf49c7b24e1.png': 'scikit-learn-api-workflow.png',
         'k-fold%20Cross%20Validation.png': 'k-fold-cross-validation.png',
     }
+    formats = {'image/png': '.png', 'image/gif': '.gif'}
     assets.mkdir(parents=True, exist_ok=True)
     for cell_number, cell in enumerate(notebook['cells'], 1):
         attachments = cell.get('attachments', {})
@@ -43,10 +45,11 @@ def extract_images(notebook, assets, slug):
             continue
         source = ''.join(cell['source'])
         for image_number, (key, bundle) in enumerate(list(attachments.items()), 1):
-            if 'image/png' not in bundle:
+            mime = next((mime for mime in formats if mime in bundle), None)
+            if mime is None:
                 continue
-            name = names.get(key, f'{slug}-{cell_number}-{image_number}.png')
-            (assets / name).write_bytes(base64.b64decode(bundle['image/png']))
+            name = names.get(key, f'{slug}-{cell_number}-{image_number}{formats[mime]}')
+            (assets / name).write_bytes(base64.b64decode(bundle[mime]))
             source = source.replace(f'attachment:{key}', f'assets/{name}')
             del attachments[key]
         cell['source'] = source

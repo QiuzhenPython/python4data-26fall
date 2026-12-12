@@ -146,6 +146,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-19}})
 - [幻灯片放映]({{slides:lecture-19}})
 
+### Lecture 20 · Math Visualization with Matplotlib
+
+本讲介绍函数曲线、三维曲面、数学标注、参数方程和极坐标绘图，并演示交互式图形与行波动画。
+
+- [阅读讲义](lectures/lecture-20.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-20}})
+- [幻灯片放映]({{slides:lecture-20}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

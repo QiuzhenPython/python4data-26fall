@@ -2,4 +2,5 @@ jupyter-book==2.2.0
 jupyterlite-core==0.8.8
 jupyterlite-pyodide-kernel==0.8.7
 jupyter-server==2.21.1
+jupyterlab_widgets==3.0.17
 PyYAML==6.0.4

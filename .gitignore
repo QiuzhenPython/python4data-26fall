@@ -2,6 +2,7 @@
 _build/
 .cache/
 static/pyodide/
+pypi/
 lectures/*.ipynb
 lectures/assets/
 .jupyterlite.doit.db*
