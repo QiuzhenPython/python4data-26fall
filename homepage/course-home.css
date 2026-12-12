@@ -248,7 +248,7 @@ h1 {
 }
 
 .lite-guide {
-  max-width: 64rem;
+  max-width: 51rem;
   padding-block: clamp(1.5rem, 4vw, 3rem) 3rem;
 }
 
@@ -281,34 +281,39 @@ h1 {
 }
 
 .lite-guide-intro {
-  max-width: 49rem;
-  margin: .55rem 0 1.15rem;
+  margin: .65rem 0 .9rem;
   color: var(--quiet);
 }
 
-.lite-guide-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.lite-guide-storage {
+  margin: 0 0 1.2rem;
+  padding: .8rem 1rem;
+  border-inline-start: 4px solid #427392;
+  background: #e9f2f8;
 }
+
+.lite-guide-storage strong { display: block; font-size: 1.06rem; }
 
 .lite-guide-panel {
   padding: clamp(.95rem, 2vw, 1.25rem);
   border: 1px solid var(--line);
-  border-top: 3px solid #7593ad;
   border-radius: .35rem;
   background: #fff;
-  font-size: .92rem;
-  line-height: 1.68;
+  line-height: 1.7;
 }
-
-.lite-guide-panel + .lite-guide-panel { border-top-color: #a18152; }
 
 .lite-guide-panel h2 {
-  margin: 0 0 .8rem;
-  font-size: 1.06rem;
+  margin: 0;
+  font-size: 1.35rem;
   line-height: 1.4;
 }
+
+.lite-guide-panel h3 {
+  margin: 1.15rem 0 .4rem;
+  font-size: 1.05rem;
+}
+
+.lite-guide-original { margin: .45rem 0 0; color: var(--quiet); }
 
 .lite-guide-panel ol {
   margin: 0;
@@ -320,7 +325,6 @@ h1 {
 .lite-guide-panel li::marker { color: var(--link); font-weight: 700; }
 .lite-guide-panel li p { margin: .1rem 0 0; color: var(--quiet); }
 
-.lite-guide-panel kbd,
 .lite-guide-panel code {
   padding: .06em .25em;
   border-radius: .2rem;
@@ -352,6 +356,28 @@ h1 {
   padding: .55rem .7rem;
   border-inline-start: 2px solid #a18152;
   background: var(--paper);
+}
+
+.lite-guide-publisher {
+  margin-top: 1.2rem;
+  border-block: 1px solid var(--line);
+}
+
+.lite-guide-publisher summary {
+  padding: .75rem 0;
+  color: var(--link);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lite-guide-publisher summary:focus-visible {
+  outline: 2px solid #316e9d;
+  outline-offset: 4px;
+}
+
+.lite-guide-publisher .lite-guide-panel {
+  margin-bottom: .75rem;
+  font-size: .92rem;
 }
 
 .lecture-list {
@@ -442,7 +468,6 @@ h1 {
 }
 
 @media (max-width: 900px) {
-  .lite-guide-grid { grid-template-columns: minmax(0, 1fr); }
   .lecture-row { grid-template-columns: minmax(0, 1fr); }
   .lecture-actions { justify-content: flex-start; margin-inline-start: 6.16rem; }
 }
