@@ -8,10 +8,10 @@ title: 面向数据与计算的 Python 编程
 
 ## Module 0 · Course Introduction
 
-了解课程的学习路径和 Notebook 的使用方式。打开入门讲义查看示例，或在浏览器中选择代码单元并按 `Shift+Enter` 运行。
+Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
-- [阅读入门讲义 · Lecture 02](lectures/lecture-02.ipynb)
-- [打开入门 Notebook]({{run:lecture-02}})
+- [在线预览课件（PDF）](course-materials/lecture-00-course-introduction.pdf)
+- [下载课件（PPTX）](course-materials/lecture-00-course-introduction.pptx)
 
 ## Module 1 · Python Programming Foundations
 

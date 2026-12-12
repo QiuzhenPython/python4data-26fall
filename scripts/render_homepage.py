@@ -3,7 +3,7 @@
 from html import escape
 from pathlib import Path
 import re
-from shutil import copyfile
+from shutil import copyfile, copytree
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 from markupsafe import Markup
@@ -30,6 +30,8 @@ def entry_links(text, site):
             if not (site / slug / 'index.html').is_file():
                 raise ValueError(f'Homepage links to a missing lecture: {target}')
             target = f'{slug}/'
+        if target.startswith('course-materials/') and not (site / target).is_file():
+            raise ValueError(f'Homepage links to a missing course file: {target}')
         if '{{' in target:
             raise ValueError(f'Homepage link did not resolve: {target}')
         links.append({'label': label, 'href': target, 'slug': slug})
@@ -82,6 +84,7 @@ def main():
     templates = root / 'homepage'
     rendering = Environment(loader=FileSystemLoader(templates), autoescape=select_autoescape(),
                             undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True)
+    copytree(root / 'course-materials', site / 'course-materials', dirs_exist_ok=True)
     course = read_homepage((root / 'index.md').read_text(encoding='utf-8'), site)
     html = rendering.get_template('index.html').render(course)
     (site / 'index.html').write_text(html, encoding='utf-8')

@@ -41,7 +41,7 @@
         {% if module.resources %}
         <ul class="intro-links">
           {% for resource in module.resources %}
-          <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}">{{ resource.label }}</a></li>
+          <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}"{% if resource.href.endswith('.pptx') %} download{% endif %}>{{ resource.label }}</a></li>
           {% endfor %}
         </ul>
         {% endif %}
