@@ -80,6 +80,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-11}})
 - [幻灯片放映]({{slides:lecture-11}})
 
+### Lecture 12 · Functional Programming Modules
+
+本讲介绍 Python 的函数式编程基础，以及如何用 `itertools`、`functools` 和 `operator` 处理迭代、缓存和排序等任务。
+
+- [阅读讲义](lectures/lecture-12.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-12}})
+- [幻灯片放映]({{slides:lecture-12}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

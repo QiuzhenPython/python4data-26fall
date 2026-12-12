@@ -26,6 +26,8 @@ project:
       children:
         - file: lectures/lecture-11.ipynb
           title: Lecture 11 · Iterators, Generators, Decorators and Context Managers
+        - file: lectures/lecture-12.ipynb
+          title: Lecture 12 · Functional Programming Modules
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
