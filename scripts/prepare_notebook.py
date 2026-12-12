@@ -23,6 +23,7 @@ LECTURES = (
     ('lecture-13', 'Lecture 13 · Tour of the Standard Library (Selected)'),
     ('lecture-14', 'Lecture 14 · Tour of the Standard Library (Others)'),
     ('lecture-15', 'Lecture 15 · The Mathematics Library'),
+    ('lecture-16', 'Lecture 16 · Numerical Computation with NumPy'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 

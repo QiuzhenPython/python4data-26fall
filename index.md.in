@@ -114,6 +114,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-15}})
 - [幻灯片放映]({{slides:lecture-15}})
 
+### Lecture 16 · Numerical Computation with NumPy
+
+本讲介绍 NumPy 数组、索引与切片、广播、矩阵运算和线性方程求解，并练习使用结构化数组。
+
+- [阅读讲义](lectures/lecture-16.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-16}})
+- [幻灯片放映]({{slides:lecture-16}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
