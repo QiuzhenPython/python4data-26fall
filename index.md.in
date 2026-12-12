@@ -231,4 +231,13 @@ title: 面向数据与计算的 Python 编程
 - [在 Colab 运行完整框架示例](https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/lecture-28.ipynb)
 - [幻灯片放映]({{slides:lecture-28}})
 
+### Lecture 29 · Classification and Regression with Keras
+
+本讲用 IMDb、Reuters 和 California Housing 演示二分类、多分类和回归。JupyterLite 提供相应的 NumPy 练习，Colab 提供完整的 Keras 示例。
+
+- [阅读讲义](lectures/lecture-29.ipynb)
+- [在浏览器中运行 NumPy 练习]({{run:lecture-29}})
+- [在 Colab 运行完整 Keras 示例](https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/lecture-29.ipynb)
+- [幻灯片放映]({{slides:lecture-29}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。

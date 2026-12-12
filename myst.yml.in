@@ -68,6 +68,8 @@ project:
       children:
         - file: lectures/lecture-28.ipynb
           title: Lecture 28 · Introduction to Deep Learning Frameworks
+        - file: lectures/lecture-29.ipynb
+          title: Lecture 29 · Classification and Regression with Keras
 site:
   template: book-theme
   options:

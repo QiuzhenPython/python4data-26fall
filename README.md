@@ -1,6 +1,6 @@
 # Python 课程网站本地试点
 
-Jupyter Book 2 提供课程首页、Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Parts 1–2 、Lecture 25 、Lecture 26 、Lecture 27 和 Lecture 28 阅读页。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，点击讲义开头的在线运行链接可在 JupyterLite 中打开同一份讲义。
+Jupyter Book 2 提供课程首页、Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Parts 1–2 、Lecture 25 、Lecture 26 、Lecture 27 、Lecture 28 和 Lecture 29 阅读页。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，点击讲义开头的在线运行链接可在 JupyterLite 中打开同一份讲义。
 
 ## 本地预览
 
@@ -18,7 +18,7 @@ bash build.sh
 bash preview.sh
 ```
 
-`build.sh` 为每讲生成阅读版和运行版 Notebook，并将附件图片导出到副本旁的 `assets/`。Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Part 2 、Lecture 25 、Lecture 26 、Lecture 27 和 Lecture 28 从 `source/` 下的公开副本构建。配套 Python 模块和示例数据与相应的浏览器 Notebook 放在同一目录。本地构建 Lecture 24 Part 1 时优先使用课程目录 `JupyterNoteBooks` 下的原始讲义。
+`build.sh` 为每讲生成阅读版和运行版 Notebook，并将附件图片导出到副本旁的 `assets/`。Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Part 2 、Lecture 25 、Lecture 26 、Lecture 27 、Lecture 28 和 Lecture 29 从 `source/` 下的公开副本构建。配套 Python 模块和示例数据与相应的浏览器 Notebook 放在同一目录。本地构建 Lecture 24 Part 1 时优先使用课程目录 `JupyterNoteBooks` 下的原始讲义。
 
 ## 在浏览器运行示例
 
