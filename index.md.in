@@ -212,4 +212,12 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-26}})
 - [幻灯片放映]({{slides:lecture-26}})
 
+### Lecture 27 · Clustering with scikit-learn – The Customer Personality Example
+
+本讲使用公开的 Customer Personality 数据，演示客户分群、K-Means、层次聚类、DBSCAN、Gaussian Mixture 和聚类评估。
+
+- [阅读讲义](lectures/lecture-27.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-27}})
+- [幻灯片放映]({{slides:lecture-27}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。

@@ -62,6 +62,8 @@ project:
           title: Lecture 25 · Classification with scikit-learn
         - file: lectures/lecture-26.ipynb
           title: Lecture 26 · Regression with scikit-learn
+        - file: lectures/lecture-27.ipynb
+          title: Lecture 27 · Clustering with scikit-learn
 site:
   template: book-theme
   options:
