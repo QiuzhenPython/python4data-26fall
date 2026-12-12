@@ -96,6 +96,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-13}})
 - [幻灯片放映]({{slides:lecture-13}})
 
+### Lecture 14 · Tour of the Standard Library (Others)
+
+本讲继续选讲 Python 标准库，涵盖文件操作、命令行参数、日期与时间、数据压缩、测试、模板和日志等工具。
+
+- [阅读讲义](lectures/lecture-14.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-14}})
+- [幻灯片放映]({{slides:lecture-14}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
