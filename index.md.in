@@ -188,4 +188,12 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-24-part-1}})
 - [幻灯片放映]({{slides:lecture-24-part-1}})
 
+### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 2)
+
+本讲通过可运行的示例介绍监督学习、聚类与降维、半监督学习、混合模型、异常检测和神经网络。
+
+- [阅读讲义](lectures/lecture-24-part-2.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-24-part-2}})
+- [幻灯片放映]({{slides:lecture-24-part-2}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。
