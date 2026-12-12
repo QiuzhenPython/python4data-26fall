@@ -34,15 +34,21 @@
       <div class="module-content">
         <h2 id="{{ module.id }}-title" lang="en">{{ module.name }}</h2>
         <p class="module-intro">{{ module.description }}</p>
-        {% if module.resources %}
-        <ul class="intro-links">
-          {% for resource in module.resources %}
-          <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}"{% if resource.href.endswith('.pptx') %} download{% endif %}>{{ resource.label }}</a></li>
-          {% endfor %}
-        </ul>
-        {% endif %}
-        {% if module.number == 0 %}
-        <p class="intro-guide" id="jupyterlite-guide"><a href="jupyterlite-guide/">JupyterLite 运行说明 <span aria-hidden="true">→</span></a></p>
+        {% if module.resources or module.number == 0 %}
+        <div class="intro-actions">
+          {% if module.resources %}
+          <ul class="intro-links" aria-label="模块课件">
+            {% for resource in module.resources %}
+            <li><a class="{{ 'intro-primary' if loop.first else 'intro-secondary' }}" href="{{ resource.href }}"{% if resource.href.endswith('.pptx') %} download{% endif %}>{{ resource.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if module.number == 0 %}
+          <div class="intro-guide" id="jupyterlite-guide">
+            <a class="intro-guide-button" href="jupyterlite-guide/">JupyterLite 运行说明 <span aria-hidden="true">→</span></a>
+          </div>
+          {% endif %}
+        </div>
         {% endif %}
         {% if module.lectures %}
         <ul class="lecture-list">

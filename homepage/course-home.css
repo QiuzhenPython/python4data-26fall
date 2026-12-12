@@ -189,9 +189,19 @@ h1 {
   list-style: none;
 }
 
-.intro-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-top: 1.4rem;
+  container-type: inline-size;
+}
 
-.intro-links a {
+.intro-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+
+.intro-links a,
+.intro-guide-button {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -208,17 +218,34 @@ h1 {
 .intro-secondary:hover { background: #e8eef3; }
 
 .intro-guide {
-  margin: .85rem 0 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid #a18152;
   scroll-margin-top: 1.15rem;
 }
 
-.intro-guide a,
+.intro-guide-button {
+  gap: .5rem;
+  border-color: #6c879d;
+  background: #e9f0f6;
+  color: var(--link);
+}
+
+.intro-guide-button:hover { background: #dce9f2; }
+
+@container (max-width: 39rem) {
+  .intro-guide {
+    flex-basis: 100%;
+    padding-block-start: .75rem;
+    padding-inline-start: 0;
+    border-block-start: 2px solid #a18152;
+    border-inline-start: 0;
+  }
+}
+
 .lite-guide a {
   color: var(--link);
   text-underline-offset: .2em;
 }
-
-.intro-guide a { font-weight: 650; }
 
 .lite-guide {
   max-width: 64rem;
@@ -442,5 +469,6 @@ h1 {
 
 @media (forced-colors: active) {
   .hero::before { display: none; }
-  .intro-links a, .lecture-actions a, .module-nav a { border: 1px solid ButtonText; }
+  .intro-links a, .intro-guide-button, .lecture-actions a, .module-nav a { border: 1px solid ButtonText; }
+  .intro-guide { border-color: ButtonText; }
 }
