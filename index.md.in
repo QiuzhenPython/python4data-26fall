@@ -104,6 +104,16 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-14}})
 - [幻灯片放映]({{slides:lecture-14}})
 
+## Module 3 · Python for Scientific Computing
+
+### Lecture 15 · The Mathematics Library
+
+本讲介绍 Python 标准库中的实数与复数运算、十进制与分数计算、伪随机数和描述性统计。
+
+- [阅读讲义](lectures/lecture-15.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-15}})
+- [幻灯片放映]({{slides:lecture-15}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

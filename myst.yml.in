@@ -32,6 +32,10 @@ project:
           title: Lecture 13 · Tour of the Standard Library (Selected)
         - file: lectures/lecture-14.ipynb
           title: Lecture 14 · Tour of the Standard Library (Others)
+    - title: Module 3 · Python for Scientific Computing
+      children:
+        - file: lectures/lecture-15.ipynb
+          title: Lecture 15 · The Mathematics Library
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
