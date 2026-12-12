@@ -1,0 +1,49 @@
+        <section class="lite-guide" id="jupyterlite-guide" aria-labelledby="jupyterlite-guide-title">
+          <div class="lite-guide-heading">
+            <h3 id="jupyterlite-guide-title">JupyterLite 运行说明</h3>
+            <a class="lite-guide-try" href="lite/lab/index.html?path=lecture-15.ipynb">打开 Lecture 15 试一试 <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="lite-guide-intro">在浏览器里就能编辑和运行 Python Notebook，无需安装 Python 或登录。保存后的改动只留在当前浏览器，课程网站仍提供已发布的版本。</p>
+          <div class="lite-guide-grid">
+            <section class="lite-guide-panel" aria-labelledby="lite-guide-use">
+              <h4 id="lite-guide-use">使用者 · 运行、保存和恢复</h4>
+              <ol>
+                <li>
+                  <strong>运行代码</strong>
+                  <p>从某一讲点击「在线运行」，选中一个代码单元，按 <kbd>Shift</kbd> + <kbd>Enter</kbd>。结果会出现在代码下方。第一次运行时，可能需要等 Python 内核加载完成。</p>
+                </li>
+                <li>
+                  <strong>修改并保存</strong>
+                  <p>可以修改代码或文字。点工具栏的保存按钮即可在这个浏览器里继续练习。想备份或提交作业时，在左侧文件列表中右键该文件，选 <span lang="en">Download</span> 下载 <code>.ipynb</code>。</p>
+                </li>
+                <li>
+                  <strong>查看网站发布版</strong>
+                  <p>用另一个浏览器打开同一链接即可，练习副本也能保留。若想在当前浏览器恢复，请先下载备份，关闭该 Notebook 标签页，再右键文件选 <span lang="en">Delete</span> 并确认。等文件列表刷新后，重新打开课程链接。</p>
+                </li>
+              </ol>
+              <figure class="lite-guide-figure">
+                <img src="course-materials/jupyterlite-file-menu.png" width="464" height="250" alt="在 JupyterLite 左侧文件列表中右键 Notebook 后，菜单里的 Delete 和 Download 选项" loading="lazy">
+                <figcaption>右键 Notebook 文件菜单的局部截图。</figcaption>
+              </figure>
+            </section>
+            <section class="lite-guide-panel" aria-labelledby="lite-guide-publish">
+              <h4 id="lite-guide-publish">发布者 · 更新课程网站</h4>
+              <ol>
+                <li>
+                  <strong>下载改好的 Notebook</strong>
+                  <p>在 JupyterLite 保存修改，再右键文件选 <span lang="en">Download</span>。以 Lecture 15 为例，下载的文件应名为 <code>lecture-15.ipynb</code>。</p>
+                </li>
+                <li>
+                  <strong>替换仓库中的源文件</strong>
+                  <p>进入 <a href="https://github.com/QiuzhenPython/python4data-26fall/tree/main/source">课程仓库的 <code>source</code> 目录</a>，选 <span lang="en">Add file</span> → <span lang="en">Upload files</span>，上传同名文件并提交到 <code>main</code>。这一步需要课程仓库的写入权限。</p>
+                </li>
+                <li>
+                  <strong>确认自动部署成功</strong>
+                  <p>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 等待 <span lang="en">Publish course to GitHub Pages</span> 显示绿色勾号。用另一个浏览器打开原来的课程链接，核对新版后即可把同一链接发给学生。</p>
+                </li>
+              </ol>
+              <p class="lite-guide-note"><strong>更新后仍显示旧内容？</strong> 已保存同名副本的同学会优先看到自己的版本，可以按「查看网站发布版」的步骤打开新版。</p>
+              <p class="lite-guide-note">讲义若有配图或配套数据，请把修改同步到仓库里的源 Notebook，并在发布后检查图片和文件是否都能正常使用。</p>
+            </section>
+          </div>
+        </section>

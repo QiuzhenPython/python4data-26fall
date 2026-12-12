@@ -207,6 +207,111 @@ h1 {
 .intro-secondary { color: var(--link); }
 .intro-secondary:hover { background: #e8eef3; }
 
+.lite-guide {
+  margin-top: 1.9rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.15rem;
+}
+
+.lite-guide-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .45rem 1rem;
+}
+
+.lite-guide h3 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.15vw, 1.8rem);
+  line-height: 1.3;
+}
+
+.lite-guide a {
+  color: var(--link);
+  text-underline-offset: .2em;
+}
+
+.lite-guide-try {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.lite-guide-intro {
+  max-width: 49rem;
+  margin: .55rem 0 1.15rem;
+  color: var(--quiet);
+}
+
+.lite-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.lite-guide-panel {
+  padding: clamp(.95rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid #7593ad;
+  border-radius: .35rem;
+  background: #fff;
+  font-size: .92rem;
+  line-height: 1.68;
+}
+
+.lite-guide-panel + .lite-guide-panel { border-top-color: #a18152; }
+
+.lite-guide-panel h4 {
+  margin: 0 0 .8rem;
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.lite-guide-panel ol {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+
+.lite-guide-panel li { padding-inline-start: .18rem; }
+.lite-guide-panel li + li { margin-top: .72rem; }
+.lite-guide-panel li::marker { color: var(--link); font-weight: 700; }
+.lite-guide-panel li p { margin: .1rem 0 0; color: var(--quiet); }
+
+.lite-guide-panel kbd,
+.lite-guide-panel code {
+  padding: .06em .25em;
+  border-radius: .2rem;
+  background: #eaeef0;
+  color: #254662;
+  font: .9em ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.lite-guide-figure { margin: 1rem 0 0; }
+
+.lite-guide-figure img {
+  display: block;
+  width: min(100%, 14.5rem);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+}
+
+.lite-guide-figure figcaption,
+.lite-guide-note {
+  margin: .5rem 0 0;
+  color: var(--quiet);
+  font-size: .85rem;
+}
+
+.lite-guide-note {
+  margin-top: .85rem;
+  padding: .55rem .7rem;
+  border-inline-start: 2px solid #a18152;
+  background: var(--paper);
+}
+
 .lecture-list {
   margin-top: 1.65rem;
   border-top: 1px solid var(--line);
@@ -295,6 +400,7 @@ h1 {
 }
 
 @media (max-width: 900px) {
+  .lite-guide-grid { grid-template-columns: minmax(0, 1fr); }
   .lecture-row { grid-template-columns: minmax(0, 1fr); }
   .lecture-actions { justify-content: flex-start; margin-inline-start: 6.16rem; }
 }
