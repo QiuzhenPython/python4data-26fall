@@ -204,4 +204,12 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-25}})
 - [幻灯片放映]({{slides:lecture-25}})
 
+### Lecture 26 · Regression with scikit-learn – The House Price Example
+
+本讲用 Ames 房屋销售数据演示特征工程、XGBoost 回归、交叉验证调参和残差诊断。
+
+- [阅读讲义](lectures/lecture-26.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-26}})
+- [幻灯片放映]({{slides:lecture-26}})
+
 在左侧目录选择讲次。打开在线 Notebook 后，点击代码单元，再按 `Shift+Enter` 运行。

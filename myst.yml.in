@@ -60,6 +60,8 @@ project:
           title: Lecture 24 · Scikit-learn (Part 2)
         - file: lectures/lecture-25.ipynb
           title: Lecture 25 · Classification with scikit-learn
+        - file: lectures/lecture-26.ipynb
+          title: Lecture 26 · Regression with scikit-learn
 site:
   template: book-theme
   options:

@@ -34,6 +34,7 @@ LECTURES = (
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
     ('lecture-24-part-2', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 2)'),
     ('lecture-25', 'Lecture 25 · Classification with scikit-learn – The CreditCard Example'),
+    ('lecture-26', 'Lecture 26 · Regression with scikit-learn – The House Price Example'),
 )
 
 
@@ -42,7 +43,7 @@ def extract_images(notebook, assets, slug):
         '4e363585-1e0a-4964-a443-fdf49c7b24e1.png': 'scikit-learn-api-workflow.png',
         'k-fold%20Cross%20Validation.png': 'k-fold-cross-validation.png',
     }
-    formats = {'image/png': '.png', 'image/gif': '.gif'}
+    formats = {'image/png': '.png', 'image/gif': '.gif', 'image/jpeg': '.jpg'}
     assets.mkdir(parents=True, exist_ok=True)
     for cell_number, cell in enumerate(notebook['cells'], 1):
         attachments = cell.get('attachments', {})
@@ -117,7 +118,7 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
     first_cell = notebook['cells'][0]
     if first_cell['cell_type'] == 'markdown':
         cover, separator, contents = ''.join(first_cell['source']).partition('\n---\n\n')
-        if (separator and cover.startswith('# *面向数据与计算的 Python 编程*')
+        if (separator and cover.startswith(('# *面向数据与计算的 Python 编程*', '# *Python Programming for Data and Computation*'))
                 and contents.startswith(('## Contents\n', '## Contents:\n'))):
             first_cell['source'] = re.sub(
                 r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents,
