@@ -164,6 +164,14 @@ title: 面向数据与计算的 Python 编程
 
 ## Module 4 · Python for Data Science
 
+### Lecture 22 · Introduction to Pandas
+
+本讲介绍 Pandas 的 Series 和 DataFrame、数据读写和清洗、分组与合并，以及时间序列和多级索引。
+
+- [阅读讲义](lectures/lecture-22.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-22}})
+- [幻灯片放映]({{slides:lecture-22}})
+
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)
 
 本讲介绍 scikit-learn 的常用接口，包括数据加载、特征预处理、模型评估与选择、Pipeline 和模型检查。

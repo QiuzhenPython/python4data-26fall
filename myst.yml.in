@@ -50,6 +50,8 @@ project:
           title: Lecture 21 · Case Study – From Math Problem to Code
     - title: Module 4 · Python for Data Science
       children:
+        - file: lectures/lecture-22.ipynb
+          title: Lecture 22 · Introduction to Pandas
         - file: lectures/lecture-24-part-1.ipynb
           title: Lecture 24 · Scikit-learn (Part 1)
 site:
