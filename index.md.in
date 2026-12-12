@@ -154,6 +154,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-20}})
 - [幻灯片放映]({{slides:lecture-20}})
 
+### Lecture 21 · Case Study – From Math Problem to Code
+
+本讲通过阻尼弹簧和 SIR 模型两个案例，展示如何把数学问题转成可求解、可检验、可视化的 Python 程序。
+
+- [阅读讲义](lectures/lecture-21.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-21}})
+- [幻灯片放映]({{slides:lecture-21}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

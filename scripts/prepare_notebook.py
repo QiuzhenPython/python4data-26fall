@@ -28,6 +28,7 @@ LECTURES = (
     ('lecture-18', 'Lecture 18 · Symbolic Computation with SymPy'),
     ('lecture-19', 'Lecture 19 · Advanced NumPy'),
     ('lecture-20', 'Lecture 20 · Math Visualization with Matplotlib'),
+    ('lecture-21', 'Lecture 21 · Case Study – From Math Problem to Code'),
     ('lecture-24-part-1', 'Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)'),
 )
 
