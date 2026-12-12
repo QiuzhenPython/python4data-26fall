@@ -122,6 +122,14 @@ title: 面向数据与计算的 Python 编程
 - [在浏览器中运行 Notebook]({{run:lecture-16}})
 - [幻灯片放映]({{slides:lecture-16}})
 
+### Lecture 17 · Numerical Computation with SciPy
+
+本讲介绍 SciPy 的数值积分、插值、优化、求根和常微分方程求解，并用 Matplotlib 展示结果。
+
+- [阅读讲义](lectures/lecture-17.ipynb)
+- [在浏览器中运行 Notebook]({{run:lecture-17}})
+- [幻灯片放映]({{slides:lecture-17}})
+
 ## Module 4 · Python for Data Science
 
 ### Lecture 24 · Key Functions and Algorithms in Scikit-learn (Part 1)

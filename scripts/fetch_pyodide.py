@@ -1,4 +1,4 @@
-"""Bundle Pyodide and the packages used by the runnable lecture."""
+"""Bundle Pyodide and the packages used by the runnable lectures."""
 
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
@@ -36,7 +36,10 @@ def main():
     lock_data = lock_file.read_bytes() if lock_file.is_file() else fetch(base, lock_file.name)
     packages = json.loads(lock_data)['packages']
     files = dict.fromkeys(('pyodide.mjs', 'pyodide.asm.mjs', 'pyodide.asm.wasm', 'python_stdlib.zip'))
-    pending = ['micropip', 'packaging', 'ipython', 'jedi', 'numpy', 'pandas', 'scikit-learn']
+    pending = [
+        'micropip', 'packaging', 'ipython', 'jedi',
+        'numpy', 'scipy', 'matplotlib', 'pandas', 'scikit-learn',
+    ]
     while pending:
         package = re.sub(r'[-_.]+', '-', pending.pop()).lower()
         entry = packages[package]

@@ -38,6 +38,8 @@ project:
           title: Lecture 15 · The Mathematics Library
         - file: lectures/lecture-16.ipynb
           title: Lecture 16 · Numerical Computation with NumPy
+        - file: lectures/lecture-17.ipynb
+          title: Lecture 17 · Numerical Computation with SciPy
     - title: Module 4 · Python for Data Science
       children:
         - file: lectures/lecture-24-part-1.ipynb
