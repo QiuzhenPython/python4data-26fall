@@ -115,6 +115,11 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
             cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
+        # JupyterLite renders HTML line arrays with commas between the lines.
+        for output in cell.get('outputs', []):
+            data = output.get('data', {})
+            if isinstance(data.get('text/html'), list):
+                data['text/html'] = ''.join(data['text/html'])
     write_notebook(browser_notebook, browser_file)
 
     # The reading page has its own title. Start its notebook content at Contents.
