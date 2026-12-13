@@ -98,6 +98,7 @@ def main():
     (site / 'index.html').write_text(html, encoding='utf-8')
     guide = site / 'jupyterlite-guide'
     guide.mkdir(exist_ok=True)
+    copytree(templates / 'guide-images', guide / 'images', dirs_exist_ok=True)
     guide_html = rendering.get_template('jupyterlite-guide.html').render(course)
     (guide / 'index.html').write_text(guide_html, encoding='utf-8')
     copyfile(templates / 'course-home.css', site / 'course-home.css')
