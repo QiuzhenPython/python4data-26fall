@@ -22,26 +22,22 @@
     </p>
 
     <section class="lite-guide-panel" aria-labelledby="lite-guide-use">
-      <h2 id="lite-guide-use">如何查看原发布版</h2>
-      <p class="lite-guide-original">原发布版是课程网站当前发布的版本。如果这个浏览器已经保存了同名副本，刷新页面后仍会优先打开你自己的副本。</p>
+      <h2 id="lite-guide-use">打开新版，找回以前的练习</h2>
+      <p class="lite-guide-original">从课程首页或讲义页点击「在线运行」或「幻灯片放映」，就会打开这讲的最新版本。每份讲义单独更新。版本相同时，可以接着上次保存的进度学习。</p>
 
-      <h3>方法一 · 在另一个浏览器查看</h3>
+      <h3>老师更新了讲义</h3>
       <ol>
-        <li>复制该讲「在线运行」的链接，也可以直接复制 JupyterLite 地址栏中的网址。</li>
-        <li>用另一个浏览器打开同一链接。例如平时用 Chrome，就用 Safari 或 Edge 打开。只要那个浏览器里没有保存过同名副本，就会打开网站当前的发布版。原浏览器里的练习可以继续保留。</li>
+        <li>如果正在编辑，请先保存练习，再从课程页面重新打开这讲。已经打开的标签页会保留原来的内容。</li>
+        <li>查看文件名末尾的版本号。例如 <code>lecture-02-v123456789abc.ipynb</code> 中，<code>v</code> 后的字符用来区分版本。</li>
       </ol>
 
-      <h3>方法二 · 在当前浏览器恢复</h3>
+      <h3>继续以前的练习</h3>
       <ol>
-        <li><strong>先备份自己的练习。</strong> 在 JupyterLite 左侧文件列表找到该 Notebook，例如 <code>lecture-02.ipynb</code>，右键选择 <span lang="en">Download</span>，保存到电脑。</li>
-        <li><strong>关闭该 Notebook 标签页。</strong> 点击 Notebook 标签页上的 ×，保留 JupyterLite 网页。</li>
-        <li><strong>删除浏览器里的副本。</strong> 在左侧文件列表右键同一个文件，选 <span lang="en">Delete</span> 并确认。</li>
-        <li><strong>重新打开讲义。</strong> 等文件列表刷新后，再从课程首页点击这讲的「在线运行」。页面会加载网站当前发布的版本。</li>
+        <li>在同一台设备、同一个浏览器里打开 JupyterLite。在左侧文件列表中找到对应讲次，有配套文件的讲义请先进入同名文件夹。拖宽左侧栏可以查看完整文件名。</li>
+        <li>双击旧版本号的文件即可继续编辑。启用版本号之前保存的文件仍用原名，例如 <code>lecture-02.ipynb</code>。新版和以前的笔记各自独立。</li>
+        <li>需要备份或换设备时，右键点击文件，选择 <span lang="en">Download</span> 下载到电脑。清除浏览器的站点数据会移除本地练习。</li>
       </ol>
-      <figure class="lite-guide-figure">
-        <img src="../course-materials/jupyterlite-file-menu.png" width="464" height="250" alt="在 JupyterLite 左侧文件列表中右键 Notebook 后，菜单里的 Delete 和 Download 选项" loading="lazy">
-        <figcaption>右键 Notebook 文件，先用 Download 备份，再用 Delete 删除浏览器里的副本。</figcaption>
-      </figure>
+      <p class="lite-guide-note">想查看未经自己修改的发布版，可以用另一个浏览器打开课程链接。</p>
     </section>
 
     <details class="lite-guide-publisher">
@@ -50,7 +46,7 @@
         <ol>
           <li>
             <strong>下载改好的 Notebook</strong>
-            <p>在 JupyterLite 保存修改，再右键文件选 <span lang="en">Download</span>。以 Lecture 2 为例，下载的文件应名为 <code>lecture-02.ipynb</code>。</p>
+            <p>在 JupyterLite 保存修改，右键选择 <span lang="en">Download</span>。上传前请去掉文件名末尾的版本号，以 Lecture 2 为例，仓库中的文件名为 <code>lecture-02.ipynb</code>。</p>
           </li>
           <li>
             <strong>替换仓库中的源文件</strong>
@@ -58,10 +54,9 @@
           </li>
           <li>
             <strong>确认自动部署成功</strong>
-            <p>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 等待 <span lang="en">Publish course to GitHub Pages</span> 显示绿色勾号。用另一个浏览器打开原来的课程链接，核对新版后即可把同一链接发给学生。</p>
+            <p>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 等待 <span lang="en">Publish course to GitHub Pages</span> 显示绿色勾号。重新打开原来的课程链接，核对新版后即可把同一链接发给学生。</p>
           </li>
         </ol>
-        <p class="lite-guide-note"><strong>更新后仍显示旧内容？</strong> 已保存同名副本的同学会优先看到自己的版本，可以按「如何查看原发布版」的步骤打开新版。</p>
         <p class="lite-guide-note">讲义若有配图或配套数据，请把修改同步到仓库里的源 Notebook，并在发布后检查图片和文件是否都能正常使用。</p>
       </div>
     </details>

@@ -1,7 +1,61 @@
-"""Point the generated JupyterLite site to the bundled kernel when available."""
+"""Configure the bundled kernel and version the editable course notebooks."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
+import re
+from shutil import copyfile
+
+
+def version_notebooks(lite):
+    # Keep the public download URLs. Lab lists one version per lecture, alongside
+    # any older files the student saved in this browser.
+    indexes = {}
+    versions = {}
+    for index in sorted((lite / 'api' / 'contents').rglob('all.json')):
+        listing = json.loads(index.read_text(encoding='utf-8'))
+        indexes[index] = listing
+        for item in listing['content']:
+            if not re.fullmatch(r'lecture-\d+(?:-part-\d+)?\.ipynb', item['name']):
+                continue
+            path = Path(item['path'])
+            source = lite / 'files' / path
+            revision = sha256(source.read_bytes()).hexdigest()[:12]
+            version = path.with_name(f'{path.stem}-v{revision}.ipynb')
+            copyfile(source, lite / 'files' / version)
+            versions[path.as_posix()] = version.as_posix()
+            item.update(name=version.name, path=version.as_posix())
+
+    # A new catalog URL avoids mixing an old browser-cached index with new paths.
+    digest = sha256(json.dumps(versions, sort_keys=True).encode()).hexdigest()[:12]
+    catalog = f'all-{digest}.json'
+    for index, listing in indexes.items():
+        index.with_name(catalog).write_text(json.dumps(listing), encoding='utf-8')
+    manifest = {'catalog': catalog, 'paths': versions}
+    (lite / 'notebook-versions.json').write_text(json.dumps(manifest), encoding='utf-8')
+
+
+def configure_lab(root, lite):
+    # Run before Lab resolves ?path= or restores its workspace. Leave the
+    # original launcher available to JupyterLite's other applications.
+    launcher = (lite / 'config-utils.js').read_text(encoding='utf-8')
+    hook = 'const config = await jupyterConfigData();'
+    if launcher.count(hook) != 1:
+        raise ValueError('Check the JupyterLite configuration hook after upgrading')
+    # A cached configuration can point to extension bundles from a prior build.
+    launcher = launcher.replace('fetch(liteUrl)', "fetch(liteUrl, { cache: 'reload' })")
+    resolver = (root / 'assets' / 'notebook-versions.js').read_text(encoding='utf-8')
+    launcher = launcher.replace(hook, hook + '\n  await selectCourseVersion(config);')
+    launcher += '\n' + resolver
+    revision = sha256(launcher.encode()).hexdigest()[:12]
+    filename = f'course-config-{revision}.js'
+    (lite / filename).write_text(launcher, encoding='utf-8')
+    index = lite / 'lab' / 'index.html'
+    html, count = re.subn(r"\.\./(?:config-utils\.js(?:\?[^']*)?|course-config-[a-f0-9]+\.js)'",
+                          f"../{filename}'", index.read_text(encoding='utf-8'))
+    if count != 1:
+        raise ValueError('Cannot locate the JupyterLite Lab launcher')
+    index.write_text(html, encoding='utf-8')
 
 
 if __name__ == '__main__':
@@ -18,3 +72,5 @@ if __name__ == '__main__':
         url = defaults['jupyter-config-data']['litePluginSettings'][plugin]['pyodideUrl']
     settings.setdefault(plugin, {})['pyodideUrl'] = url
     config_file.write_text(json.dumps(config, indent=2) + '\n', encoding='utf-8')
+    version_notebooks(lite)
+    configure_lab(root, lite)

@@ -1,0 +1,28 @@
+// Local files and checkpoints belong to their original paths. Only resolve the
+// launch URL, so even a tab left open during a release can save its own work.
+async function selectCourseVersion(config) {
+  const manifest = new URL('notebook-versions.json', import.meta.url);
+  let versions;
+  try {
+    const response = await fetch(manifest, { cache: 'no-store' });
+    if (!response.ok) throw new Error(response.statusText);
+    versions = await response.json();
+  } catch (error) {
+    console.warn('Course versions unavailable. Opening the regular file browser.', error);
+    return;
+  }
+
+  config.contentsAllJsonFile = versions.catalog;
+  const url = new URL(window.location.href);
+  const path = url.searchParams.get('path') || url.searchParams.get('lecture');
+  if (!path) return;
+
+  // Both the original course link and bookmarks from older releases work.
+  const original = path.replace(/-v[0-9a-f]{12}\.ipynb$/, '.ipynb');
+  const current = versions.paths[original];
+  if (typeof current !== 'string') return;
+  // Lab removes "path" after opening a file. Keep a target for reloads and RISE.
+  url.searchParams.set('lecture', current);
+  url.searchParams.set('path', current);
+  history.replaceState(history.state, '', url);
+}
