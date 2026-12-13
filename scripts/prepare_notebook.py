@@ -90,6 +90,19 @@ def replace_anchors(notebook, prefix=''):
                 cell['source'] = cell['source'].replace(f'](#{original})', f'](#{scoped})')
 
 
+def normalize_output_text(output):
+    # JupyterLite can insert commas between nbformat text fragments. The
+    # fragments already contain line breaks. Leave JSON and tracebacks intact.
+    if output.get('output_type') == 'stream':
+        parts = output.get('text')
+        if isinstance(parts, list) and len(parts) > 1:
+            output['text'] = ''.join(parts)
+    data = output.get('data', {})
+    for mime, parts in data.items():
+        if mime.startswith('text/') and isinstance(parts, list) and len(parts) > 1:
+            data[mime] = ''.join(parts)
+
+
 def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, browser_path):
     filename = f'{slug}.ipynb'
     original = demo / 'source' / filename
@@ -115,11 +128,8 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
             cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
-        # JupyterLite renders HTML line arrays with commas between the lines.
         for output in cell.get('outputs', []):
-            data = output.get('data', {})
-            if isinstance(data.get('text/html'), list):
-                data['text/html'] = ''.join(data['text/html'])
+            normalize_output_text(output)
     write_notebook(browser_notebook, browser_file)
 
     # The reading page has its own title. Start its notebook content at Contents.
