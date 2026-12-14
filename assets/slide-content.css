@@ -220,3 +220,19 @@ body[data-jp-theme-light="false"] .rise-lite-overlay,
 
 .rise-lite-contents:is(:hover, :focus-visible) { text-decoration: underline; }
 @media print { .rise-lite-contents { display: none; } }
+
+.rise-lite-runtime-note {
+  position: fixed;
+  z-index: 10003;
+  bottom: 3.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85vw;
+  padding: .65rem 1rem;
+  border-radius: .4rem;
+  color: white;
+  background: #142942;
+  font: 16px/1.5 var(--jp-content-font-family);
+}
+@media print { .rise-lite-runtime-note { display: none; } }

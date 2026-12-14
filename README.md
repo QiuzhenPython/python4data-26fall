@@ -53,3 +53,9 @@ GitHub Actions 从 `source/` 下的公开 Notebook 构建课程网站，并为�
 Colab 直接读取 GitHub 上的讲义。讲义插图使用课程网站的完整 HTTPS 地址，例如 `https://qiuzhenpython.github.io/python4data-26fall/lite/files/assets/lecture-28-4-1.png`。源文件在同一个 Markdown 单元格中保留同名原图附件。发布时从附件生成站内图片，不需要从远程下载。移动章节时请保留已有文件名。
 
 如果 Colab 保存后丢失附件，构建会按图片名从该讲义的 Git 历史中找回原图。新插入的 Jupyter 附件需要同时使用已发布的图片网址，单独的 `attachment:` 引用在 Colab 中无法显示。
+
+## 第 28、29 讲的运行与放映
+
+从讲义标题进入阅读页，用 Colab 或安装了相应依赖的本地 Jupyter Notebook 运行深度学习代码。第 28、29 讲的旧「在线运行」链接会回到讲义。放映仍由 RISE Lite 提供，退出时回到讲义，执行练习产生的输出仅保存在当前浏览器副本中。
+
+源文件直接使用普通 Python 代码。构建脚本只在放映副本中标记需要 Colab 的代码。框架示例保留已保存的输出，尝试运行时会提示切换环境。新增代码默认受保护，需要在放映时运行的独立 NumPy 练习可将其单元格 ID 加入 `scripts/lecture_runtime.py` 中的 `NUMPY_CELLS`。

@@ -34,25 +34,50 @@
 +    cell.disposed.connect(() => metadataChanged.disconnect(sync));
 @@ -215,0 +222 @@
 +    if (panel.isDisposed) return;
-@@ -342,2 +349,4 @@
+@@ -245 +252,6 @@
+-  if (old.classList.contains('fragment')) fresh.classList.add('fragment');
++  if (old.classList.contains('fragment')) {
++    for (const name of ['fragment', 'visible', 'current-fragment']) {
++      fresh.classList.toggle(name, old.classList.contains(name));
++    }
++    if (old.dataset.fragmentIndex) fresh.dataset.fragmentIndex = old.dataset.fragmentIndex;
++  }
+@@ -246,0 +259,14 @@
++}
++
++// The browser runtime cannot execute deep learning frameworks. Check both
++// execution shortcuts before submitting anything or replacing saved output.
++function needsColab(cell: Cell, overlay: HTMLElement): boolean {
++  if (cell.model.getMetadata('course_colab_only') !== true) return false;
++  overlay.querySelector('.rise-lite-runtime-note')?.remove();
++  const note = document.createElement('div');
++  note.className = 'rise-lite-runtime-note';
++  note.setAttribute('role', 'status');
++  note.textContent = '请在 Colab 或已安装所需库的本地 Jupyter Notebook 中运行此示例。';
++  overlay.appendChild(note);
++  window.setTimeout(() => note.remove(), 4500);
++  return true;
+@@ -260,0 +287 @@
++    if (needsColab(cell, overlay)) return;
+@@ -342,2 +369,4 @@
 -  if (inferred !== notebookPath) {
 -    const inferredUrl = new URL(`../files/${inferred}`, window.location.href).href;
 +  // Published lectures share one layout. Keep notebook-specific CSS as a fallback.
 +  const layoutFiles = inferred !== notebookPath ? ['lecture.css', inferred] : ['lecture.css'];
 +  for (const file of layoutFiles) {
 +    const layoutUrl = new URL(`../files/${file}`, window.location.href).href;
-@@ -345 +354 @@
+@@ -345 +374 @@
 -      const response = await fetch(inferredUrl);
 +      const response = await fetch(layoutUrl);
-@@ -348 +357 @@
+@@ -348 +377 @@
 -        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), inferredUrl);
 +        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), layoutUrl);
-@@ -349,0 +359 @@
+@@ -349,0 +379 @@
 +        break;
-@@ -351 +361 @@
+@@ -351 +381 @@
 -    } catch (error) { console.warn(`RISE Lite could not load ${inferredUrl}`, error); }
 +    } catch (error) { console.warn(`RISE Lite could not load ${layoutUrl}`, error); }
-@@ -361 +371,10 @@
+@@ -361 +391,10 @@
 -  if (activeDeck) return;
 +  if (panel.isDisposed || activeDeck || startingPresentation) return;
 +  startingPresentation = true;
@@ -64,7 +89,7 @@
 +}
 +
 +async function createPresentation(panel: NotebookPanel, options: Options): Promise<void> {
-@@ -366 +385,19 @@
+@@ -366 +405,19 @@
 -  notebook.widgets.forEach((_cell, index) => notebook.renderCellOutputs(index));
 +  // Long notebooks can still have offscreen Markdown placeholders when
 +  // auto-presentation starts. They need attachment before cell.ready resolves.
@@ -85,15 +110,40 @@
 +      }));
 +    }
 +  }));
-@@ -367,0 +405 @@
+@@ -367,0 +425 @@
 +  if (panel.isDisposed) return;
-@@ -404,0 +443 @@
+@@ -404,0 +463 @@
 +  if (panel.isDisposed) return;
-@@ -414,0 +454 @@
+@@ -414,0 +474 @@
 +    disableLayout: true,
-@@ -468,0 +509 @@
+@@ -425 +485,12 @@
+-    notebook.notebookConfig = originalNotebookConfig; panel.activate();
++    notebook.notebookConfig = originalNotebookConfig;
++    // Activating the Lab panel also changes the URL. Return directly to
++    // the reading page instead when this is a presentation-only launch.
++    const slug = nbMeta.course_slides_only;
++    if (typeof slug === 'string' && /^lecture-\d+$/.test(slug) && deepLink.get('presentation') === '1') {
++      // Running a NumPy cell marks its output dirty. Persist the browser
++      // copy before leaving so Lab's unsaved-changes guard does not interrupt.
++      if (panel.context.model.dirty) await panel.context.save();
++      window.location.replace(new URL('../../' + slug + '/', window.location.href));
++      return;
++    }
++    panel.activate();
+@@ -440,3 +511,5 @@
+-      event.preventDefault();
+-      const current = overlay.querySelector<HTMLElement>('.reveal .present [data-rise-lite-active=true]') ??
+-        overlay.querySelector<HTMLElement>('.reveal .present [data-rise-lite-cell-index]');
++      event.preventDefault(); event.stopPropagation();
++      const slide = deck.getCurrentSlide();
++      const current = slide?.querySelector<HTMLElement>('[data-rise-lite-active=true]') ??
++        (nbMeta.course_slides_only ? slide?.querySelector<HTMLElement>('.jp-CodeCell:not(.fragment), .jp-CodeCell.fragment.visible') : null) ??
++        slide?.querySelector<HTMLElement>('[data-rise-lite-cell-index]');
+@@ -444,0 +518 @@
++      if (needsColab(notebook.widgets[index], overlay)) return;
+@@ -468,0 +543 @@
 +  installNavigation(panel, overlay, deck);
-@@ -541 +582,4 @@
+@@ -541 +616,4 @@
 -      if (autoPresent && !autoStarted) {
 +      installNavigation(panel, panel.content.node);
 +      // A restored workspace may open an older student copy before the requested lecture.

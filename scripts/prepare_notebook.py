@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 
+from lecture_runtime import NUMPY_CELLS, colab_url, configure_presentation
 from notebook_navigation import navigation
 from notebook_protection import history, image_name, protect_notebook
 
@@ -126,6 +127,7 @@ def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, brow
     if browser_path.parent != Path('.'):
         shutil.copytree(demo / 'source' / slug, browser_file.parent, dirs_exist_ok=True)
     browser_notebook = deepcopy(notebook)
+    configure_presentation(browser_notebook, slug)
     # Downloads from JupyterLite must still resolve images when opened in Colab.
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
@@ -177,11 +179,12 @@ def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, brow
             '---\n'
         ),
     })
+    action = '在 Colab 中运行' if slug in NUMPY_CELLS else '在线运行'
     notebook['cells'].insert(1, {
         'cell_type': 'markdown',
         'id': f'{slug}-run-link',
         'metadata': {},
-        'source': f'[在线运行 {title.partition(" · ")[0]}]({run_url}) · [幻灯片放映]({presentation_url})\n',
+        'source': f'[{action} {title.partition(" · ")[0]}]({run_url}) · [幻灯片放映]({presentation_url})\n',
     })
     write_notebook(notebook, archive / filename)
 
@@ -196,8 +199,9 @@ def main():
         browser_path = Path(f'{slug}.ipynb')
         if (demo / 'source' / slug).is_dir():
             browser_path = Path(slug) / browser_path
-        run_url = f'{web_root}/lite/lab/index.html?path={browser_path.as_posix()}'
-        presentation_url = f'{run_url}&presentation=1'
+        lite_url = f'{web_root}/lite/lab/index.html?path={browser_path.as_posix()}'
+        presentation_url = f'{lite_url}&presentation=1'
+        run_url = colab_url(slug) if slug in NUMPY_CELLS else lite_url
         prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, browser_path)
         (interactive / f'{slug}.css').unlink(missing_ok=True)
         homepage = homepage.replace('{{run:' + slug + '}}', run_url)

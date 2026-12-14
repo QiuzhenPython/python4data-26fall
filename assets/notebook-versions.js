@@ -21,6 +21,14 @@ async function selectCourseVersion(config) {
   const original = path.replace(/-v[0-9a-f]{12}\.ipynb$/, '.ipynb');
   const current = versions.paths[original];
   if (typeof current !== 'string') return;
+  // Legacy run links for deep learning now lead to the reading page.
+  // Keep the underlying notebook for presentations and existing personal files.
+  const slug = versions.slidesOnly?.[original];
+  const mode = url.searchParams.get('presentation') ?? url.searchParams.get('rise') ?? '';
+  if (slug && !/^(1|true|yes)$/i.test(mode)) {
+    window.location.replace(new URL('../../' + slug + '/', url));
+    return;
+  }
   // Lab removes "path" after opening a file. Keep a target for reloads and RISE.
   url.searchParams.set('lecture', current);
   url.searchParams.set('path', current);

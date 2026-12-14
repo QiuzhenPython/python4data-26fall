@@ -81,7 +81,7 @@ def main():
                      '}\n')
     rules.append('''/* Use the hidden outline's space on lecture reading pages. */
 @media (min-width: 1024px) {
-  article.article-grid:has(> .myst-jp-nb-block a[href*="/lite/lab/index.html?path="][href$=".ipynb"])
+  article.article-grid:has(> .myst-jp-nb-block a[href*="/lite/lab/index.html?path="][href$="presentation=1"])
     > :is(.myst-fm-block, .myst-jp-nb-block) {
     grid-column-end: page-inset-end;
   }

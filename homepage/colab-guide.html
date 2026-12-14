@@ -18,7 +18,7 @@
       <a class="lite-guide-try" href="{{ lecture28 }}">打开 Lecture 28 <span aria-hidden="true">→</span></a>
     </div>
     <p class="lite-guide-intro">Google Colab 在云端运行 Python。你可以直接在浏览器中修改代码、训练模型、查看结果，无需在电脑上安装深度学习框架。</p>
-    <p class="lite-guide-storage"><strong>Colab 需要海外网络环境</strong>请确保网络能稳定访问 Google 服务。运行代码还需登录 Google 账号并连接云端运行时。若无法连接，可在<a href="../#module-5">课程首页</a>选择「在线运行」，用 <a href="../jupyterlite-guide/">JupyterLite</a> 完成 NumPy 练习。</p>
+    <p class="lite-guide-storage"><strong>Colab 需要海外网络环境</strong>请确保网络能稳定访问 Google 服务。运行代码还需登录 Google 账号并连接云端运行时。若无法连接，可在本地 Jupyter Notebook 的 Python 环境中安装所需库，运行相应示例。</p>
     <nav class="guide-nav" aria-label="说明目录">
       <a href="#compare">如何选择运行环境</a>
       <a href="#run">连接与运行</a>
@@ -28,14 +28,14 @@
 
     <section class="lite-guide-panel" aria-labelledby="compare">
       <h2 id="compare">如何选择运行环境</h2>
-      <p class="lite-guide-original">以 Lecture 28 为例，想自己用 NumPy 计算梯度，选「在线运行」。想比较 TensorFlow 和 PyTorch 如何训练同一个分类器，选「Colab」。</p>
+      <p class="lite-guide-original">第 28、29 讲使用 TensorFlow、PyTorch、Keras 和 JAX 等深度学习框架。点击讲义标题可阅读内容，选择「Colab」可运行示例，选择「放映」可查看幻灯片。</p>
       <table class="guide-compare" aria-labelledby="compare">
         <thead>
           <tr><th scope="col">JupyterLite · 在线运行</th><th scope="col">Colab · 云端运行</th></tr>
         </thead>
         <tbody>
           <tr><td>无需登录，使用本机浏览器计算。</td><td>登录 Google 账号后，使用云端 CPU，也可选择 GPU 加速训练。</td></tr>
-          <tr><td>在第 28、29 讲中可做 NumPy 练习。运行框架示例时，代码会提示切换环境。</td><td>可运行第 28 讲的 TensorFlow、PyTorch、Keras 和 JAX 示例，以及第 29 讲的 Keras 分类与回归实验。</td></tr>
+          <tr><td>适合前面各讲的 Python、NumPy、pandas 和 scikit-learn 练习。</td><td>可运行第 28 讲的 TensorFlow、PyTorch、Keras 和 JAX 示例，以及第 29 讲的 Keras 分类与回归实验。</td></tr>
           <tr><td>个人副本保存在当前浏览器中。</td><td>副本可存入 Google 云端硬盘，换设备后可继续编辑。</td></tr>
         </tbody>
       </table>
@@ -64,7 +64,7 @@
 
     <section class="lite-guide-panel" aria-labelledby="slides">
       <h2 id="slides">幻灯片放映</h2>
-      <p class="lite-guide-original">课程首页的「放映」使用 JupyterLite 和 RISE Lite，按讲义预设的分页逐步显示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>后，用左右方向键翻页，按 <kbd>Esc</kbd> 返回 Notebook。</p>
+      <p class="lite-guide-original">课程首页的「放映」使用 JupyterLite 和 RISE Lite，按讲义预设的分页逐步显示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>后，用左右方向键翻页，按 <kbd>Esc</kbd> 返回讲义。放映中可以运行 NumPy 练习，深度学习示例请在 Colab 或本地运行。</p>
       <p class="lite-guide-original">要边放映边运行深度学习代码，可在 Colab 中选择 <strong lang="en">View → Start slideshow from beginning</strong>，或直接<a href="{{ lecture28 }}#slideshowMode=true">用 Colab 放映第 28 讲</a>。Colab 通常将每个单元单独显示为一页，分页和逐步显示效果可能与课程首页的「放映」不同。</p>
     </section>
 
@@ -74,7 +74,7 @@
         <ol>
           <li><strong>检查内容。</strong>在 Colab 中按顺序运行修订后的讲义，核对输出和配图。发布前移除私人信息和临时文件路径。</li>
           <li><strong>提交到课程仓库。</strong>有写入权限的教师可选择 <span lang="en">File → Save a copy in GitHub</span>，指定 <a href="https://github.com/QiuzhenPython/python4data-26fall/tree/main/source">课程仓库</a>和原文件路径，如 <code>source/lecture-28.ipynb</code>。建议先在单独分支核对图片及 <code>slide</code>、<code>fragment</code> 标记，再合并至 <code>main</code>。</li>
-          <li><strong>核对发布结果。</strong>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 确认部署成功后，分别检查阅读页、在线运行和放映效果。仅保存到个人云端硬盘不会更新课程网站。</li>
+          <li><strong>核对发布结果。</strong>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 确认部署成功后，分别检查讲义、Colab 和放映效果。仅保存到个人云端硬盘不会更新课程网站。</li>
         </ol>
       </div>
     </details>

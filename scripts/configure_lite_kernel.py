@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from shutil import copyfile
 
+from lecture_runtime import NUMPY_CELLS
+
 
 def version_notebooks(lite):
     # Keep the public download URLs. Lab lists one version per lecture, alongside
@@ -31,7 +33,8 @@ def version_notebooks(lite):
     catalog = f'all-{digest}.json'
     for index, listing in indexes.items():
         index.with_name(catalog).write_text(json.dumps(listing), encoding='utf-8')
-    manifest = {'catalog': catalog, 'paths': versions}
+    slides_only = {path: Path(path).stem for path in versions if Path(path).stem in NUMPY_CELLS}
+    manifest = {'catalog': catalog, 'paths': versions, 'slidesOnly': slides_only}
     (lite / 'notebook-versions.json').write_text(json.dumps(manifest), encoding='utf-8')
 
 
