@@ -26,6 +26,7 @@ def prepare_source(directory):
     shutil.unpack_archive(archive, directory)
     source = directory / f'RISE-lite-{REVISION}'
     subprocess.run(['patch', '-p1', '-i', str(PATCH.resolve())], cwd=source, check=True)
+    shutil.copyfile(SLIDE_STYLE.with_name('notebook-navigation.ts'), source / 'src' / 'notebook-navigation.ts')
     with (source / 'style' / 'index.css').open('a', encoding='utf-8') as stylesheet:
         stylesheet.write('\n' + SLIDE_STYLE.read_text(encoding='utf-8'))
     return source

@@ -204,3 +204,19 @@ body[data-jp-theme-light="false"] .rise-lite-overlay,
   height: auto;
   margin: 0 auto;
 }
+
+.rise-lite-contents {
+  position: fixed;
+  z-index: 10002;
+  top: 10px;
+  right: 126px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--jp-brand-color1);
+  background: var(--jp-layout-color1);
+}
+
+.rise-lite-contents:is(:hover, :focus-visible) { text-decoration: underline; }
+@media print { .rise-lite-contents { display: none; } }

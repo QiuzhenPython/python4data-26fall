@@ -10,9 +10,13 @@
 +++ b/src/index.ts
 @@ -6,0 +7 @@
 +import { MimeModel } from '@jupyterlab/rendermime';
-@@ -29,0 +31 @@
+@@ -12,0 +14 @@
++import { installNavigation } from './notebook-navigation';
+@@ -29,0 +32 @@
 +let startingPresentation = false;
-@@ -187,4 +189,4 @@
+@@ -105,0 +109 @@
++  clone.querySelectorAll<HTMLElement>('a[id]').forEach(node => { node.dataset.courseAnchor = node.id; });
+@@ -187,4 +191,4 @@
 -      if (slide.value === '-') delete slideshow.slide_type;
 -      else slideshow.slide_type = slide.value;
 -      if (Object.keys(slideshow).length) cell.model.setMetadata('slideshow', slideshow);
@@ -21,34 +25,34 @@
 +      // The publisher distinguishes this choice from missing Colab metadata.
 +      slideshow.slide_type = slide.value;
 +      cell.model.setMetadata('slideshow', slideshow);
-@@ -209,2 +211,4 @@
+@@ -209,2 +213,4 @@
 -    cell.model.metadataChanged.connect(sync);
 -    cell.disposed.connect(() => cell.model.metadataChanged.disconnect(sync));
 +    // Cell disposal clears cell.model before the disposed signal fires.
 +    const metadataChanged = cell.model.metadataChanged;
 +    metadataChanged.connect(sync);
 +    cell.disposed.connect(() => metadataChanged.disconnect(sync));
-@@ -215,0 +220 @@
+@@ -215,0 +222 @@
 +    if (panel.isDisposed) return;
-@@ -342,2 +347,4 @@
+@@ -342,2 +349,4 @@
 -  if (inferred !== notebookPath) {
 -    const inferredUrl = new URL(`../files/${inferred}`, window.location.href).href;
 +  // Published lectures share one layout. Keep notebook-specific CSS as a fallback.
 +  const layoutFiles = inferred !== notebookPath ? ['lecture.css', inferred] : ['lecture.css'];
 +  for (const file of layoutFiles) {
 +    const layoutUrl = new URL(`../files/${file}`, window.location.href).href;
-@@ -345 +352 @@
+@@ -345 +354 @@
 -      const response = await fetch(inferredUrl);
 +      const response = await fetch(layoutUrl);
-@@ -348 +355 @@
+@@ -348 +357 @@
 -        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), inferredUrl);
 +        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), layoutUrl);
-@@ -349,0 +357 @@
+@@ -349,0 +359 @@
 +        break;
-@@ -351 +359 @@
+@@ -351 +361 @@
 -    } catch (error) { console.warn(`RISE Lite could not load ${inferredUrl}`, error); }
 +    } catch (error) { console.warn(`RISE Lite could not load ${layoutUrl}`, error); }
-@@ -361 +369,10 @@
+@@ -361 +371,10 @@
 -  if (activeDeck) return;
 +  if (panel.isDisposed || activeDeck || startingPresentation) return;
 +  startingPresentation = true;
@@ -60,7 +64,16 @@
 +}
 +
 +async function createPresentation(panel: NotebookPanel, options: Options): Promise<void> {
-@@ -366,0 +384,11 @@
+@@ -366 +385,19 @@
+-  notebook.widgets.forEach((_cell, index) => notebook.renderCellOutputs(index));
++  // Long notebooks can still have offscreen Markdown placeholders when
++  // auto-presentation starts. They need attachment before cell.ready resolves.
++  notebook.widgets.forEach((cell, index) => {
++    if (!cell.isPlaceholder()) return;
++    cell.dataset.windowedListIndex = String(index);
++    notebook.layout.insertWidget(index, cell);
++  });
++  notebook.update();
 +  await Promise.all(notebook.widgets.map(async cell => {
 +    await cell.ready;
 +    if (cell.isDisposed || cell.model.type !== 'markdown') return;
@@ -72,14 +85,17 @@
 +      }));
 +    }
 +  }));
-@@ -367,0 +396 @@
+@@ -367,0 +405 @@
 +  if (panel.isDisposed) return;
-@@ -404,0 +434 @@
+@@ -404,0 +443 @@
 +  if (panel.isDisposed) return;
-@@ -414,0 +445 @@
+@@ -414,0 +454 @@
 +    disableLayout: true,
-@@ -541 +572,3 @@
+@@ -468,0 +509 @@
++  installNavigation(panel, overlay, deck);
+@@ -541 +582,4 @@
 -      if (autoPresent && !autoStarted) {
++      installNavigation(panel, panel.content.node);
 +      // A restored workspace may open an older student copy before the requested lecture.
 +      const requested = query.get('lecture') || query.get('path');
 +      if (autoPresent && !autoStarted && (!requested || panel.context.path === requested)) {

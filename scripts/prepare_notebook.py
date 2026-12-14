@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 
+from notebook_navigation import navigation
 from notebook_protection import history, image_name, protect_notebook
 
 
@@ -108,6 +109,7 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
             original = local_original
     notebook = json.loads(original.read_text(encoding='utf-8'))
     protect_notebook(notebook, slug, history(demo, filename))
+    home = navigation(notebook)
     notebook['metadata']['kernelspec'] = {
         'display_name': 'Python (Pyodide)',
         'language': 'python',
@@ -125,6 +127,21 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
             cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
         for output in cell.get('outputs', []):
             normalize_output_text(output)
+    # Lecture 24's two outlines also point at the other half of the lecture.
+    if slug in ('lecture-24-part-1', 'lecture-24-part-2'):
+        web_root = run_url.partition('/lite/lab/')[0]
+        part = '2' if slug.endswith('1') else '1'
+        other = f'lecture-24-part-{part}'
+        remote = (r'https://colab\.research\.google\.com/github/QiuzhenPython/python4data-26fall/'
+                  rf'blob/main/source/{other}\.ipynb#scrollTo=[\w-]+')
+        section = f'sec{part}'
+        label = section if part == '1' else f'{other}-{section}'
+        for book, target in (
+            (browser_notebook, f'{web_root}/lite/lab/index.html?path={other}.ipynb&section={section}'),
+            (notebook, f'{web_root}/{other}/#{label}'),
+        ):
+            cover = book['cells'][0]
+            cover['source'] = re.sub(remote, target, ''.join(cover['source']))
     write_notebook(browser_notebook, browser_file)
 
     # The reading page has its own title. Start its notebook content at Contents.
@@ -136,6 +153,13 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
             first_cell['source'] = re.sub(
                 r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents,
             )
+
+    # MyST attaches a label to the next block. Point back to the heading,
+    # not to the first linked chapter beneath it.
+    first_cell['source'] = re.sub(
+        r'''^(## Contents:?)[ \t]*\n+(<a id=['"]''' + home + r'''['"]></a>)''',
+        r'\2\n\1', ''.join(first_cell['source']), flags=re.M,
+    )
 
     # Keep Lecture 24's published URLs and scope the other notebooks' explicit labels.
     replace_anchors(notebook, '' if slug == 'lecture-24-part-1' else f'{slug}-')
