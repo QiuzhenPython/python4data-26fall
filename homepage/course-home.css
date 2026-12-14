@@ -331,39 +331,24 @@ h1 {
 
 .lite-guide-panel + .lite-guide-panel { margin-top: 1.2rem; }
 .lite-guide-panel h2 + ol { margin-top: .8rem; }
-#notebook-updates { scroll-margin-top: 1rem; }
+#notebook-updates, #find-exercise { scroll-margin-top: 1rem; }
 
-.lite-guide-panel .guide-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.6rem;
-  margin: 1.1rem 0;
-  padding: 0;
-  list-style: none;
+.guide-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1.4rem;
+  padding: .4rem 0;
+  margin-bottom: 1.2rem;
+  border-block: 1px solid var(--line);
+  font-size: .94rem;
 }
 
-.guide-steps li {
-  display: grid;
-  grid-template-columns: 2rem 1fr;
-  align-content: start;
-  align-items: center;
-  gap: .4rem .65rem;
+.guide-nav a { padding-block: .45rem; font-weight: 600; }
+.lite-guide-storage { margin-block: 1rem; }
+.lite-guide-panel kbd { padding: .05em .35em; border: 1px solid var(--line); border-radius: .2em; }
+@media (max-width: 540px) {
+  .guide-nav { display: grid; grid-template-columns: auto auto; gap: 0 .5rem; }
 }
-
-.lite-guide-panel .guide-steps li + li { margin-top: 0; }
-
-.guide-steps svg {
-  width: 2rem;
-  height: 2rem;
-  stroke: var(--link);
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.guide-steps span { grid-column: 1 / -1; font-size: .94rem; color: var(--quiet); }
-.guide-steps li + li { padding-left: 1.6rem; border-left: 1px solid var(--line); }
 
 .guide-example {
   margin: 1.45rem 0 0;
@@ -463,14 +448,10 @@ h1 {
 .guide-delete-steps li:nth-child(2) a { max-width: 20rem; }
 
 @media (max-width: 740px) {
-  .guide-example figure, .guide-backup, .guide-delete-steps li, .lite-guide-panel .guide-steps {
+  .guide-example figure, .guide-backup, .guide-delete-steps li {
     grid-template-columns: minmax(0, 1fr);
     gap: .9rem;
   }
-  .guide-steps li + li { padding-left: .18rem; border: none; }
-  .guide-steps li { row-gap: 0; }
-  .guide-steps svg { grid-row: 1 / 3; align-self: start; }
-  .guide-steps span { grid-column: 2; }
   .guide-example img { max-width: 26rem; }
   .guide-example label { font-size: .88rem; padding-inline: .55rem; }
 }

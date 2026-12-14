@@ -6,83 +6,69 @@
   <meta name="theme-color" content="#142942">
   <title>JupyterLite 运行说明 · {{ title }}</title>
   <link rel="icon" type="image/png" href="../course-home-icon.png">
-  <link rel="stylesheet" href="../course-home.css?guide=3">
+  <link rel="stylesheet" href="../course-home.css?guide=4">
 </head>
 <body>
   <main class="wrap lite-guide">
     <a class="lite-guide-back" href="../#module-0"><span aria-hidden="true">←</span> 返回课程首页</a>
     <div class="lite-guide-heading">
       <h1>JupyterLite 运行说明</h1>
-      <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb">打开 Lecture 2 试一试 <span aria-hidden="true">→</span></a>
+      <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb">打开 Lecture 02 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="lite-guide-intro">在浏览器里就能写代码、运行示例和做笔记。你的修改只保存在当前浏览器里，老师和同学看到的讲义不会变。</p>
+    <p class="lite-guide-intro">JupyterLite 在浏览器中运行 Python。保存操作仅更新当前浏览器中的个人副本，不影响课程发布版，也不会同步到其他设备。</p>
+    <nav class="guide-nav" aria-label="说明目录">
+      <a href="#notebook-updates">运行与版本更新</a>
+      <a href="#find-exercise">查找历史版本</a>
+      <a href="#backup-exercise">导出备份</a>
+      <a href="#delete-old-notebook">删除旧副本</a>
+    </nav>
 
     <section class="lite-guide-panel" id="notebook-updates" aria-labelledby="lite-guide-use">
-      <h2 id="lite-guide-use">打开新版，找回以前的练习</h2>
-      <p class="lite-guide-original">老师更新讲义后，已经打开的页面会停在旧版。想跟上课堂进度，按下面三步操作。</p>
-
-      <ol class="guide-steps">
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h18l5 5v19H5zM11 4v9h11V4M10 28V18h13v10M18 7v3"/></svg>
-          <strong>先保存练习</strong>
-          <span>点工具栏上的保存图标。</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M3 11h26M7 8h1m3 0h1m8 11H11m4-4-4 4 4 4"/></svg>
-          <strong>回到课程网站</strong>
-          <span>在<a href="../#modules">首页</a>或阅读页找到这一讲。</span>
-        </li>
-        <li>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="M13 10v12l9-6z"/></svg>
-          <strong>点「在线运行」</strong>
-          <span>「在线运行」和「放映」都会自动打开最新版。</span>
-        </li>
-      </ol>
-
-      <p class="lite-guide-storage"><strong>每一讲单独更新。</strong>只要这一讲没有更新，你就能接着上次保存的进度学习。比如，老师只改了课程首页或 Lecture 26，Lecture 25 就不会多出一个版本。</p>
+      <h2 id="lite-guide-use">运行与版本更新</h2>
+      <p class="lite-guide-original">从<a href="../#modules">课程首页</a>或讲义阅读页选择「在线运行」。内核就绪后，选中代码单元，按 <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd> 执行并移至下一单元。「放映」与「在线运行」使用同一版本。</p>
+      <p class="lite-guide-storage"><strong>各讲独立更新</strong>课程链接始终指向该讲的最新发布版本。若版本号未变，JupyterLite 优先打开已保存的个人副本。更新首页或其他讲义不会改变当前讲义的版本号。</p>
+      <p class="lite-guide-original">新版本发布后，已打开的标签页仍保留原内容。请先通过 <strong>File → Save Notebook</strong> 保存修改，再从课程页重新打开讲义。新旧版本相互独立，个人修改需手动迁移。</p>
 
       <fieldset class="guide-example">
-        <legend>Lecture 25 更新了，我会看到几份？</legend>
-        <p class="lite-guide-original">假设老师刚发布了新版。选一种情况，看看左侧文件列表有什么变化。</p>
+        <legend>示例 · Lecture 25 更新后的文件列表</legend>
+        <p class="lite-guide-original">选择更新前的保存状态，查看更新后的文件列表。</p>
         <input type="radio" name="saved" id="guide-saved" checked>
-        <label for="guide-saved">保存过旧版</label>
+        <label for="guide-saved">已保存旧版</label>
         <input type="radio" name="saved" id="guide-unsaved">
-        <label for="guide-unsaved">没保存过旧版</label>
+        <label for="guide-unsaved">未保存旧版</label>
         <figure class="guide-saved">
           <img src="images/with-old.png" width="796" height="392" alt="筛选 Lecture 25 后，上面是保存过的旧版 v93ff793b0ec0，下面选中的是新版 v7715ddc2ba67。">
           <figcaption>
-            <strong>两份，旧笔记还在</strong>
-            <p>图中第一份（<code>v93ff…</code>）是你保存的旧版，第二份（<code>v7715…</code>）是从课程链接打开的新版。</p>
-            <p>旧笔记不会自动搬到新版。你可以同时打开两份文件，把需要的内容复制过去。</p>
+            <strong>新版与旧副本并存</strong>
+            <p><code>v93ff…</code> 是此前保存的个人副本，<code>v7715…</code> 是本次发布的版本。可同时打开两份文件，对照迁移代码和批注。</p>
           </figcaption>
         </figure>
         <figure class="guide-unsaved">
           <img src="images/only-new.png" width="796" height="344" alt="同样筛选 Lecture 25，文件列表中只有新版 v7715ddc2ba67。">
           <figcaption>
-            <strong>通常只有一份新版</strong>
-            <p>之前只看过讲义，自己没点保存，浏览器也没自动保存，更新后就只会看到新版。</p>
-            <p>如果你从没打开过这一讲，看到的也是这种情况。</p>
+            <strong>仅显示最新发布版</strong>
+            <p>此前未打开过该讲义，或仅浏览且未产生本地副本时，列表中仅显示 <code>v7715…</code>。</p>
           </figcaption>
         </figure>
       </fieldset>
-      <p class="lite-guide-note"><strong>没改代码，怎么也有两份？</strong> 运行代码后，浏览器可能自动保存了输出结果。只要保存过，旧版就会留下来。以后再更新，你也可能看到更多版本。<a href="#delete-old-notebook">如何删除旧版？</a></p>
+      <p class="lite-guide-note">即使代码未修改，运行单元产生的输出也可能触发自动保存。多次更新后，浏览器中可能保留多个历史版本。</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="find-exercise">
-      <h2 id="find-exercise">哪一份是我写过的？</h2>
+      <h2 id="find-exercise">查找历史版本</h2>
       <ol>
-        <li><strong>先认出新版。</strong> 从课程网站点「在线运行」，看上方标签里的文件名。<code>-v</code> 后面的一串字符就是版本号。记住前几位就好，不用比较数字大小。</li>
-        <li><strong>在左侧找同一讲。</strong> 用保存练习时的设备和浏览器，拖宽左侧文件栏。如果有同名文件夹，先双击进入。文件多时，点漏斗图标，输入讲次（例如 <code>lecture-25</code>）筛选。</li>
-        <li><strong>双击另一份文件。</strong> 看看里面有没有你的笔记。如果有好几个旧版，可以逐个打开确认。早期保存的文件可能没有版本号，例如 <code>lecture-25.ipynb</code>。</li>
+        <li><strong>确认当前版本。</strong>通过课程链接打开讲义，查看标签中的文件名。<code>-v</code> 后的字符由文件内容生成，仅用于区分版本，不能据此判断时间先后。</li>
+        <li><strong>按讲次筛选。</strong>在原设备和浏览器中，点击左侧文件栏的筛选图标，输入 <code>lecture-25</code>。如有同名目录，请先进入该目录。拖宽侧栏可查看完整文件名。</li>
+        <li><strong>核对个人修改。</strong>双击其他版本，检查代码、输出和批注。启用版本号前保存的副本可能仍使用原文件名，如 <code>lecture-25.ipynb</code>。</li>
       </ol>
-      <p class="lite-guide-note">图中蓝色表示选中，文件顺序和版本号以你的界面为准。想看老师的原版？用另一个没保存过这讲的浏览器打开课程链接即可。</p>
+      <p class="lite-guide-note">如需核对未修改的发布版，可在未保存过该讲义的其他浏览器中打开课程链接。文件列表中的蓝色高亮仅表示当前选中项。</p>
     </section>
 
     <section class="lite-guide-panel guide-backup" aria-labelledby="backup-exercise">
       <div>
-        <h2 id="backup-exercise">换电脑前，先下载备份</h2>
-        <p class="lite-guide-original">先保存，再在左侧右键点击要带走的文件，选择 <strong lang="en">Download</strong>，把 <code>.ipynb</code> 文件下载到电脑。</p>
-        <p class="lite-guide-original">练习不会自动同步到其他设备。清除浏览器的站点数据也会删除本地练习。</p>
+        <h2 id="backup-exercise">导出本地备份</h2>
+        <p class="lite-guide-original">保存当前修改后，在左侧文件列表中右键点击目标文件，选择 <strong lang="en">Download</strong>，将 <code>.ipynb</code> 文件下载到本机。</p>
+        <p class="lite-guide-original">更换设备或清除站点数据前，请确认已下载所需版本。清除站点数据会移除浏览器中的个人副本。</p>
       </div>
       <figure class="lite-guide-figure">
         <img src="images/download.png" width="642" height="152" alt="右键菜单中，Download 位于 Paste 和 Duplicate 之间。">
@@ -91,14 +77,14 @@
     </section>
 
     <section class="lite-guide-panel" id="delete-old-notebook" aria-labelledby="delete-old-title">
-      <h2 id="delete-old-title">如何删除不需要的旧版 Notebook？</h2>
-      <p class="lite-guide-original">以 Lecture 25 为例，我们留下新版 <code>v7715…</code>，只删旧版 <code>v93ff…</code>。你的版本号可能不同。点击图片可查看大图。</p>
-      <p class="lite-guide-note"><strong>删除后，旧版里的笔记也会一起消失。</strong> 还有想保留的内容？先保存，再<a href="#backup-exercise">下载备份</a>，确认电脑上已有这份文件。删除单个文件时，请勿点 <span lang="en">Clear Browser Data</span>（清除浏览器数据）。</p>
+      <h2 id="delete-old-title">删除旧版 Notebook 副本</h2>
+      <p class="lite-guide-original">以下以 Lecture 25 为例，保留 <code>v7715…</code>，删除 <code>v93ff…</code>。版本号以实际文件为准。点击截图可查看大图。</p>
+      <p class="lite-guide-note"><strong>删除操作不可撤销。</strong>请先<a href="#backup-exercise">导出备份</a>。清理单个文件时，请勿使用 <span lang="en">Clear Browser Data</span>，以免移除其他练习。</p>
       <ol class="guide-delete-steps">
         <li>
           <div>
-            <strong>选中要删的旧版</strong>
-            <p>从课程页点「在线运行」，记下新版文件名。在左侧文件列表里，单击要删的那一份。图中蓝色选中的是旧版。旧版也可能刚保存过，别只看修改时间。</p>
+            <strong>选定旧副本</strong>
+            <p>从课程页打开讲义，根据文件名确认当前版本。在左侧列表中选中要删除的旧副本。修改时间反映最近一次保存，不能用于判断发布顺序。</p>
           </div>
           <a href="images/select-old.png" target="_blank" rel="noopener" aria-label="查看选中旧版大图（新标签页）">
             <img src="images/select-old.png" width="796" height="392" alt="左侧列表中选中了旧版 lecture-25-v93ff793b0ec0.ipynb，下方的新版 v7715ddc2ba67 没有选中。">
@@ -106,8 +92,8 @@
         </li>
         <li>
           <div>
-            <strong>右键点击旧版，选 <span lang="en">Delete</span></strong>
-            <p>确认只选中了一个 <code>.ipynb</code> 文件，再点菜单里的 <span lang="en">Delete</span>（删除）。有配套文件的讲义，请保留文件夹和数据文件。</p>
+            <strong>执行删除操作</strong>
+            <p>确认仅选中目标 <code>.ipynb</code> 文件，右键选择 <strong lang="en">Delete</strong>。保留配套目录及数据文件。</p>
           </div>
           <a href="images/delete-menu.png" target="_blank" rel="noopener" aria-label="查看右键菜单大图（新标签页）">
             <img src="images/delete-menu.png" width="642" height="148" alt="右键菜单中的 Delete 位于 Rename 和 Cut 之间。">
@@ -115,8 +101,8 @@
         </li>
         <li>
           <div>
-            <strong>核对文件名，再确认删除</strong>
-            <p>弹窗会问你是否永久删除这个文件。确定是旧版，点红色的 <strong lang="en">Delete</strong>。如果选错了或拿不准，点 <strong lang="en">Cancel</strong>（取消），文件就会保留。</p>
+            <strong>核对确认窗口</strong>
+            <p>核对完整文件名后，选择 <strong lang="en">Delete</strong> 确认永久删除。如文件名不符或尚未备份，选择 <strong lang="en">Cancel</strong> 取消。</p>
           </div>
           <a href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="查看确认删除大图（新标签页）">
             <img src="images/delete-confirm.png" width="1000" height="316" alt="确认窗口显示要永久删除的文件 lecture-25-v93ff793b0ec0.ipynb，右下角有 Cancel 和 Delete 两个按钮。">
@@ -124,8 +110,8 @@
         </li>
         <li>
           <div>
-            <strong>回到左侧列表检查</strong>
-            <p>图中只剩新版 <code>v7715…</code>。这次删除只影响当前浏览器里的旧副本，课程网站上的讲义、同学的练习和已下载的备份都还在。</p>
+            <strong>检查保留版本</strong>
+            <p>确认目标副本已从列表中移除，当前版本仍可访问。此操作不影响课程发布版、其他用户的副本或已下载的文件。</p>
           </div>
           <a href="images/after-delete.png" target="_blank" rel="noopener" aria-label="查看删除后的文件列表大图（新标签页）">
             <img src="images/after-delete.png" width="796" height="116" alt="删除后，筛选结果中只剩下新版 lecture-25-v7715ddc2ba67.ipynb。">
@@ -135,23 +121,23 @@
     </section>
 
     <details class="lite-guide-publisher">
-      <summary>发布者 · 更新课程网站</summary>
+      <summary>授课团队 · 发布讲义更新</summary>
       <div class="lite-guide-panel">
         <ol>
           <li>
-            <strong>下载改好的 Notebook</strong>
-            <p>在 JupyterLite 保存修改，右键选择 <span lang="en">Download</span>。上传前请去掉文件名末尾的版本号，以 Lecture 2 为例，仓库中的文件名为 <code>lecture-02.ipynb</code>。</p>
+            <strong>导出修订版 Notebook</strong>
+            <p>在 JupyterLite 保存修改，右键选择 <span lang="en">Download</span>。上传前移除版本号。例如，Lecture 25 在仓库中的文件名为 <code>lecture-25.ipynb</code>。</p>
           </li>
           <li>
             <strong>替换仓库中的源文件</strong>
             <p>进入 <a href="https://github.com/QiuzhenPython/python4data-26fall/tree/main/source">课程仓库的 <code>source</code> 目录</a>，选 <span lang="en">Add file</span> → <span lang="en">Upload files</span>，上传同名文件并提交到 <code>main</code>。这一步需要课程仓库的写入权限。</p>
           </li>
           <li>
-            <strong>确认自动部署成功</strong>
-            <p>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 等待 <span lang="en">Publish course to GitHub Pages</span> 显示绿色勾号。重新打开原来的课程链接，核对新版后即可把同一链接发给学生。</p>
+            <strong>验证部署结果</strong>
+            <p>在 <a href="https://github.com/QiuzhenPython/python4data-26fall/actions">GitHub Actions</a> 确认部署成功，并通过原有链接核对阅读、运行和放映内容。课程链接无需变更。</p>
           </li>
         </ol>
-        <p class="lite-guide-note">讲义若有配图或配套数据，请把修改同步到仓库里的源 Notebook，并在发布后检查图片和文件是否都能正常使用。</p>
+        <p class="lite-guide-note">如涉及配图或数据文件，请同步更新相关资源，并在部署后验证引用路径。</p>
       </div>
     </details>
   </main>
