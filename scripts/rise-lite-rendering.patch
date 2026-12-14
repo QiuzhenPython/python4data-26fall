@@ -12,33 +12,36 @@
 +import { MimeModel } from '@jupyterlab/rendermime';
 @@ -29,0 +31 @@
 +let startingPresentation = false;
-@@ -209,2 +211,3 @@
+@@ -209,2 +211,4 @@
 -    cell.model.metadataChanged.connect(sync);
 -    cell.disposed.connect(() => cell.model.metadataChanged.disconnect(sync));
++    // Cell disposal clears cell.model before the disposed signal fires.
 +    const metadataChanged = cell.model.metadataChanged;
 +    metadataChanged.connect(sync);
 +    cell.disposed.connect(() => metadataChanged.disconnect(sync));
-@@ -342,2 +345,4 @@
+@@ -215,0 +220 @@
++    if (panel.isDisposed) return;
+@@ -342,2 +347,4 @@
 -  if (inferred !== notebookPath) {
 -    const inferredUrl = new URL(`../files/${inferred}`, window.location.href).href;
 +  // Published lectures share one layout. Keep notebook-specific CSS as a fallback.
 +  const layoutFiles = inferred !== notebookPath ? ['lecture.css', inferred] : ['lecture.css'];
 +  for (const file of layoutFiles) {
 +    const layoutUrl = new URL(`../files/${file}`, window.location.href).href;
-@@ -345 +350 @@
+@@ -345 +352 @@
 -      const response = await fetch(inferredUrl);
 +      const response = await fetch(layoutUrl);
-@@ -348 +353 @@
+@@ -348 +355 @@
 -        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), inferredUrl);
 +        style.dataset.riseLiteCss = 'true'; style.textContent = scopeCss(await response.text(), layoutUrl);
-@@ -349,0 +355 @@
+@@ -349,0 +357 @@
 +        break;
-@@ -351 +357 @@
+@@ -351 +359 @@
 -    } catch (error) { console.warn(`RISE Lite could not load ${inferredUrl}`, error); }
 +    } catch (error) { console.warn(`RISE Lite could not load ${layoutUrl}`, error); }
-@@ -361 +367,10 @@
+@@ -361 +369,10 @@
 -  if (activeDeck) return;
-+  if (activeDeck || startingPresentation) return;
++  if (panel.isDisposed || activeDeck || startingPresentation) return;
 +  startingPresentation = true;
 +  try {
 +    await createPresentation(panel, options);
@@ -48,10 +51,10 @@
 +}
 +
 +async function createPresentation(panel: NotebookPanel, options: Options): Promise<void> {
-@@ -366,0 +382,11 @@
+@@ -366,0 +384,11 @@
 +  await Promise.all(notebook.widgets.map(async cell => {
 +    await cell.ready;
-+    if (cell.model.type !== 'markdown') return;
++    if (cell.isDisposed || cell.model.type !== 'markdown') return;
 +    const markdown = cell as MarkdownCell;
 +    if (markdown.rendered && !markdown.renderer.node.hasChildNodes()) {
 +      // The Markdown renderer can still be loading when JupyterLite opens a direct presentation link.
@@ -60,9 +63,13 @@
 +      }));
 +    }
 +  }));
-@@ -414,0 +441 @@
+@@ -367,0 +396 @@
++  if (panel.isDisposed) return;
+@@ -404,0 +434 @@
++  if (panel.isDisposed) return;
+@@ -414,0 +445 @@
 +    disableLayout: true,
-@@ -541 +568,3 @@
+@@ -541 +572,3 @@
 -      if (autoPresent && !autoStarted) {
 +      // A restored workspace may open an older student copy before the requested lecture.
 +      const requested = query.get('lecture') || query.get('path');
