@@ -258,7 +258,7 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
 ### Lecture 29 · Classification and Regression with Keras
 
-本讲用 IMDb、Reuters 和 California Housing 演示二分类、多分类和回归。在 Colab 中运行 Keras 示例和 NumPy 练习。
+本讲用 IMDb、Reuters 和 California Housing 演示二分类、多分类和回归。在 Colab 中运行 Keras 示例。
 
 - [阅读讲义](lectures/lecture-29.ipynb)
 - [在 Colab 运行完整 Keras 示例]({{run:lecture-29}})
