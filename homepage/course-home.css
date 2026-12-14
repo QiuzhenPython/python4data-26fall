@@ -218,13 +218,15 @@ h1 {
 .intro-secondary:hover { background: #e8eef3; }
 
 .intro-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
   padding-inline-start: 1rem;
   border-inline-start: 2px solid #a18152;
   scroll-margin-top: 1.15rem;
 }
 
 .intro-guide-button {
-  gap: .5rem;
   border-color: #6c879d;
   background: #e9f0f6;
   color: var(--link);
@@ -232,7 +234,7 @@ h1 {
 
 .intro-guide-button:hover { background: #dce9f2; }
 
-@container (max-width: 39rem) {
+@container (max-width: 48rem) {
   .intro-guide {
     flex-basis: 100%;
     padding-block-start: .75rem;
@@ -240,6 +242,11 @@ h1 {
     border-block-start: 2px solid #a18152;
     border-inline-start: 0;
   }
+}
+
+@container (max-width: 23rem) {
+  .intro-guide { gap: .45rem; }
+  .intro-guide-button { font-size: .9rem; padding-inline: .55rem; }
 }
 
 .lite-guide a {
@@ -348,6 +355,28 @@ h1 {
 .lite-guide-panel kbd { padding: .05em .35em; border: 1px solid var(--line); border-radius: .2em; }
 @media (max-width: 540px) {
   .guide-nav { display: grid; grid-template-columns: auto auto; gap: 0 .5rem; }
+}
+
+.guide-compare {
+  width: 100%;
+  margin-top: .75rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.guide-compare th, .guide-compare td {
+  width: 50%;
+  padding: .55rem .8rem .55rem 0;
+  vertical-align: top;
+}
+
+.guide-compare tr > :last-child { padding-inline: .8rem 0; }
+.guide-compare th { color: var(--link); }
+.guide-compare td { border-top: 1px solid var(--line); }
+@media (max-width: 540px) {
+  .guide-compare { font-size: .9rem; }
+  .guide-compare tr > :first-child { padding-right: .4rem; }
+  .guide-compare tr > :last-child { padding-left: .4rem; }
 }
 
 .guide-example {

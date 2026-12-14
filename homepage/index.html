@@ -7,7 +7,7 @@
   <meta name="description" content="{{ introduction|striptags }}">
   <title>{{ title }} · {{ department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
-  <link rel="stylesheet" href="course-home.css">
+  <link rel="stylesheet" href="course-home.css?guide=5">
 </head>
 <body id="top">
   <a class="skip-link" href="#modules">跳到课程模块</a>
@@ -45,7 +45,8 @@
           {% endif %}
           {% if module.number == 0 %}
           <div class="intro-guide" id="jupyterlite-guide">
-            <a class="intro-guide-button" href="jupyterlite-guide/">JupyterLite 运行说明 <span aria-hidden="true">→</span></a>
+            <a class="intro-guide-button" href="jupyterlite-guide/">JupyterLite 运行说明</a>
+            <a class="intro-guide-button" href="colab-guide/">Colab 运行说明</a>
           </div>
           {% endif %}
         </div>
