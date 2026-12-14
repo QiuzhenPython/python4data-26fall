@@ -71,9 +71,9 @@
               {% elif action.href.endswith('.pptx') %}
                 {% set action_text = 'PPTX 下载' %}
               {% else %}
-                {% set action_text = 'Colab' if 'Colab' in action.label else '放映' if '放映' in action.label else '在线运行' %}
+                {% set action_text = 'Colab' if 'Colab' in action.label else 'SlideShow' if '放映' in action.label else 'JupyterLite' %}
               {% endif %}
-              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action.label }}"{% if action.href.endswith('.pptx') %} download{% endif %}>{{ action_text }}</a></li>
+              <li><a href="{{ action.href }}" aria-label="Lecture {{ lecture.number }} · {{ action_text if action_text in ('JupyterLite', 'SlideShow') else action.label }}"{% if action.href.endswith('.pptx') %} download{% endif %}>{{ action_text }}</a></li>
               {% endfor %}
             </ul>
           </li>
