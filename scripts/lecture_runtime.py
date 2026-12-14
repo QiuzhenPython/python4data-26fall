@@ -3,7 +3,7 @@
 # In framework lectures, only these independent NumPy cells and their shared
 # data setup run in RISE Lite. Use IDs, not positions, so reordering is safe.
 NUMPY_CELLS = {
-    'lecture-28': {'d95098bf', 'c9e67939', 'lab-finite-difference', 'lab-fit', 'lab-plot'},
+    'lecture-28': {'d95098bf', 'c9e67939', 'batch-shapes', 'batch-count-code', 'batch-loop-code'},
     'lecture-29': {'lab-data-code', 'lab-binary-code', 'lab-multiclass-code', 'lab-regression-code'},
 }
 
