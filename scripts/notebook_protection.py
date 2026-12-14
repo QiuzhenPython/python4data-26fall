@@ -11,19 +11,43 @@ IMAGE_NAMES = {
     '4e363585-1e0a-4964-a443-fdf49c7b24e1.png': 'scikit-learn-api-workflow.png',
     'k-fold%20Cross%20Validation.png': 'k-fold-cross-validation.png',
 }
+COURSE_URL = 'https://qiuzhenpython.github.io/python4data-26fall'
+IMAGE_URL = COURSE_URL + '/lite/files/assets/'
+
 # A Colab round trip may leave attachment: links without their payloads.
 # A downloaded JupyterLite copy instead contains the published asset URLs.
 IMAGE_LINK = re.compile(
     r"""(?:!\[[^\n]*?\]\(\s*<?|<img\b[^>]*?\bsrc=["'])(?P<url>"""
-    r"""attachment:[^"'<>\n)]+|(?:/[\w.-]+)*/lite/files/assets/[\w.%-]+)"""
+    r"""attachment:[^"'<>\n)]+|(?:""" + re.escape(IMAGE_URL) +
+    r"""|(?:/[\w.-]+)*/lite/files/assets/)[\w.%-]+)"""
 )
 
 
 def image_name(slug, cell_number, image_number, key, bundle):
     for mime, suffix in IMAGE_FORMATS.items():
         if mime in bundle:
+            # Once a URL is public its filename must survive moves and insertions.
+            if key in IMAGE_NAMES.values() or re.fullmatch(
+                    rf'{re.escape(slug)}-\d+-\d+{re.escape(suffix)}', key):
+                return key, mime
             return IMAGE_NAMES.get(key, f'{slug}-{cell_number}-{image_number}{suffix}'), mime
     raise ValueError(f'{slug}: unsupported image attachment {key!r}')
+
+
+def use_embedded_images(cells):
+    """Resolve the course's HTTPS links locally, without fetching remote data."""
+    for cell in cells:
+        if cell['cell_type'] != 'markdown' or not cell.get('attachments'):
+            continue
+
+        def local(match):
+            url = match['url']
+            key = url.rsplit('/', 1)[-1]
+            if url.startswith('attachment:') or key not in cell['attachments']:
+                return match[0]
+            return match[0][:-len(url)] + 'attachment:' + key
+
+        cell['source'] = IMAGE_LINK.sub(local, ''.join(cell['source']))
 
 
 def history(root, filename):
@@ -90,7 +114,9 @@ def recover_images(slug, pending, previous):
     for cell, url in pending:
         link = unquote(url) if url.startswith('attachment:') else url.rsplit('/', 1)[-1]
         image = by_id.get((cell_id(cell), link))
-        if not image and link.startswith('attachment:') and link in by_link:
+        # Public filenames are unique within a lecture, even after a cell
+        # was recreated by Colab. Never guess between duplicate attachments.
+        if not image and link in by_link:
             # Do not search even older revisions for a coincidental unique match.
             if len(by_link[link]) > 1:
                 raise ValueError(f'{slug}: cannot restore ambiguous image {url} in {cell_id(cell)}')
@@ -110,6 +136,7 @@ def protect_notebook(notebook, slug, revisions):
     """Repair the in-memory build input without writing to the source branch."""
     cells = notebook['cells']
     need_layout = not any(map(slide_type, cells))
+    use_embedded_images(cells)
     pending = list(missing_images(cells))
     layout = []
     if need_layout or pending:

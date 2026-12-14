@@ -3,7 +3,7 @@
 from copy import deepcopy
 import unittest
 
-from notebook_protection import protect_notebook, slide_type
+from notebook_protection import IMAGE_URL, image_name, protect_notebook, slide_type
 
 
 def cell(key, kind='markdown', source='', mark=None):
@@ -79,3 +79,26 @@ class ProtectionTests(unittest.TestCase):
         self.assertEqual(slide_type(c), '-')
         self.assertEqual(c['source'], '![plot](attachment:plot.png)')
         self.assertEqual(c['attachments'], prior['attachments'])
+
+    def test_public_image_with_embedded_original_survives_move(self):
+        name = 'lecture-28-4-1.png'
+        c = cell('graph', source=f'![Keras]({IMAGE_URL}{name})', mark='fragment')
+        c['attachments'] = {name: {'image/png': 'AAAA'}}
+        protect_notebook({'cells': [c]}, 'lecture-28', [])
+        self.assertEqual(c['source'], '![Keras](attachment:lecture-28-4-1.png)')
+        self.assertEqual(image_name('lecture-28', 1, 1, name, c['attachments'][name])[0], name)
+        self.assertEqual(slide_type(c), 'fragment')
+
+    def test_colab_drops_attachments_and_changes_cell_id(self):
+        earlier = cell('before')
+        earlier['attachments'] = {'lecture-28-4-1.png': {'image/png': 'AAAA'}}
+        c = cell('after', source=f'![Updated]({IMAGE_URL}lecture-28-4-1.png)')
+        protect_notebook({'cells': [c]}, 'lecture-28', [[earlier]])
+        self.assertEqual(c['source'], '![Updated](attachment:lecture-28-4-1.png)')
+        self.assertEqual(c['attachments'], earlier['attachments'])
+
+    def test_unrelated_host_is_not_a_course_image(self):
+        link = '![Other](https://example.org/lite/files/assets/lecture-28-4-1.png)'
+        c = cell('other', source=link)
+        protect_notebook({'cells': [c]}, 'lecture-28', [])
+        self.assertEqual(c['source'], link)

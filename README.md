@@ -47,3 +47,9 @@ GitHub Actions 从 `source/` 下的公开 Notebook 构建课程网站，并为�
 - 从 Colab 修改已有讲义，照常保存至原路径。网站构建时会自动把链接转换成 JupyterLite 和阅读页所需的锚点，补齐缺失的返回链接。放映页按当前分页定位到目标章节，右上角的 Back to contents 随时可返回目录。
 - 从 JupyterLite 下载后重新提交、导入新讲义或新建目录时，可以在章节标题前写 `<a id="sec2"></a>`，在目录中写 `[章节名称](#sec2)`。提交前在仓库根目录运行 `python scripts/notebook_navigation.py source/lecture-28.ipynb`（文件名换成相应讲义），即可把源文件转为 Colab 链接。不传文件名会处理全部已发布讲义，重复运行不会重复添加链接。
 - Lecture 24 两篇的目录还分别链接到另一篇。更换章节起始单元格时，请一并更新另一篇目录中 Colab 网址末尾的单元格 ID。
+
+## Colab 图片兼容
+
+Colab 直接读取 GitHub 上的讲义。讲义插图使用课程网站的完整 HTTPS 地址，例如 `https://qiuzhenpython.github.io/python4data-26fall/lite/files/assets/lecture-28-4-1.png`。源文件在同一个 Markdown 单元格中保留同名原图附件。发布时从附件生成站内图片，不需要从远程下载。移动章节时请保留已有文件名。
+
+如果 Colab 保存后丢失附件，构建会按图片名从该讲义的 Git 历史中找回原图。新插入的 Jupyter 附件需要同时使用已发布的图片网址，单独的 `attachment:` 引用在 Colab 中无法显示。

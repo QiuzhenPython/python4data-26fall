@@ -46,6 +46,7 @@ LECTURES = (
 
 def extract_images(notebook, assets, slug):
     assets.mkdir(parents=True, exist_ok=True)
+    written = {}
     for cell_number, cell in enumerate(notebook['cells'], 1):
         attachments = cell.get('attachments', {})
         if not attachments:
@@ -53,7 +54,10 @@ def extract_images(notebook, assets, slug):
         source = ''.join(cell['source'])
         for image_number, (key, bundle) in enumerate(list(attachments.items()), 1):
             name, mime = image_name(slug, cell_number, image_number, key, bundle)
-            (assets / name).write_bytes(base64.b64decode(''.join(bundle[mime])))
+            data = base64.b64decode(''.join(bundle[mime]))
+            if written.setdefault(name, data) != data:
+                raise ValueError(f'{slug}: conflicting images named {name}')
+            (assets / name).write_bytes(data)
             source = source.replace(f'attachment:{key}', f'assets/{name}')
             del attachments[key]
         cell['source'] = source
@@ -98,7 +102,7 @@ def normalize_output_text(output):
             data[mime] = ''.join(parts)
 
 
-def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, browser_path):
+def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, browser_path):
     filename = f'{slug}.ipynb'
     original = demo / 'source' / filename
     if slug == 'lecture-24-part-1':
@@ -122,14 +126,14 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
     if browser_path.parent != Path('.'):
         shutil.copytree(demo / 'source' / slug, browser_file.parent, dirs_exist_ok=True)
     browser_notebook = deepcopy(notebook)
+    # Downloads from JupyterLite must still resolve images when opened in Colab.
     for cell in browser_notebook['cells']:
         if cell['cell_type'] == 'markdown':
-            cell['source'] = ''.join(cell['source']).replace('](assets/', f']({base_path}/lite/files/assets/')
+            cell['source'] = ''.join(cell['source']).replace('](assets/', f']({web_root}/lite/files/assets/')
         for output in cell.get('outputs', []):
             normalize_output_text(output)
     # Lecture 24's two outlines also point at the other half of the lecture.
     if slug in ('lecture-24-part-1', 'lecture-24-part-2'):
-        web_root = run_url.partition('/lite/lab/')[0]
         part = '2' if slug.endswith('1') else '1'
         other = f'lecture-24-part-{part}'
         remote = (r'https://colab\.research\.google\.com/github/QiuzhenPython/python4data-26fall/'
@@ -194,7 +198,7 @@ def main():
             browser_path = Path(slug) / browser_path
         run_url = f'{web_root}/lite/lab/index.html?path={browser_path.as_posix()}'
         presentation_url = f'{run_url}&presentation=1'
-        prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, browser_path)
+        prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, browser_path)
         (interactive / f'{slug}.css').unlink(missing_ok=True)
         homepage = homepage.replace('{{run:' + slug + '}}', run_url)
         homepage = homepage.replace('{{slides:' + slug + '}}', presentation_url)
