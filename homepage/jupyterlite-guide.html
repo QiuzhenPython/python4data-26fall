@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#142942">
   <title>JupyterLite 运行说明 · {{ title }}</title>
   <link rel="icon" type="image/png" href="../course-home-icon.png">
-  <link rel="stylesheet" href="../course-home.css?guide=2">
+  <link rel="stylesheet" href="../course-home.css?guide=3">
 </head>
 <body>
   <main class="wrap lite-guide">
@@ -65,7 +65,7 @@
           </figcaption>
         </figure>
       </fieldset>
-      <p class="lite-guide-note"><strong>没改代码，怎么也有两份？</strong> 运行代码后，浏览器可能自动保存了输出结果。只要保存过，旧版就会留下来。以后再更新，你也可能看到更多版本。</p>
+      <p class="lite-guide-note"><strong>没改代码，怎么也有两份？</strong> 运行代码后，浏览器可能自动保存了输出结果。只要保存过，旧版就会留下来。以后再更新，你也可能看到更多版本。<a href="#delete-old-notebook">如何删除旧版？</a></p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="find-exercise">
@@ -88,6 +88,50 @@
         <img src="images/download.png" width="642" height="152" alt="右键菜单中，Download 位于 Paste 和 Duplicate 之间。">
         <figcaption>右键菜单中的 Download 选项</figcaption>
       </figure>
+    </section>
+
+    <section class="lite-guide-panel" id="delete-old-notebook" aria-labelledby="delete-old-title">
+      <h2 id="delete-old-title">如何删除不需要的旧版 Notebook？</h2>
+      <p class="lite-guide-original">以 Lecture 25 为例，我们留下新版 <code>v7715…</code>，只删旧版 <code>v93ff…</code>。你的版本号可能不同。点击图片可查看大图。</p>
+      <p class="lite-guide-note"><strong>删除后，旧版里的笔记也会一起消失。</strong> 还有想保留的内容？先保存，再<a href="#backup-exercise">下载备份</a>，确认电脑上已有这份文件。删除单个文件时，请勿点 <span lang="en">Clear Browser Data</span>（清除浏览器数据）。</p>
+      <ol class="guide-delete-steps">
+        <li>
+          <div>
+            <strong>选中要删的旧版</strong>
+            <p>从课程页点「在线运行」，记下新版文件名。在左侧文件列表里，单击要删的那一份。图中蓝色选中的是旧版。旧版也可能刚保存过，别只看修改时间。</p>
+          </div>
+          <a href="images/select-old.png" target="_blank" rel="noopener" aria-label="查看选中旧版大图（新标签页）">
+            <img src="images/select-old.png" width="796" height="392" alt="左侧列表中选中了旧版 lecture-25-v93ff793b0ec0.ipynb，下方的新版 v7715ddc2ba67 没有选中。">
+          </a>
+        </li>
+        <li>
+          <div>
+            <strong>右键点击旧版，选 <span lang="en">Delete</span></strong>
+            <p>确认只选中了一个 <code>.ipynb</code> 文件，再点菜单里的 <span lang="en">Delete</span>（删除）。有配套文件的讲义，请保留文件夹和数据文件。</p>
+          </div>
+          <a href="images/delete-menu.png" target="_blank" rel="noopener" aria-label="查看右键菜单大图（新标签页）">
+            <img src="images/delete-menu.png" width="642" height="148" alt="右键菜单中的 Delete 位于 Rename 和 Cut 之间。">
+          </a>
+        </li>
+        <li>
+          <div>
+            <strong>核对文件名，再确认删除</strong>
+            <p>弹窗会问你是否永久删除这个文件。确定是旧版，点红色的 <strong lang="en">Delete</strong>。如果选错了或拿不准，点 <strong lang="en">Cancel</strong>（取消），文件就会保留。</p>
+          </div>
+          <a href="images/delete-confirm.png" target="_blank" rel="noopener" aria-label="查看确认删除大图（新标签页）">
+            <img src="images/delete-confirm.png" width="1000" height="316" alt="确认窗口显示要永久删除的文件 lecture-25-v93ff793b0ec0.ipynb，右下角有 Cancel 和 Delete 两个按钮。">
+          </a>
+        </li>
+        <li>
+          <div>
+            <strong>回到左侧列表检查</strong>
+            <p>图中只剩新版 <code>v7715…</code>。这次删除只影响当前浏览器里的旧副本，课程网站上的讲义、同学的练习和已下载的备份都还在。</p>
+          </div>
+          <a href="images/after-delete.png" target="_blank" rel="noopener" aria-label="查看删除后的文件列表大图（新标签页）">
+            <img src="images/after-delete.png" width="796" height="116" alt="删除后，筛选结果中只剩下新版 lecture-25-v7715ddc2ba67.ipynb。">
+          </a>
+        </li>
+      </ol>
     </section>
 
     <details class="lite-guide-publisher">

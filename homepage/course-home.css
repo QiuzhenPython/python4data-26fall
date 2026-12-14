@@ -412,7 +412,8 @@ h1 {
 #guide-unsaved:checked ~ .guide-saved { display: none; }
 
 .guide-example img,
-.guide-backup img {
+.guide-backup img,
+.guide-delete-steps img {
   display: block;
   width: 100%;
   height: auto;
@@ -424,8 +425,45 @@ h1 {
 .guide-example figcaption p { margin: .35rem 0 0; color: var(--quiet); font-size: .94rem; }
 .guide-backup .lite-guide-figure { margin: 0; max-width: 21rem; }
 
+#delete-old-notebook, #backup-exercise { scroll-margin-top: 1rem; }
+
+.lite-guide-panel .guide-delete-steps {
+  padding: 0;
+  counter-reset: step;
+}
+
+.guide-delete-steps li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  gap: 1.4rem;
+  align-items: center;
+  counter-increment: step;
+}
+
+.lite-guide-panel .guide-delete-steps li { margin: 0; padding: 1rem 0; }
+.guide-delete-steps li + li { border-top: 1px solid var(--line); }
+.lite-guide-panel .guide-delete-steps li:last-child { padding-bottom: 0; }
+
+.guide-delete-steps div > strong::before {
+  content: counter(step);
+  display: inline-block;
+  margin-right: .55rem;
+  width: 1.6rem;
+  line-height: 1.6rem;
+  font-size: .9rem;
+  text-align: center;
+  border-radius: 50%;
+  background: #214766;
+  color: white;
+}
+
+.lite-guide-panel .guide-delete-steps p { margin-top: .4rem; font-size: .94rem; }
+.guide-delete-steps a { display: block; max-width: 28rem; cursor: zoom-in; }
+.guide-delete-steps a:hover img { border-color: var(--link); }
+.guide-delete-steps li:nth-child(2) a { max-width: 20rem; }
+
 @media (max-width: 740px) {
-  .guide-example figure, .guide-backup, .lite-guide-panel .guide-steps {
+  .guide-example figure, .guide-backup, .guide-delete-steps li, .lite-guide-panel .guide-steps {
     grid-template-columns: minmax(0, 1fr);
     gap: .9rem;
   }
