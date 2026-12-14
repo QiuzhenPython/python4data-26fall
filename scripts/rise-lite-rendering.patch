@@ -12,6 +12,15 @@
 +import { MimeModel } from '@jupyterlab/rendermime';
 @@ -29,0 +31 @@
 +let startingPresentation = false;
+@@ -187,4 +189,4 @@
+-      if (slide.value === '-') delete slideshow.slide_type;
+-      else slideshow.slide_type = slide.value;
+-      if (Object.keys(slideshow).length) cell.model.setMetadata('slideshow', slideshow);
+-      else cell.model.deleteMetadata('slideshow');
++      // Persist an explicit Continue even if this was the last slide break.
++      // The publisher distinguishes this choice from missing Colab metadata.
++      slideshow.slide_type = slide.value;
++      cell.model.setMetadata('slideshow', slideshow);
 @@ -209,2 +211,4 @@
 -    cell.model.metadataChanged.connect(sync);
 -    cell.disposed.connect(() => cell.model.metadataChanged.disconnect(sync));

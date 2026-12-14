@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import shutil
 
+from notebook_protection import history, image_name, protect_notebook
+
 
 LECTURES = (
     ('lecture-02', 'Lecture 02 · Getting Started with Python'),
@@ -42,11 +44,6 @@ LECTURES = (
 
 
 def extract_images(notebook, assets, slug):
-    names = {
-        '4e363585-1e0a-4964-a443-fdf49c7b24e1.png': 'scikit-learn-api-workflow.png',
-        'k-fold%20Cross%20Validation.png': 'k-fold-cross-validation.png',
-    }
-    formats = {'image/png': '.png', 'image/gif': '.gif', 'image/jpeg': '.jpg'}
     assets.mkdir(parents=True, exist_ok=True)
     for cell_number, cell in enumerate(notebook['cells'], 1):
         attachments = cell.get('attachments', {})
@@ -54,11 +51,8 @@ def extract_images(notebook, assets, slug):
             continue
         source = ''.join(cell['source'])
         for image_number, (key, bundle) in enumerate(list(attachments.items()), 1):
-            mime = next((mime for mime in formats if mime in bundle), None)
-            if mime is None:
-                continue
-            name = names.get(key, f'{slug}-{cell_number}-{image_number}{formats[mime]}')
-            (assets / name).write_bytes(base64.b64decode(bundle[mime]))
+            name, mime = image_name(slug, cell_number, image_number, key, bundle)
+            (assets / name).write_bytes(base64.b64decode(''.join(bundle[mime])))
             source = source.replace(f'attachment:{key}', f'assets/{name}')
             del attachments[key]
         cell['source'] = source
@@ -113,6 +107,7 @@ def prepare_lecture(demo, slug, title, base_path, run_url, presentation_url, bro
         if local_original.is_file():
             original = local_original
     notebook = json.loads(original.read_text(encoding='utf-8'))
+    protect_notebook(notebook, slug, history(demo, filename))
     notebook['metadata']['kernelspec'] = {
         'display_name': 'Python (Pyodide)',
         'language': 'python',
