@@ -250,7 +250,7 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
 ### Lecture 28 · Introduction to Deep Learning Frameworks
 
-本讲用同一个二分类数据集介绍 TensorFlow、PyTorch、Keras 和 JAX。在 Colab 中运行框架示例和 NumPy 分类练习。
+本讲用同一个二分类数据集介绍 TensorFlow、PyTorch、Keras 和 JAX。在 Colab 中运行框架示例。
 
 - [阅读讲义](lectures/lecture-28.ipynb)
 - [在 Colab 运行完整框架示例]({{run:lecture-28}})
