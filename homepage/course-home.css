@@ -503,28 +503,6 @@ h1 {
   background: var(--paper);
 }
 
-.lite-guide-publisher {
-  margin-top: 1.2rem;
-  border-block: 1px solid var(--line);
-}
-
-.lite-guide-publisher summary {
-  padding: .75rem 0;
-  color: var(--link);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.lite-guide-publisher summary:focus-visible {
-  outline: 2px solid #316e9d;
-  outline-offset: 4px;
-}
-
-.lite-guide-publisher .lite-guide-panel {
-  margin-bottom: .75rem;
-  font-size: .92rem;
-}
-
 .lecture-list {
   margin-top: 1.65rem;
   border-top: 1px solid var(--line);
