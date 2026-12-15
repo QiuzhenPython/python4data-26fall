@@ -58,6 +58,10 @@ def configure_lab(root, lite):
                           f"../{filename}'", index.read_text(encoding='utf-8'))
     if count != 1:
         raise ValueError('Cannot locate the JupyterLite Lab launcher')
+    copyfile(root / 'assets' / 'notebook-marker.css', lite / 'notebook-marker.css')
+    marker = '<link rel="stylesheet" href="../notebook-marker.css">'
+    if marker not in html:
+        html = html.replace('</head>', marker + '\n  </head>', 1)
     index.write_text(html, encoding='utf-8')
 
 

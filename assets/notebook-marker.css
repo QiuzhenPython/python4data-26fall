@@ -1,0 +1,22 @@
+/* The cover and closing marker both follow a standalone <br>. */
+:is(.myst-jp-nb-block, .jp-RenderedMarkdown) > br + p:last-child:has(> em:only-child) {
+  container: course-marker / inline-size;
+  text-align: center;
+}
+
+@container course-marker (width > 0px) {
+  em {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: clamp(13px, 1.65cqi, 1em);
+    text-wrap: balance;
+  }
+}
+
+/* When the full line won't fit, keep the course name between the two rules. */
+@container course-marker (width < 760px) {
+  em {
+    max-width: 24em;
+    margin-inline: auto;
+  }
+}

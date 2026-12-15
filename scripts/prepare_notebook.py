@@ -76,7 +76,9 @@ def replace_anchors(notebook, prefix=''):
 
     def label(match):
         name = match['label']
-        labels[name] = prefix + name
+        # Keep existing reading-page bookmarks after standardizing the covers.
+        legacy = name == 'lecture-contents' and prefix in ('lecture-20-', 'lecture-21-')
+        labels[name] = prefix + ('contents' if legacy else name)
         anchor = f'({labels[name]})='
         heading = match['heading']
         return f'{anchor}\n{heading}' if heading else anchor
@@ -106,12 +108,6 @@ def normalize_output_text(output):
 def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, browser_path):
     filename = f'{slug}.ipynb'
     original = demo / 'source' / filename
-    if slug == 'lecture-24-part-1':
-        local_original = demo.parent / 'JupyterNoteBooks' / (
-            'Lecture 24-Key Functions and Algorithms in Scikit-Learn (sklearn)-Part 1.ipynb'
-        )
-        if local_original.is_file():
-            original = local_original
     notebook = json.loads(original.read_text(encoding='utf-8'))
     protect_notebook(notebook, slug, history(demo, filename))
     home = navigation(notebook)
@@ -150,11 +146,15 @@ def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, brow
             cover['source'] = re.sub(remote, target, ''.join(cover['source']))
     write_notebook(browser_notebook, browser_file)
 
-    # The reading page has its own title. Start its notebook content at Contents.
+    # MyST already displays the module in the breadcrumb and the lecture as H1.
     first_cell = notebook['cells'][0]
+    # The two parts share a Colab cover ID. MyST requires project-wide uniqueness.
+    if slug == 'lecture-24-part-2':
+        first_cell['id'] = f'{slug}-cover'
     if first_cell['cell_type'] == 'markdown':
         cover, separator, contents = ''.join(first_cell['source']).partition('\n---\n\n')
-        if (separator and cover.startswith(('# *面向数据与计算的 Python 编程*', '# *Python Programming for Data and Computation*'))
+        if (separator and cover.startswith(('## *Module ', '# *面向数据与计算的 Python 编程*',
+                                           '# *Python Programming for Data and Computation*'))
                 and contents.startswith(('## Contents\n', '## Contents:\n'))):
             first_cell['source'] = re.sub(
                 r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents,

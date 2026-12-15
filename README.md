@@ -1,6 +1,6 @@
 # Python 课程网站本地试点
 
-Jupyter Book 2 提供课程首页、Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Parts 1–2 、Lecture 25 、Lecture 26 、Lecture 27 、Lecture 28 和 Lecture 29 阅读页。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，点击讲义开头的在线运行链接可在 JupyterLite 中打开同一份讲义。
+Jupyter Book 2 提供课程首页、Lecture 02–04 和 Lecture 06–29 的阅读页。Lecture 24 分为两篇。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，讲义开头提供运行和放映入口。第 28、29 讲使用 Colab 运行，其余讲义可在 JupyterLite 中运行。
 
 ## 本地预览
 
@@ -18,7 +18,7 @@ bash build.sh
 bash preview.sh
 ```
 
-`build.sh` 为每讲生成阅读版和运行版 Notebook，并将附件图片导出到副本旁的 `assets/`。Lecture 02 至 Lecture 04、Lecture 06 至 Lecture 23 、Lecture 24 Part 2 、Lecture 25 、Lecture 26 、Lecture 27 、Lecture 28 和 Lecture 29 从 `source/` 下的公开副本构建。配套 Python 模块和示例数据与相应的浏览器 Notebook 放在同一目录。本地构建 Lecture 24 Part 1 时优先使用课程目录 `JupyterNoteBooks` 下的原始讲义。
+`build.sh` 为每讲生成阅读版和运行版 Notebook，并将附件图片导出到副本旁的 `assets/`。本地预览和 GitHub Pages 均从 `source/` 的公开副本构建，包括 Lecture 24 的两篇。配套 Python 模块和示例数据与相应的浏览器 Notebook 放在同一目录。
 
 ## 在浏览器运行示例
 
@@ -42,6 +42,16 @@ GitHub Actions 从 `source/` 下的公开 Notebook 构建课程网站，并为�
 - 自动修复仅作用于发布的副本，不会改写 GitHub 源文件或 Colab 页面。
 
 ## 目录与返回链接
+
+首个 Markdown 单元格依次写斜体模块名（`## *Module …*`）、讲次标题（`# Lecture 02: …`）、分隔线、`## Contents` 和 `<a id="lecture-contents"></a>`。主目录项用 `#### §1. [标题](#sec1)`，已有子目录保留为列表。阅读页的面包屑和页标题已显示模块与讲次，因此正文从 Contents 开始。
+
+在目录末尾和讲义最后的返回链接下方使用相同标记，与上文空一行。
+
+```markdown
+<br>
+
+*✧ ──────────────────────── Python Programming for Data and Computation ──────────────────────── ✧*
+```
 
 - GitHub 上 `source/` 中的讲义供 Colab 直接打开。目录和返回链接使用 `#scrollTo=单元格ID`，同一单元格的多个章节共用一个 Colab 落点。请保留 Markdown 中的 `<a id="…"></a>` 和链接标题中的 `anchor:…`，以便网站区分这些小节。
 - 从 Colab 修改已有讲义，照常保存至原路径。网站构建时会自动把链接转换成 JupyterLite 和阅读页所需的锚点，补齐缺失的返回链接。放映页按当前分页定位到目标章节，右上角的 Back to contents 随时可返回目录。
