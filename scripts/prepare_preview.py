@@ -15,7 +15,8 @@ from pygments.formatters import HtmlFormatter
 from lecture_runtime import colab_url, configure_presentation
 from notebook_navigation import navigation
 from notebook_protection import COURSE_URL, IMAGE_URL, history, protect_notebook
-from prepare_notebook import LECTURES, extract_images, normalize_output_text, write_notebook
+from prepare_notebook import (LECTURES, extract_images, normalize_output_text,
+                              reading_contents, write_notebook)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,12 +60,13 @@ def make_reader(book, slug, slides_url, destination):
     cover = book['cells'][0]
     text = ''.join(cover['source'])
     title = next(line[2:] for line in text.splitlines() if line.startswith('# Lecture '))
-    cover['source'] = '## Contents\n' + text.split('## Contents\n', 1)[1].split('> Lecturer:')[0]
+    cover['source'] = reading_contents('## Contents\n' + text.split('## Contents\n', 1)[1])
     exporter = HTMLExporter(template_name='basic', exclude_input_prompt=True,
                             exclude_output_prompt=True)
     body, _ = exporter.from_notebook_node(nbformat.reads(json.dumps(book), as_version=4))
     template = Template((ROOT / 'assets' / 'preview.html').read_text(encoding='utf-8'))
     page = template.substitute(
+        marker_styles=(ROOT / 'assets' / 'notebook-marker.css').read_text(encoding='utf-8'),
         title=escape(title), course=COURSE_URL, slides=escape(slides_url),
         colab=escape(colab_url(slug)), data=escape(DATA), body=body,
         highlighting=HtmlFormatter(style='friendly').get_style_defs('.highlight'),

@@ -6,10 +6,19 @@ import tempfile
 import unittest
 
 from notebook_navigation import source
-from prepare_notebook import prepare_lecture
+from prepare_notebook import prepare_lecture, reading_contents
 
 
 class CoverTests(unittest.TestCase):
+    def test_course_markers(self):
+        marker = '*✧ ─────────────────── Python Programming for Data and Computation ─────────────────── ✧*'
+        for path in (Path(__file__).resolve().parents[1] / 'source').glob('lecture-*.ipynb'):
+            with self.subTest(lecture=path.stem):
+                cells = json.loads(path.read_bytes())['cells']
+                closing = next(c for c in reversed(cells) if source(c).strip())
+                for text in (source(cells[0]), source(closing), reading_contents(source(cells[0]))):
+                    self.assertEqual(text.rstrip().splitlines()[-1], marker)
+
     def test_reading_and_presentation_links(self):
         for slug, bookmark in [('lecture-02', 'lecture-02-lecture-contents'),
                                ('lecture-20', 'lecture-20-contents'),

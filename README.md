@@ -50,7 +50,7 @@ GitHub Actions 从 `source/` 下的公开 Notebook 构建课程网站，并为�
 ```markdown
 <br>
 
-*✧ ──────────────────────── Python Programming for Data and Computation ──────────────────────── ✧*
+*✧ ─────────────────── Python Programming for Data and Computation ─────────────────── ✧*
 ```
 
 - GitHub 上 `source/` 中的讲义供 Colab 直接打开。目录和返回链接使用 `#scrollTo=单元格ID`，同一单元格的多个章节共用一个 Colab 落点。请保留 Markdown 中的 `<a id="…"></a>` 和链接标题中的 `anchor:…`，以便网站区分这些小节。

@@ -105,6 +105,11 @@ def normalize_output_text(output):
             data[mime] = ''.join(parts)
 
 
+def reading_contents(contents):
+    """Omit the lecturer details, preserving the marker below them."""
+    return re.sub(r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents)
+
+
 def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, browser_path):
     filename = f'{slug}.ipynb'
     original = demo / 'source' / filename
@@ -156,9 +161,7 @@ def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, brow
         if (separator and cover.startswith(('## *Module ', '# *面向数据与计算的 Python 编程*',
                                            '# *Python Programming for Data and Computation*'))
                 and contents.startswith(('## Contents\n', '## Contents:\n'))):
-            first_cell['source'] = re.sub(
-                r'\n\n> Lecturer:[^\n]*\n> Semester:[^\n]*\n(?:<br>\n)?', '\n', contents,
-            )
+            first_cell['source'] = reading_contents(contents)
 
     # MyST attaches a label to the next block. Point back to the heading,
     # not to the first linked chapter beneath it.

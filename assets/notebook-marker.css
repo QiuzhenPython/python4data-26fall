@@ -1,22 +1,16 @@
-/* The cover and closing marker both follow a standalone <br>. */
-:is(.myst-jp-nb-block, .jp-RenderedMarkdown) > br + p:last-child:has(> em:only-child) {
+/* Cover and closing markers follow a standalone <br> in all three renderers. */
+:is(.myst-jp-nb-block, .jp-RenderedMarkdown, .text_cell_render) > br + p:last-child:has(> em:only-child) {
   container: course-marker / inline-size;
   text-align: center;
 }
 
+/* Size to the text column, including when a sidebar or slide changes its width. */
 @container course-marker (width > 0px) {
-  em {
+  p > em:only-child {
     display: block;
-    font-family: Arial, sans-serif;
-    font-size: clamp(13px, 1.65cqi, 1em);
-    text-wrap: balance;
-  }
-}
-
-/* When the full line won't fit, keep the course name between the two rules. */
-@container course-marker (width < 760px) {
-  em {
-    max-width: 24em;
-    margin-inline: auto;
+    font-family: Arial, "Courier New", monospace;
+    font-size: clamp(6px, 1.8cqi, 1em);
+    overflow-x: auto;
+    white-space: nowrap;
   }
 }
