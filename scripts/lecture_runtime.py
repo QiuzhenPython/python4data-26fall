@@ -5,6 +5,7 @@
 NUMPY_CELLS = {
     'lecture-28': {'d95098bf', 'c9e67939', 'batch-shapes', 'batch-count-code', 'batch-loop-code'},
     'lecture-29': set(),
+    'lecture-30': set(),
 }
 
 

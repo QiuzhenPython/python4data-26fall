@@ -1,7 +1,12 @@
 // Local files and checkpoints belong to their original paths. Only resolve the
 // launch URL, so even a tab left open during a release can save its own work.
 async function selectCourseVersion(config) {
-  const manifest = new URL('notebook-versions.json', import.meta.url);
+  const query = new URLSearchParams(window.location.search);
+  const preview = query.get('preview') || '';
+  // Unlisted slides have a separate manifest and contents catalog. A regular
+  // Lab session never loads them or sees them in the course file browser.
+  const manifest = new URL(/^lecture-\d+$/.test(preview)
+    ? preview + '-preview.json' : 'notebook-versions.json', import.meta.url);
   let versions;
   try {
     const response = await fetch(manifest, { cache: 'no-store' });

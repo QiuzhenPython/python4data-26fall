@@ -13,3 +13,6 @@ jupyter lite build --contents _build/lite-content --output-dir _build/html/lite
 python scripts/configure_lite_kernel.py
 
 python scripts/render_homepage.py
+
+# Keep direct-link drafts outside the book, search index and public Lab catalog.
+python scripts/prepare_preview.py
