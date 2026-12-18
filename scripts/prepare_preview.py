@@ -3,7 +3,10 @@
 from copy import deepcopy
 from hashlib import sha256
 from html import escape
+from http.client import HTTPException
 import json
+import re
+from urllib.request import urlopen
 from pathlib import Path
 from shutil import copyfile
 from string import Template
@@ -22,8 +25,37 @@ from prepare_notebook import (LECTURES, extract_images, normalize_output_text,
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_build' / 'html'
 LITE = OUTPUT / 'lite'
-SLUG = 'lecture-30'
-DATA = 'lecture30_cats_dogs.zip'
+PREVIEWS = {
+    'lecture-30': [('lecture30_cats_dogs.zip', '课堂数据')],
+    'lecture-31': [('pg2701.txt', '《白鲸》'), ('aclImdb_v1.tar.gz', 'IMDb')],
+}
+IMDB_SHA256 = 'c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe'
+
+
+def copy_data(slug, filename, destination):
+    """Keep the large Stanford archive out of Git and the shared Lite bundle."""
+    source = ROOT / 'data' / filename
+    target = destination / filename
+    if filename != 'aclImdb_v1.tar.gz':
+        copyfile(source, target)
+        return
+    if source.exists() and sha256(source.read_bytes()).hexdigest() == IMDB_SHA256:
+        copyfile(source, target)
+        return
+    # The last successful Pages artifact is a fallback during upstream outages.
+    urls = [f'https://ai.stanford.edu/~amaas/data/sentiment/{filename}',
+            f'{COURSE_URL}/{slug}/{filename}']
+    for url in [*urls, urls[0]]:
+        try:
+            with urlopen(url, timeout=120) as response:
+                data = response.read()
+            if sha256(data).hexdigest() == IMDB_SHA256:
+                target.write_bytes(data)
+                return
+            print(f'Checksum mismatch for {url}')
+        except (OSError, HTTPException) as error:
+            print(f'Could not retrieve {url}: {error}')
+    raise RuntimeError('No verified copy of the Stanford IMDb corpus is available.')
 
 
 def make_slides(book, slug):
@@ -61,6 +93,13 @@ def make_reader(book, slug, slides_url, destination):
     text = ''.join(cover['source'])
     title = next(line[2:] for line in text.splitlines() if line.startswith('# Lecture '))
     cover['source'] = reading_contents('## Contents\n' + text.split('## Contents\n', 1)[1])
+    # The sidebar uses each cover's resolved anchors, never the public book TOC.
+    entries = re.findall(r'^#### (.+?) \[(.+?)\]\(#([\w-]+)\)', text, re.M)
+    sidebar = [f'<a href="#top">{escape(slug.replace("-", " ").title())} · Contents</a>']
+    sidebar.extend(f'<a href="#{anchor}">{escape(prefix)} {escape(label)}</a>'
+                   for prefix, label, anchor in entries)
+    downloads = [f'<a href="{escape(name)}" download>{escape(label)}</a>'
+                 for name, label in PREVIEWS[slug]]
     exporter = HTMLExporter(template_name='basic', exclude_input_prompt=True,
                             exclude_output_prompt=True)
     body, _ = exporter.from_notebook_node(nbformat.reads(json.dumps(book), as_version=4))
@@ -68,31 +107,34 @@ def make_reader(book, slug, slides_url, destination):
     page = template.substitute(
         marker_styles=(ROOT / 'assets' / 'notebook-marker.css').read_text(encoding='utf-8'),
         title=escape(title), course=COURSE_URL, slides=escape(slides_url),
-        colab=escape(colab_url(slug)), data=escape(DATA), body=body,
+        colab=escape(colab_url(slug)), downloads='\n    '.join(downloads), body=body,
+        sidebar='\n    '.join(sidebar),
         highlighting=HtmlFormatter(style='friendly').get_style_defs('.highlight'),
     )
     (destination / 'index.html').write_text(page, encoding='utf-8')
 
 
-def main():
-    destination = OUTPUT / SLUG
+def publish_preview(slug):
+    destination = OUTPUT / slug
     destination.mkdir(exist_ok=True)
-    copyfile(ROOT / 'data' / DATA, destination / DATA)
-    if SLUG in dict(LECTURES):
+    for filename, _ in PREVIEWS[slug]:
+        copy_data(slug, filename, destination)
+    if slug in dict(LECTURES):
         return  # Once listed, keep the data URL but let the book own the page.
 
-    filename = SLUG + '.ipynb'
+    filename = slug + '.ipynb'
     book = json.loads((ROOT / 'source' / filename).read_bytes())
-    protect_notebook(book, SLUG, history(ROOT, filename))
+    protect_notebook(book, slug, history(ROOT, filename))
     navigation(book)
     # Files added after JupyterLite builds are accessible by URL only.
-    extract_images(book, LITE / 'files' / 'assets', SLUG)
+    extract_images(book, LITE / 'files' / 'assets', slug)
     for cell in book['cells']:
         if cell['cell_type'] == 'markdown':
             cell['source'] = ''.join(cell['source']).replace('](assets/', '](' + IMAGE_URL)
-    slides_url = make_slides(book, SLUG)
-    make_reader(book, SLUG, slides_url, destination)
+    slides_url = make_slides(book, slug)
+    make_reader(book, slug, slides_url, destination)
 
 
 if __name__ == '__main__':
-    main()
+    for slug in PREVIEWS:
+        publish_preview(slug)
