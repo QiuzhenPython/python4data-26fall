@@ -96,7 +96,7 @@ def main():
     course = read_homepage((root / 'index.md').read_text(encoding='utf-8'), site)
     html = rendering.get_template('index.html').render(course)
     (site / 'index.html').write_text(html, encoding='utf-8')
-    for name in ('jupyterlite-guide', 'colab-guide'):
+    for name in ('jupyterlite-guide', 'colab-guide', 'teacher-guide'):
         guide = site / name
         guide.mkdir(exist_ok=True)
         guide_html = rendering.get_template(f'{name}.html').render(course)

@@ -1,0 +1,21 @@
+.p4d-account {
+  display:inline-flex; flex:0 0 auto; margin-inline-start:auto; align-items:center;
+  gap:8px; padding:1px 7px; color:var(--jp-ui-font-color1,#142942);
+  font:13px/1.45 -apple-system,"PingFang SC",system-ui,sans-serif;
+}
+.p4d-account span {white-space:nowrap;max-width:26vw;text-overflow:ellipsis;overflow:hidden}
+.p4d-account button {
+  font:inherit; padding:2px 8px; min-height:23px; color:inherit; background:transparent;
+  border:1px solid var(--jp-border-color1,#9fb2a7); border-radius:5px; cursor:pointer; white-space:nowrap;
+}
+.p4d-account button:hover {background:var(--jp-layout-color2,#e7eee7)}
+.p4d-account button:focus-visible {outline:2px solid #b46527;outline-offset:1px}
+.p4d-floating {position:fixed;right:12px;top:5px;z-index:800;background:var(--jp-layout-color1,white);border-radius:5px}
+.header-inner [data-teacher-menu] {display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.header-inner .p4d-account {padding:0}
+.header-inner .p4d-account button {padding:6px 12px}
+@media(max-width:600px){
+  .header-inner [data-teacher-menu] .term{display:none}
+  .p4d-account {font-size:12px;gap:4px;padding-inline:3px}
+  .p4d-account button {padding-inline:5px}
+}

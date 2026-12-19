@@ -40,7 +40,7 @@ def version_notebooks(lite):
 
 def configure_lab(root, lite):
     # Run before Lab resolves ?path= or restores its workspace. Leave the
-    # original launcher available to JupyterLite's other applications.
+    # same versioned catalog for tree and single-document notebook links.
     launcher = (lite / 'config-utils.js').read_text(encoding='utf-8')
     hook = 'const config = await jupyterConfigData();'
     if launcher.count(hook) != 1:
@@ -63,6 +63,13 @@ def configure_lab(root, lite):
     if marker not in html:
         html = html.replace('</head>', marker + '\n  </head>', 1)
     index.write_text(html, encoding='utf-8')
+    for app in ('notebooks', 'tree', 'edit'):
+        page = lite / app / 'index.html'
+        if not page.exists():
+            continue
+        page_html = re.sub(r"\.\./(?:config-utils\.js(?:\?[^']*)?|course-config-[a-f0-9]+\.js)'",
+                           f"../{filename}'", page.read_text(encoding='utf-8'))
+        page.write_text(page_html, encoding='utf-8')
 
 
 if __name__ == '__main__':

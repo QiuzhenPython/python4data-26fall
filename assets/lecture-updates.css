@@ -1,0 +1,27 @@
+#p4d-update {
+  box-sizing:border-box; width:min(470px,calc(100vw - 32px)); padding:26px;
+  margin:auto; max-height:calc(100dvh - 36px); overflow:auto;
+  background:#fff; color:#152c44; border:1px solid #d5dee4;
+  border-radius:13px; box-shadow:0 14px 54px #081e2840; text-align:left;
+  font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+#p4d-update::backdrop{background:#14294269}
+#p4d-update [hidden]{display:none!important}
+#p4d-update .p4d-label{font-size:13px;color:#516276}
+#p4d-update h2{color:inherit;font-family:inherit;font-size:22px;font-weight:700;line-height:1.4;margin:8px 0 12px}
+#p4d-update p{color:inherit;font:inherit;margin:12px 0}
+#p4d-update .p4d-copy{border-radius:7px;background:#ecf2f8;color:#214766;padding:12px 14px;font-size:13px}
+#p4d-update code{display:block;padding:0;margin:4px 0 0;background:none;font:13px/1.6 ui-monospace,monospace;color:inherit;overflow-wrap:anywhere;white-space:normal}
+#p4d-update .p4d-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+#p4d-update button,#p4d-update select{padding:8px 13px;cursor:pointer;border-radius:6px;border:1px solid #9badbf;color:#142942;background:#fff;font:inherit}
+#p4d-update select{width:100%}
+#p4d-update button.update{background:#142942;color:white;border-color:#142942}
+#p4d-update button:disabled{cursor:progress;opacity:.7}
+#p4d-update button:hover{filter:brightness(.94)}
+#p4d-update :focus-visible{outline:2px solid #ae5c25;outline-offset:2px}
+#p4d-update .p4d-result{font-size:14px}
+#p4d-update .failed{color:#963819}
+@media(max-width:440px){
+  #p4d-update{padding:20px}
+  #p4d-update .p4d-actions button{width:100%}
+}

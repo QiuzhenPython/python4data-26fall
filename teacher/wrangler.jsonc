@@ -1,0 +1,9 @@
+{
+  "name": "python4data-teacher",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "rules": [{"type":"Text","globs":["**/*.html","**/*.txt"],"fallthrough":true}]
+}

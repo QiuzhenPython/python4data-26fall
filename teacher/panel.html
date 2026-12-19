@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发布讲义 · Python for Data and Computation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#152c44;font:15px/1.65 -apple-system,"PingFang SC",system-ui,sans-serif}
+main{max-width:620px;padding:clamp(18px,5vw,35px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:13px;padding-bottom:13px;color:#48675f;border-bottom:1px solid #ccd6cc}
+h1{font-size:25px;letter-spacing:.01em;margin:19px 0 12px}
+section{border:1px solid #d3dcd0;border-radius:8px;background:#fff;padding:15px 18px}
+code{font-size:13px;overflow-wrap:anywhere}
+b{font-size:13px;background:#e1eee8;color:#0e4a3e;border-radius:5px;padding:4px 8px}
+p{margin:12px 0}
+#path{display:block;font-size:16px;margin-top:6px;font-weight:600}
+#status{color:#22527a}
+#status.error{color:#943918}
+label{display:block;font-weight:600;margin-top:16px}
+input{width:100%;margin-top:5px;border:1px solid #a2b8af;padding:10px;background:#fff}
+input,button{font:inherit;border-radius:6px}
+footer{margin-top:20px}
+button{border:1px solid #b5c4bb;padding:8px 14px;cursor:pointer;color:inherit;background:#fff}
+#confirm{background:#142942;color:#fff;border-color:#142942}
+[hidden]{display:none!important}button:hover{filter:brightness(.93)}
+button:disabled{cursor:not-allowed}
+#confirm:disabled{background:#e1e7e3;border-color:#bacbc1;color:#40574f}
+button[aria-busy="true"]:disabled{cursor:progress}
+#legacy{margin-top:13px;padding:10px 13px;border:1px solid #d7b77c;border-radius:7px;background:#fff5de;color:#6b4112}
+#legacy:has(input:checked){background:#eaf4ed;border-color:#9ebdab;color:#142942}
+#legacy label{display:flex;align-items:flex-start;gap:9px;margin-top:5px;cursor:pointer}
+#checked{width:19px;height:19px;flex-shrink:0;margin:3px 0 0;accent-color:#142942;cursor:pointer}
+#remote{font-weight:600;text-underline-offset:3px}
+@media(max-height:660px){main{padding-block:16px}h1{margin:10px 0;font-size:23px}section{padding:10px 14px}p,footer,details,label{margin-top:10px}}
+a{color:#155d8f}
+details{margin-top:12px}
+summary{cursor:pointer;color:#155d8f}
+pre{overflow:auto;max-height:13em;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #d3dcd0;background:white;padding:10px;font-size:13px;line-height:1.5;unicode-bidi:plaintext}
+small{display:block;color:#6f4a2b;margin-top:12px}
+:focus-visible{outline:3px solid #b46e3a;outline-offset:2px}
+</style>
+<script src="/panel.js" defer></script></head>
+<body><main>
+<header><span>Python for Data and Computation</span><span id="user">教师模式</span></header>
+<h1>保存到 GitHub</h1>
+<section hidden id="target"><code>QiuzhenPython / python4data-26fall</code>　<b>main</b><code id="path"></code></section>
+<p role="status" id="status">正在核实教师身份…</p>
+<div id="review" hidden>
+<details><summary id="summary">预览提交内容</summary><pre id="preview" dir="auto"></pre></details>
+<label for="message">提交说明</label><input id="message" maxlength="160" autocomplete="off">
+<div id="legacy" hidden>
+<div id="guidance">旧副本缺少版本记录，请先<span id="reference"></span>。</div>
+<label><input type="checkbox" id="checked" aria-describedby="guidance"><span>我已核对原稿，确认可以更新。</span></label>
+</div>
+<small>提交后，讲义、附件和单元格输出将公开。请确认内容适合全班查看，不含个人信息或密钥。</small>
+</div>
+<a id="remote" target="_blank" rel="noopener noreferrer" hidden>对照 GitHub 原稿</a>
+<footer id="actions"><button id="cancel">关闭</button><button id="confirm" hidden>提交到 GitHub</button></footer>
+</main></body></html>

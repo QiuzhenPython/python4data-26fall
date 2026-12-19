@@ -1,0 +1,127 @@
+'use strict';
+const site='https://qiuzhenpython.github.io';
+const repo='https://github.com/QiuzhenPython/python4data-26fall/';
+const channel=location.hash.slice(1);
+const $=id=>document.getElementById(id);
+const tell=(type,detail={})=>window.opener?.postMessage({channel,type,...detail},site);
+const statusText=(text,failed=false)=>{
+  $('status').textContent=text;
+  $('status').classList.toggle('error',failed);
+};
+async function api(action,body={}) {
+  let response, data;
+  try {
+    response=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Python4Data':'1'},
+      signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
+    data=await response.json();
+  } catch {
+    throw new Error(action==='commit'?'未收到 GitHub 提交结果。':'未能连接教师服务，请关闭窗口后重试。');
+  }
+  if(response.ok)return data;
+  if([401,403].includes(response.status))tell('expired');
+  throw new Error(data.message || '授权服务暂不可用。');
+}
+$('cancel').onclick=()=>window.close();
+async function run() {
+  if(!window.opener || !/^[0-9a-f-]{36}$/.test(channel))throw new Error('请从课程网页打开这个窗口。');
+  if(location.pathname==='/logout') {
+    document.querySelector('h1').textContent='退出教师模式';
+    await api('logout');
+    tell('expired');
+    statusText('已退出本机的教师模式。');
+    window.close();
+    return;
+  }
+  const payload=new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(new Error('请回到讲义，重新按保存快捷键。')),45000);
+    window.addEventListener('message',function receive(event) {
+      if(event.source!==window.opener || event.origin!==site || event.data?.channel!==channel)return;
+      clearTimeout(timeout);
+      window.removeEventListener('message',receive);
+      if(event.data.error) reject(new Error(event.data.error)); else resolve(event.data.proposal);
+    });
+    tell('ready');
+  });
+  const [teacher,draft]=await Promise.all([api('me'),payload]);
+  if(!draft || draft.login!==teacher.login)throw new Error('教师账号发生变化，请重新登录。');
+  const {path,sha,content}=draft;
+  $('user').textContent='教师模式 · '+teacher.login;
+  $('path').textContent=path;
+  $('target').hidden=false;
+  if(sha) {
+    $('remote').href=repo+'blob/main/'+path.split('/').map(encodeURIComponent).join('/');
+    $('remote').hidden=false;
+  }
+  statusText('正在核对原稿版本…');
+  const base={path,sha,csrf:teacher.csrf};
+  await api('check',base);
+  const cells=path.endsWith('.ipynb')?JSON.parse(content).cells:null;
+  if(cells) {
+    const outputs=cells.reduce((n,c)=>n+(c.outputs?.length||0),0);
+    $('summary').textContent='预览源代码和文字 · '+cells.length+' 个单元格 · 含 '+outputs+' 项输出';
+  }
+  $('summary').parentElement.ontoggle=e=>{
+    if(!e.target.open)return;
+    $('preview').textContent=cells?cells.map((c,i)=>
+      '['+(i+1)+' · '+c.cell_type+']\n'+[].concat(c.source).join('')).join('\n\n'):content;
+  };
+  $('message').value=(sha?'更新 ':'新增 ')+path.split('/').pop();
+  $('review').hidden=false;
+  $('cancel').textContent='仅本地保存';
+  const needsReview=Boolean(draft.unversioned && sha);
+  const updateConfirmation=()=>{
+    const blocked=needsReview && !$('checked').checked;
+    $('confirm').disabled=blocked;
+    $('confirm').textContent=blocked?'请先勾选确认':'提交到 GitHub';
+    $('confirm').title=blocked?'请核对 GitHub 原稿并勾选上方确认框':'将这份文件提交到 main';
+    const note=needsReview?(blocked?'尚未提交。':'已确认，可以提交。'):
+      (sha?'已核对 main 版本。':'这是新文件，提交后不会自动加入课程目录。');
+    statusText(draft.note+' '+note);
+  };
+  if(needsReview) {
+    $('legacy').hidden=false;
+    $('reference').append($('remote'));
+    $('checked').checked=false;
+    $('checked').onchange=updateConfirmation;
+  }
+  updateConfirmation();
+  $('confirm').hidden=false;
+  $('confirm').onclick=async e=>{
+    if(!e.isTrusted || $('confirm').disabled || (needsReview && !$('checked').checked))return;
+    const message=$('message').value.trim();
+    if(!message){$('message').focus();return;}
+    $('confirm').disabled=true;
+    $('cancel').disabled=true;
+    $('checked').disabled=true;
+    $('checked').onchange=null;
+    $('message').readOnly=true;
+    $('confirm').textContent='正在提交…';
+    $('confirm').setAttribute('aria-busy','true');
+    $('confirm').removeAttribute('title');
+    statusText('正在提交，请保留此窗口…');
+    try {
+      const result=await api('commit',{...base,content,message});
+      tell('committed',{path,sha:result.sha,commit:result.commit});
+      $('remote').hidden=false;
+      $('remote').href=repo+'commit/'+result.commit;
+      $('remote').textContent='查看此次提交';
+      statusText('已提交到 main。课程网站正在重新部署。');
+      const link=document.createElement('a');
+      link.href=repo+'actions/workflows/pages.yml';
+      link.textContent='查看网站发布进度';
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      $('actions').append(link);
+    }catch(error) {
+      statusText(error.message+' 请先核对仓库状态，浏览器副本已保留。',true);
+    }finally{
+      $('actions').before($('remote'));
+      $('confirm').removeAttribute('aria-busy');
+      $('cancel').disabled=false;
+      $('cancel').textContent='关闭';
+      $('confirm').hidden=true;
+      $('review').hidden=true;
+    }
+  };
+}
+run().catch(e=>statusText(e.message,true));

@@ -620,3 +620,22 @@ h1 {
   .intro-links a, .intro-guide-button, .lecture-actions a, .module-nav a { border: 1px solid ButtonText; }
   .intro-guide { border-color: ButtonText; }
 }
+
+.course-heading-line { display:flex; align-items:center; justify-content:space-between; gap:.65rem 1rem; flex-wrap:wrap; }
+.course-heading-line [data-teacher-menu] { margin-left:auto; }
+.course-heading-line .p4d-account { padding:0; color:inherit; }
+.course-heading-line .p4d-account span { max-width:55vw; }
+.course-heading-line .p4d-account button { padding:.38rem .85rem; border-color:currentColor; font-weight:600; }
+.hero .p4d-account button:hover { color:var(--ink); background:white; }
+.hero .p4d-account button:focus-visible { outline-color:var(--accent); }
+.lite-guide [hidden] { display:none!important; }
+.lite-guide-panel { scroll-margin-top:1rem; overflow-wrap:anywhere; }
+.lite-guide-panel h1 { font-size:2rem; }
+.lite-guide-panel h2 { scroll-margin-top:1rem; }
+.guide-faq dt { font-weight:650; margin-top:.9rem; }
+.guide-faq dd { margin:.2rem 0; color:var(--quiet); }
+.guide-compare tr > :not(:last-child) { padding-right:1rem; }
+a[aria-busy=true] { cursor:progress; }
+@container (max-width: 57rem) {
+  .intro-guide:has(a:nth-of-type(3)) { flex-basis:100%; padding:.75rem 0 0; border-left:none; border-top:2px solid #a18152; }
+}

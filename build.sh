@@ -16,3 +16,5 @@ python scripts/render_homepage.py
 
 # Keep direct-link drafts outside the book, search index and public Lab catalog.
 python scripts/prepare_preview.py
+
+python scripts/install_course_tools.py

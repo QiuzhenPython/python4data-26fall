@@ -1,0 +1,6 @@
+#p4d-notice {
+  position:fixed; right:18px; bottom:40px; z-index:10001; max-width:min(420px,85vw);
+  border-radius:7px; padding:11px 16px; background:#142942; color:white;
+  box-shadow:0 5px 18px #122e2530;
+  font:14px/1.6 -apple-system,"PingFang SC",system-ui,sans-serif;
+}

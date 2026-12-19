@@ -24,7 +24,7 @@ async function selectCourseVersion(config) {
 
   // Both the original course link and bookmarks from older releases work.
   const original = path.replace(/-v[0-9a-f]{12}\.ipynb$/, '.ipynb');
-  const current = versions.paths[original];
+  let current = versions.paths[original];
   if (typeof current !== 'string') return;
   // Legacy run links for deep learning now lead to the reading page.
   // Keep the underlying notebook for presentations and existing personal files.
@@ -34,6 +34,11 @@ async function selectCourseVersion(config) {
     window.location.replace(new URL('../../' + slug + '/', url));
     return;
   }
+  // A user explicitly selected a local RISE copy. The public catalog stays
+  // unchanged. Remove the one-time choice from the address bar.
+  const saved = url.searchParams.get('saved');
+  url.searchParams.delete('saved');
+  if (saved && saved.replace(/-v[0-9a-f]{12}\.ipynb$/, '.ipynb') === original) current = saved;
   // Lab removes "path" after opening a file. Keep a target for reloads and RISE.
   url.searchParams.set('lecture', current);
   url.searchParams.set('path', current);

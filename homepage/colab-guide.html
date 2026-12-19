@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#142942">
   <title>Colab 运行说明 · {{ title }}</title>
   <link rel="icon" type="image/png" href="../course-home-icon.png">
-  <link rel="stylesheet" href="../course-home.css?guide=5">
+  <link rel="stylesheet" href="../course-home.css?guide=6">
 </head>
 <body>
   {% set source = 'https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/' %}
@@ -17,18 +17,19 @@
       <h1>Colab 运行说明</h1>
       <a class="lite-guide-try" href="{{ lecture28 }}">打开 Lecture 28 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="lite-guide-intro">Google Colab 在云端运行 Python。你可以直接在浏览器中修改代码、训练模型、查看结果，无需在电脑上安装深度学习框架。</p>
-    <p class="lite-guide-storage"><strong>Colab 需要海外网络环境</strong>请确保网络能稳定访问 Google 服务。运行代码还需登录 Google 账号并连接云端运行时。若无法连接，可在本地 Jupyter Notebook 的 Python 环境中安装所需库，运行相应示例。</p>
+    <p class="lite-guide-intro">Google Colab 提供云端 Python 运行时，适用于深度学习框架实验。课程原稿和个人云端硬盘副本相互独立。</p>
+    <p class="lite-guide-storage"><strong>网络与账号要求</strong>请确保网络能稳定访问 Google 服务。运行代码还需登录 Google 账号并连接云端运行时。若无法连接，可在本地 Jupyter Notebook 的 Python 环境中安装所需库，运行相应示例。</p>
     <nav class="guide-nav" aria-label="说明目录">
       <a href="#compare">如何选择运行环境</a>
       <a href="#run">连接与运行</a>
-      <a href="#save">保存与更新</a>
+      <a href="#save">保存与备份</a>
+      <a href="#notebook-updates">版本检测</a>
       <a href="#slides">幻灯片放映</a>
     </nav>
 
     <section class="lite-guide-panel" aria-labelledby="compare">
       <h2 id="compare">如何选择运行环境</h2>
-      <p class="lite-guide-original">第 28、29 讲使用 TensorFlow、PyTorch、Keras 和 JAX 等深度学习框架。点击讲义标题可阅读内容，选择「Colab」可运行示例，选择「放映」可查看幻灯片。</p>
+      <p class="lite-guide-original">第 28、29 讲使用 TensorFlow、PyTorch、Keras 和 JAX 等深度学习框架。点击讲义标题可阅读内容，选择「Colab」可运行示例，选择「SlideShow」可查看幻灯片。</p>
       <table class="guide-compare" aria-labelledby="compare">
         <thead>
           <tr><th scope="col">JupyterLite · 在线运行</th><th scope="col">Colab · 云端运行</th></tr>
@@ -54,18 +55,27 @@
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="save">
-      <h2 id="save">保存与更新</h2>
+      <h2 id="save">保存与备份</h2>
       <ol>
         <li><strong>继续上次的练习。</strong>从 Google 云端硬盘打开自己的副本。运行时断开并被回收后，变量、临时上传的文件和额外安装的包会丢失。请提前将训练好的模型和所需数据另存到云端硬盘或本机。</li>
         <li><strong>下载本地备份。</strong>选择 <span lang="en">File → Download → Download .ipynb</span>。如需保留图表和训练结果，请确认保存设置中没有勾选省略代码单元输出。</li>
-        <li><strong>获取新版讲义。</strong>课程更新后，从首页重新点击「Colab」，再保存一份新副本。旧副本不会随课程更新，请对照迁移自己的代码和笔记。</li>
       </ol>
+    </section>
+
+    <section class="lite-guide-panel" id="notebook-updates" aria-labelledby="updates">
+      <h2 id="updates">课程入口的版本检测</h2>
+      <p>在同一浏览器中点击课程网站的 Colab 链接时，系统将当前已发布原稿与上次通过课程入口打开的版本比较。首次打开只记录版本。原稿更新后，系统会在跳转前提示选择。</p>
+      <ol>
+        <li><strong>在 Colab 打开新版</strong>　从课程仓库载入新原稿。另存一份到 Drive 后，可对照迁移原有代码和批注。</li>
+        <li><strong>继续使用个人副本</strong>　前往 Google Drive 按讲义名查找原文件。若已改名，请按自定义文件名搜索。按 <kbd>Esc</kbd> 可取消跳转。</li>
+      </ol>
+      <p class="lite-guide-note">课程网站仅记录版本号，不读取个人 Drive。直接打开 Drive 副本、Colab 书签或已打开的标签页时，不会触发课程网站的版本提示。检查更新请回到<a href="../#modules">课程首页</a>直接点击「Colab」。</p>
     </section>
 
     <section class="lite-guide-panel" aria-labelledby="slides">
       <h2 id="slides">幻灯片放映</h2>
-      <p class="lite-guide-original">课程首页的「放映」使用 JupyterLite 和 RISE Lite，按讲义预设的分页逐步显示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>后，用左右方向键翻页，按 <kbd>Esc</kbd> 返回讲义。放映中可以运行 NumPy 练习，深度学习示例请在 Colab 或本地运行。</p>
-      <p class="lite-guide-original">要边放映边运行深度学习代码，可在 Colab 中选择 <strong lang="en">View → Start slideshow from beginning</strong>，或直接<a href="{{ lecture28 }}#slideshowMode=true">用 Colab 放映第 28 讲</a>。Colab 通常将每个单元单独显示为一页，分页和逐步显示效果可能与课程首页的「放映」不同。</p>
+      <p class="lite-guide-original">课程首页的「SlideShow」使用 JupyterLite 和 RISE Lite，按讲义预设的分页逐步显示内容。打开<a href="../lite/lab/index.html?path=lecture-28.ipynb&amp;presentation=1">第 28 讲放映页</a>后，用左右方向键翻页，按 <kbd>Esc</kbd> 返回讲义。放映中可以运行 NumPy 练习，深度学习示例请在 Colab 或本地运行。</p>
+      <p class="lite-guide-original">要边放映边运行深度学习代码，可在 Colab 中选择 <strong lang="en">View → Start slideshow from beginning</strong>，或直接<a href="{{ lecture28 }}#slideshowMode=true">用 Colab 放映第 28 讲</a>。Colab 通常将每个单元单独显示为一页，分页和逐步显示效果可能与课程首页的「SlideShow」不同。</p>
     </section>
   </main>
 </body>

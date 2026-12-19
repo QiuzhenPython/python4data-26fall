@@ -15,19 +15,32 @@
       <h1>JupyterLite 运行说明</h1>
       <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb">打开 Lecture 02 <span aria-hidden="true">→</span></a>
     </div>
-    <p class="lite-guide-intro">JupyterLite 在浏览器中运行 Python。保存操作仅更新当前浏览器中的个人副本，不影响课程发布版，也不会同步到其他设备。</p>
+    <p class="lite-guide-intro">JupyterLite 在浏览器中运行 Python，无需登录。个人副本保存在当前设备的浏览器中，不会同步到其他设备。</p>
     <nav class="guide-nav" aria-label="说明目录">
-      <a href="#notebook-updates">运行与版本更新</a>
+      <a href="#run">运行与保存</a>
+      <a href="#notebook-updates">自动检测更新</a>
       <a href="#find-exercise">查找历史版本</a>
       <a href="#backup-exercise">导出备份</a>
       <a href="#delete-old-notebook">删除旧副本</a>
     </nav>
 
+    <section class="lite-guide-panel" aria-labelledby="run">
+      <h2 id="run">运行与保存</h2>
+      <ol>
+        <li>在<a href="../#modules">课程首页</a>选择「JupyterLite」，或在阅读页选择「在线运行」。如需选择内核，使用 <strong>Python (Pyodide)</strong>。待内核状态为 <strong>Idle</strong>，按 <kbd>Shift</kbd> + <kbd>Enter</kbd> 运行当前单元格。</li>
+        <li>按 <kbd>⌘</kbd> + <kbd>S</kbd>（macOS）或 <kbd>Ctrl</kbd> + <kbd>S</kbd>（Windows、Linux），也可点击工具栏保存图标。保存和自动保存只更新当前浏览器中的个人副本。</li>
+        <li>「SlideShow」与在线运行共用同一份课程 Notebook。使用方向键翻页，按 <kbd>Esc</kbd> 退出放映。深度学习框架示例请使用 <a href="../colab-guide/">Colab</a> 或配置好依赖的本地 Python 环境。</li>
+      </ol>
+      <p class="lite-guide-note">重启内核会清除内存中的变量。请按依赖顺序重新运行代码。更换设备、浏览器或清除站点数据前，请先<a href="#backup-exercise">导出备份</a>。</p>
+    </section>
     <section class="lite-guide-panel" id="notebook-updates" aria-labelledby="lite-guide-use">
-      <h2 id="lite-guide-use">运行与版本更新</h2>
-      <p class="lite-guide-original">从<a href="../#modules">课程首页</a>或讲义阅读页选择「在线运行」。内核就绪后，选中代码单元，按 <kbd>Shift</kbd>&nbsp;+&nbsp;<kbd>Enter</kbd> 执行并移至下一单元。「放映」与「在线运行」使用同一版本。第 28、29 讲的代码请在 <a href="../colab-guide/">Colab</a> 或已安装所需库的本地 Jupyter Notebook 中运行。</p>
-      <p class="lite-guide-storage"><strong>各讲独立更新</strong>课程链接始终指向该讲的最新发布版本。若版本号未变，JupyterLite 优先打开已保存的个人副本。更新首页或其他讲义不会改变当前讲义的版本号。</p>
-      <p class="lite-guide-original">新版本发布后，已打开的标签页仍保留原内容。请先通过 <strong>File → Save Notebook</strong> 保存修改，再从课程页重新打开讲义。新旧版本相互独立，个人修改需手动迁移。</p>
+      <h2 id="lite-guide-use">自动检测讲义更新</h2>
+      <p class="lite-guide-original">联网从课程链接打开讲义或放映页时，系统会核对该讲的发布版本。若当前浏览器保留着旧版，窗口会列出对应的本地文件名。首次使用或版本一致时直接打开。</p>
+      <ol>
+        <li><strong>打开最新版</strong>　使用新版本的文件名。旧版及其批注、代码和输出仍在原目录中，修改需自行迁移。</li>
+        <li><strong>继续使用本地副本</strong>　打开提示中列出的原文件。下次从课程入口重新打开时，若仍有版本差异，可再次选择。</li>
+      </ol>
+      <p class="lite-guide-storage"><strong>版本检测按讲义独立进行</strong>编辑个人副本、运行代码或更新其他讲义不会改变本讲的发布版本。已经打开的标签页不会自动替换内容。需要检查更新时，先保存，再从课程首页重新打开。</p>
 
       <fieldset class="guide-example">
         <legend>示例 · Lecture 25 更新后的文件列表</legend>
@@ -57,7 +70,7 @@
     <section class="lite-guide-panel" aria-labelledby="find-exercise">
       <h2 id="find-exercise">查找历史版本</h2>
       <ol>
-        <li><strong>确认当前版本。</strong>通过课程链接打开讲义，查看标签中的文件名。<code>-v</code> 后的字符由文件内容生成，仅用于区分版本，不能据此判断时间先后。</li>
+        <li><strong>确认当前版本。</strong>从课程入口打开讲义，若有更新提示，选择「打开最新版」，再查看标签中的文件名。<code>-v</code> 后的字符由文件内容生成，仅用于区分版本，不能据此判断时间先后。</li>
         <li><strong>按讲次筛选。</strong>在原设备和浏览器中，点击左侧文件栏的筛选图标，输入 <code>lecture-25</code>。如有同名目录，请先进入该目录。拖宽侧栏可查看完整文件名。</li>
         <li><strong>核对个人修改。</strong>双击其他版本，检查代码、输出和批注。启用版本号前保存的副本可能仍使用原文件名，如 <code>lecture-25.ipynb</code>。</li>
       </ol>
@@ -77,7 +90,7 @@
     </section>
 
     <section class="lite-guide-panel" id="delete-old-notebook" aria-labelledby="delete-old-title">
-      <h2 id="delete-old-title">删除旧版 Notebook 副本</h2>
+      <h2 id="delete-old-title">清理旧版副本（可选）</h2>
       <p class="lite-guide-original">以下以 Lecture 25 为例，保留 <code>v7715…</code>，删除 <code>v93ff…</code>。版本号以实际文件为准。点击截图可查看大图。</p>
       <p class="lite-guide-note"><strong>删除操作不可撤销。</strong>请先<a href="#backup-exercise">导出备份</a>。清理单个文件时，请勿使用 <span lang="en">Clear Browser Data</span>，以免移除其他练习。</p>
       <ol class="guide-delete-steps">

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教师授权 · Python for Data and Computation</title>
+  <link rel="stylesheet" href="./course-home.css">
+</head>
+<body>
+  <main class="wrap lite-guide">
+    <h1>教师登录</h1>
+    <p id="result">正在确认本次授权…</p>
+    <p><a href="./">返回课程首页</a></p>
+  </main>
+  <script type="module">
+    const data = new URLSearchParams(location.hash.slice(1));
+    history.replaceState(null, '', location.pathname);
+    const prefix = 'python4data-26fall/';
+    const nonce = data.get('nonce');
+    const login = data.get('login');
+    const exp = Number(data.get('exp'));
+    const result = document.getElementById('result');
+    const now = Date.now();
+    try {
+      const created = Number(localStorage.getItem(prefix + 'request/' + nonce));
+      if (!nonce || !created || now - created > 600000 || !/^[a-zA-Z0-9-]{1,39}$/.test(login || '') ||
+          !(exp*1000 > now && exp*1000 < now + 9*3600000)) throw new Error();
+      localStorage.removeItem(prefix + 'request/' + nonce);
+      // UI status only. The Worker has the host-only cookie and rechecks GitHub.
+      localStorage.setItem(prefix + 'teacher', JSON.stringify({login,exp}));
+      result.textContent = login + ' 已完成授权。可以关闭此窗口，回到原讲义。';
+      window.close();
+    } catch {
+      result.textContent = '未能匹配本次登录。请回到课程页，在允许本地存储的同一浏览器重新登录。';
+    }
+  </script>
+</body>
+</html>
