@@ -7,15 +7,30 @@
   <meta name="description" content="{{ introduction|striptags }}">
   <title>{{ title }} · {{ department }}</title>
   <link rel="icon" type="image/png" href="course-home-icon.png">
-  <link rel="stylesheet" href="course-home.css?guide=6">
+  <link rel="stylesheet" href="course-home.css?guide=7">
 </head>
 <body id="top">
   <a class="skip-link" href="#modules">跳到课程模块</a>
   <header class="hero">
     <div class="wrap hero-content">
-      <div class="course-heading-line">
-        <p class="course-meta"><strong><span lang="en">{{ teacher }}</span>  ·  {{ department }}  ·  {{ semester }}</strong></p>
-        <div data-teacher-menu></div>
+      <div class="course-meta">
+        <div class="course-author" data-teacher-byline>
+          <button class="author-name" type="button" aria-label="{{ teacher }}，教师登录" disabled>
+            <span lang="en">{{ teacher }}</span>
+          </button>
+          <div class="author-menu" id="teacher-account" role="group" aria-label="教师账号" hidden>
+            <div class="author-details">
+              <div>教师模式</div>
+              <div>GitHub · <strong data-teacher-user></strong></div>
+            </div>
+            <button type="button" class="author-logout">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></svg>
+              退出教师模式
+            </button>
+          </div>
+        </div>
+        <span>{{ department }}</span>
+        <span class="course-term">{{ semester }}</span>
       </div>
       <h1>{{ title }}</h1>
       <p class="course-intro">{{ introduction }}</p>

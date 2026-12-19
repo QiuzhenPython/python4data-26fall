@@ -71,6 +71,52 @@ export function openPublisher(makeDraft, committed) {
   });
   return true;
 }
+// The homepage uses the course byline. The guide and editor keep the account bar.
+function bindByline(host) {
+  const name = host.querySelector('.author-name');
+  const author = name.textContent.trim();
+  const panel = host.querySelector('.author-menu');
+  const account = panel.querySelector('[data-teacher-user]');
+  const leave = panel.querySelector('.author-logout');
+  function expand(open) {
+    panel.hidden = !open;
+    name.setAttribute('aria-expanded', String(open));
+  }
+  function dismiss(event) {
+    if (!panel.hidden && !host.contains(event.target)) expand(false);
+  }
+  document.addEventListener('click', dismiss);
+  document.addEventListener('focusin', dismiss);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      event.preventDefault();
+      expand(false);
+      name.focus();
+    }
+  });
+  leave.addEventListener('click', () => {
+    expand(false);
+    name.focus();
+    logout();
+  });
+  name.disabled = false;
+  return user => {
+    if (panel.contains(document.activeElement)) name.focus();
+    expand(false);
+    account.textContent = user ? '@' + user.login : '';
+    name.setAttribute('aria-label', author + (user ? '，教师模式，查看账号和退出选项' : '，教师登录'));
+    if (user) {
+      name.setAttribute('aria-controls', panel.id);
+      name.onclick = () => expand(panel.hidden);
+    } else {
+      name.removeAttribute('aria-expanded');
+      name.removeAttribute('aria-controls');
+      name.onclick = login;
+    }
+  };
+}
+const byline = document.querySelector('[data-teacher-byline]');
+const renderByline = byline && bindByline(byline);
 const bar = document.createElement('span');
 bar.className = 'p4d-account';
 bar.lang = 'zh-CN';
@@ -88,12 +134,13 @@ function render() {
     if (!user && view.isConnected) slot.content.append(view);
   }
   if (loginHint) loginHint.hidden = !!user;
+  if (user) expiry = setTimeout(render, Math.min(user.exp*1000-Date.now()+100, 28801000));
+  if (renderByline) return renderByline(user);
   bar.replaceChildren();
   if (user) {
     const label = document.createElement('span');
     label.textContent = '教师模式 · ' + user.login;
     bar.append(label);
-    expiry = setTimeout(render, Math.min(user.exp*1000-Date.now()+100, 28801000));
   }
   const button = document.createElement('button');
   button.type = 'button';
@@ -112,7 +159,7 @@ function mount() {
   return false;
 }
 render();
-if (!mount()) {
+if (!renderByline && !mount()) {
   bar.classList.add('p4d-floating');
   document.body.append(bar);
   const observer = new MutationObserver(()=>{ if(mount())observer.disconnect(); });
