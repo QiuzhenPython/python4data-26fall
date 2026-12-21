@@ -246,7 +246,7 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
 ## Module 5 · Python for Deep Learning
 
-认识 TensorFlow、PyTorch、Keras 和 JAX，通过分类与回归案例练习训练和评估深度学习模型，并用卷积神经网络完成图像分类。
+认识 TensorFlow、PyTorch、Keras 和 JAX，通过分类与回归案例练习训练和评估深度学习模型；进一步用卷积神经网络完成图像分类，并用词袋模型与 BiLSTM 完成文本分类。
 
 ### Lecture 28 · Introduction to Deep Learning Frameworks
 
@@ -271,3 +271,11 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 - [阅读讲义](lectures/lecture-30.ipynb)
 - [在 Colab 运行完整 CNN 示例]({{run:lecture-30}})
 - [幻灯片放映]({{slides:lecture-30}})
+
+### Lecture 31 · Text Classification
+
+本讲以 IMDb 影评为例，介绍文本清洗、词袋与 bigram、词嵌入和 BiLSTM 文本分类，并比较模型表现、分析预测错误。
+
+- [阅读讲义](lectures/lecture-31.ipynb)
+- [在 Colab 运行完整文本分类示例]({{run:lecture-31}})
+- [幻灯片放映]({{slides:lecture-31}})

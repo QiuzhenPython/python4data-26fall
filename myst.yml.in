@@ -72,6 +72,8 @@ project:
           title: Lecture 29 · Classification and Regression with Keras
         - file: lectures/lecture-30.ipynb
           title: Lecture 30 · Image Classification with Convolutional Neural Networks (ConvNets)
+        - file: lectures/lecture-31.ipynb
+          title: Lecture 31 · Text Classification
 site:
   template: book-theme
   options:

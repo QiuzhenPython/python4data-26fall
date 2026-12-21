@@ -43,6 +43,7 @@ LECTURES = (
     ('lecture-28', 'Lecture 28 · Introduction to Deep Learning Frameworks'),
     ('lecture-29', 'Lecture 29 · Classification and Regression with Keras'),
     ('lecture-30', 'Lecture 30 · Image Classification with Convolutional Neural Networks (ConvNets)'),
+    ('lecture-31', 'Lecture 31 · Text Classification'),
 )
 
 

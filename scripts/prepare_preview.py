@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_build' / 'html'
 LITE = OUTPUT / 'lite'
 PREVIEWS = {
-    # Lecture 30 is now public; this entry only serves its classroom archive.
+    # Lectures 30 and 31 are public; these entries only serve their classroom data.
     'lecture-30': [('lecture30_cats_dogs_4x.zip', '课堂数据')],
     'lecture-31': [('pg2701.txt', '《白鲸》'), ('aclImdb_v1.tar.gz', 'IMDb')],
 }
