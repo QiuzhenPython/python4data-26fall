@@ -246,7 +246,7 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 
 ## Module 5 · Python for Deep Learning
 
-认识 TensorFlow、PyTorch、Keras 和 JAX，通过分类与回归案例练习训练和评估深度学习模型。
+认识 TensorFlow、PyTorch、Keras 和 JAX，通过分类与回归案例练习训练和评估深度学习模型，并用卷积神经网络完成图像分类。
 
 ### Lecture 28 · Introduction to Deep Learning Frameworks
 
@@ -263,3 +263,11 @@ Lecture 0 介绍课程目标、授课安排、考核方式和学习资源。
 - [阅读讲义](lectures/lecture-29.ipynb)
 - [在 Colab 运行完整 Keras 示例]({{run:lecture-29}})
 - [幻灯片放映]({{slides:lecture-29}})
+
+### Lecture 30 · Image Classification with Convolutional Neural Networks (ConvNets)
+
+本讲从 MNIST 卷积网络入手，在猫狗图像数据集上训练 ConvNet、观察过拟合，并用数据增强、Dropout 和迁移学习改进模型。
+
+- [阅读讲义](lectures/lecture-30.ipynb)
+- [在 Colab 运行完整 CNN 示例]({{run:lecture-30}})
+- [幻灯片放映]({{slides:lecture-30}})
