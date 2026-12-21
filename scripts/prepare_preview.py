@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / '_build' / 'html'
 LITE = OUTPUT / 'lite'
 PREVIEWS = {
-    'lecture-30': [('lecture30_cats_dogs.zip', '课堂数据')],
+    'lecture-30': [('lecture30_cats_dogs_4x.zip', '课堂数据')],
     'lecture-31': [('pg2701.txt', '《白鲸》'), ('aclImdb_v1.tar.gz', 'IMDb')],
 }
 IMDB_SHA256 = 'c40f74a18d3b61f90feba1e17730e0d38e8b97c05fde7008942e91923d1658fe'
