@@ -1,6 +1,15 @@
-# Python 课程网站本地试点
+# Python4Data · 2026 年秋季
 
-Jupyter Book 2 提供课程首页、Lecture 02–04 和 Lecture 06–29 的阅读页。Lecture 24 分为两篇。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，讲义开头提供运行和放映入口。第 28、29 讲使用 Colab 运行，其余讲义可在 JupyterLite 中运行。
+## 维护与教师发布
+
+主仓库为 [QiuzhenCourse/python4data-26fall](https://github.com/QiuzhenCourse/python4data-26fall)，日常维护、网站改版和直接编辑讲义均在其 `main` 分支完成。[课程网站](https://qiuzhencourse.github.io/python4data-26fall/) 从这里发布。
+
+- 教师在 JupyterLite 确认提交后，原有 GitHub App 仍仅写入 [QiuzhenPython/python4data-26fall](https://github.com/QiuzhenPython/python4data-26fall/commits/main/)。从主站点击教师登录会打开原站，请在新标签页登录并编辑。Colab 保存到 GitHub 时选择主仓库。
+- 两站分别定时拉取对方的公开教学文件，每 15 分钟安排一次，GitHub 可能延迟。范围为已有的 lecture Notebook（含分篇）。不合并分支，不同步工作流、构建程序、首页或教师服务，不传递浏览器草稿。各站只用本仓库的临时令牌写入。
+- 每次同步比较当前文件与 `.github/publication-versions.json` 中最近一次两边一致的版本。首次运行只记录已相同的文件。单边更新由另一边接收，原稿按字节复制。有内容更新时同一次运行会构建并发布。两边修改同一文件或单边删除时暂停，请核对两个版本，将确认的文件保存为两边相同的内容后重新运行。不要手工改版本记录。
+- 需要立即取回教师提交时，打开[主站 Actions](https://github.com/QiuzhenCourse/python4data-26fall/actions/workflows/pages.yml)，选择 **Run workflow** 和 **main**。主仓库直接更新后如需立即在教师窗口继续编辑，可在[教师端 Actions](https://github.com/QiuzhenPython/python4data-26fall/actions/workflows/pages.yml) 做同样操作。取消勾选 **Rebuild Pages** 可在无文件更新时跳过构建。
+
+Jupyter Book 2 提供课程首页、Lecture 02–04 和 Lecture 06–31 的阅读页。Lecture 24 分为两篇。左侧课程导航列出两级讲义标题。点击标题可跳到对应章节，讲义开头提供运行和放映入口。第 28–31 讲使用 Colab 运行，其余讲义可在 JupyterLite 中运行。
 
 ## 本地预览
 
@@ -73,7 +82,7 @@ Colab 直接读取 GitHub 上的讲义。讲义插图使用课程网站的完整
 
 ## 教师发布与版本检查
 
-点击首页左上角的教师姓名，通过独立的 Python4Data Teacher GitHub App 登录。授权后显示教师指南，姓名旁出现下拉箭头。再次点击姓名可核对账号并退出教师模式。课程站点仅保存界面状态，Worker 独立验证会话、安装范围、仓库编号、写入权限和源文件版本。教师指南在静态仓库中可见，不应包含秘密。
+从主站点击教师姓名进入原站，再点击教师姓名，通过独立的 Python4Data Teacher GitHub App 登录。授权后显示教师指南，姓名旁出现下拉箭头。再次点击姓名可核对账号并退出教师模式。课程站点仅保存界面状态，Worker 独立验证会话、安装范围、仓库编号、写入权限和源文件版本。教师指南在静态仓库中可见，不应包含秘密。
 
 - JupyterLite 通过保存快捷键预览提交，工具栏和自动保存仅更新本地。发布限已有课程讲义。第 24 讲跨篇链接、目录、附件和内核设置在提交前转换为源文件格式。
 - 构建后由 scripts/install_course_tools.py 向各自的版本清单添加原稿标识，不改动原有版本化文件。预览清单不合并进公开目录。讲义更新后各版仍独立存储。

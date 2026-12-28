@@ -55,7 +55,7 @@ function restoreNavigation(nb,entry) {
   for (const cell of markdown) {
     let src=lines(cell.source);
     if (entry.otherPart) {
-      src=src.replace(/https:\/\/qiuzhenpython\.github\.io\/python4data-26fall\/lite\/lab\/index\.html\?path=lecture-24-part-[12]\.ipynb&section=sec[12]/g,entry.otherPart);
+      src=src.replace(/https:\/\/qiuzhen(?:python|course)\.github\.io\/python4data-26fall\/lite\/lab\/index\.html\?path=lecture-24-part-[12]\.ipynb&section=sec[12]/g,entry.otherPart);
     }
     cell.source=src.replace(/\]\(#([\w-]+)\)/g,(whole,key)=>{
       const target=anchors.get(key);
@@ -82,7 +82,7 @@ export async function prepareNotebook(nb,entry) {
     if(cell.cell_type!=='markdown')continue;
     const src=lines(cell.source);
     if(src.includes('](attachment:'))throw new Error('新增配图需先发布为课程 HTTPS 图片并保留原图附件，以便 Colab 读取。已保留本地修改。');
-    for(const m of src.matchAll(/(?:!\[[^\n]*?\]\(\s*<?|<img\b[^>]*?\bsrc=["'])(https:\/\/qiuzhenpython\.github\.io\/python4data-26fall\/lite\/files\/assets\/([\w.%-]+))/g)){
+    for(const m of src.matchAll(/(?:!\[[^\n]*?\]\(\s*<?|<img\b[^>]*?\bsrc=["'])(https:\/\/qiuzhen(?:python|course)\.github\.io\/python4data-26fall\/lite\/files\/assets\/([\w.%-]+))/g)){
       const name=m[2];
       if(!Object.hasOwn(entry.images,name))throw new Error('请核对配图 '+name+'，当前仅支持已发布的课程配图。');
       if(!images.has(name))images.set(name,getImage(name,entry.images[name]));

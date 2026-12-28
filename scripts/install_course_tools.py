@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 from shutil import copyfile
 
-from notebook_protection import IMAGE_URL, IMAGE_FORMATS
+from notebook_protection import IMAGE_PATTERN, IMAGE_FORMATS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / '_build/html'
@@ -35,7 +35,7 @@ def add_sources(manifest):
         payload = (LITE / 'files' / version).read_bytes()
         assert version.endswith('-v' + sha256(payload).hexdigest()[:12] + '.ipynb')
         images = {}
-        for filename in set(re.findall(re.escape(IMAGE_URL) + r'([\w.%-]+)', payload.decode())):
+        for filename in set(re.findall(IMAGE_PATTERN + r'([\w.%-]+)', payload.decode())):
             asset = LITE / 'files/assets' / filename
             if not asset.is_file() or asset.suffix not in IMAGE_FORMATS.values():
                 continue
@@ -45,7 +45,7 @@ def add_sources(manifest):
                  'kernel': {k: meta[k] for k in ('kernelspec', 'language_info') if k in meta},
                  'images': images}
         if name.startswith('lecture-24-part-'):
-            link = re.search(r'https://colab\.research\.google\.com/github/QiuzhenPython/'
+            link = re.search(r'https://colab\.research\.google\.com/github/Qiuzhen(?:Python|Course)/'
                              r'python4data-26fall/blob/main/source/lecture-24-part-[12]\.ipynb#scrollTo=[\w-]+',
                              ''.join(nb['cells'][0]['source']))
             if link:

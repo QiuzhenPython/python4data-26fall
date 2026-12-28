@@ -1,7 +1,7 @@
 // A course launch records a public source revision, never a Drive document.
 // Colab/Drive credentials and personal notebooks are outside the course site.
 const root=new URL('.',import.meta.url);
-const repo='/github/QiuzhenPython/python4data-26fall/blob/main/source/';
+const repo='/github/QiuzhenCourse/python4data-26fall/blob/main/source/';
 const prefix='python4data-26fall/colab/';
 const preview=location.pathname.match(/\/(lecture-\d\d)\/(?:index\.html)?$/)?.[1];
 const pattern=/^lecture-\d\d(?:-part-\d+)?\.ipynb$/;

@@ -11,7 +11,7 @@ NUMPY_CELLS = {
 
 
 def colab_url(slug):
-    return f'https://colab.research.google.com/github/QiuzhenPython/python4data-26fall/blob/main/source/{slug}.ipynb'
+    return f'https://colab.research.google.com/github/QiuzhenCourse/python4data-26fall/blob/main/source/{slug}.ipynb'
 
 
 def configure_presentation(notebook, slug):

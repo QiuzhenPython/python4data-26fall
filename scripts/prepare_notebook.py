@@ -141,7 +141,7 @@ def prepare_lecture(demo, slug, title, web_root, run_url, presentation_url, brow
     if slug in ('lecture-24-part-1', 'lecture-24-part-2'):
         part = '2' if slug.endswith('1') else '1'
         other = f'lecture-24-part-{part}'
-        remote = (r'https://colab\.research\.google\.com/github/QiuzhenPython/python4data-26fall/'
+        remote = (r'https://colab\.research\.google\.com/github/Qiuzhen(?:Python|Course)/python4data-26fall/'
                   rf'blob/main/source/{other}\.ipynb#scrollTo=[\w-]+')
         section = f'sec{part}'
         label = section if part == '1' else f'{other}-{section}'

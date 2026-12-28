@@ -27,13 +27,13 @@
           <h1>教师使用指南</h1>
           <a class="lite-guide-try" href="../lite/lab/index.html?path=lecture-02.ipynb" target="_blank" rel="noopener">打开 Lecture 02 →</a>
         </div>
-        <p class="lite-guide-intro">讲义原稿位于 <strong>QiuzhenPython/python4data-26fall</strong> 的 <strong>main</strong> 分支。提交后，GitHub Actions 自动构建阅读页、在线 Notebook 和幻灯片。</p>
+        <p class="lite-guide-intro">主站从 <strong>QiuzhenCourse/python4data-26fall</strong> 的 <strong>main</strong> 分支发布。JupyterLite 的教师提交先写入 <strong>QiuzhenPython</strong>，主站收到更新后自动构建阅读页、在线 Notebook 和幻灯片。</p>
         <nav class="guide-nav" aria-label="教师指南目录">
           <a href="#login">教师授权</a><a href="#lite">JupyterLite</a><a href="#colab">Colab</a><a href="#publish">发布核验</a><a href="#help">异常处理</a>
         </nav>
         <section class="lite-guide-panel" id="login">
           <h2>教师登录与保存权限</h2>
-          <p>点击课程首页左上角的 <strong>{{ teacher }}</strong>，或在 JupyterLite 右上角点击「教师登录」。允许弹窗，在 GitHub 授权 <strong>Python4Data Teacher</strong>。仅有本仓库写入权限的账号可以发布。</p>
+          <p>点击课程首页左上角的 <strong>{{ teacher }}</strong>，或在 JupyterLite 右上角点击「教师登录」。从主站进入时，请在打开的原站标签页再次点击登录，在该标签页完成编辑与提交。允许弹窗，在 GitHub 授权 <strong>Python4Data Teacher</strong>。仅有教师端仓库写入权限的账号可以发布。</p>
           <p>登录后，首页姓名会显示浅色背景和下拉箭头。再次点击姓名即可核对 GitHub 账号，选择「退出教师模式」即可退出。点击菜单外部或按 Esc 可收起菜单。</p>
           <table class="guide-compare">
             <thead><tr><th scope="col">JupyterLite</th><th scope="col">Google Colab</th></tr></thead>
@@ -60,15 +60,15 @@
           <ol>
             <li>从课程入口打开最新原稿，使用 Google 账号连接运行时。深度学习框架示例请在 Colab 或本地运行。若原稿已有更新，先合并个人副本中的修改。</li>
             <li>选择 <strong>File → Save a copy in GitHub</strong>。按提示授权 Colab 访问 GitHub。课程网站的登录状态不授予 Colab 写入权限。</li>
-            <li>明确选择 <code>QiuzhenPython/python4data-26fall</code>、<code>main</code> 和原路径，例如 <code>source/lecture-28.ipynb</code>。核对输出保存选项，避免插入额外的 Colab 徽标单元格。提交前确认原稿没有被其他人更新。</li>
+            <li>明确选择 <code>QiuzhenCourse/python4data-26fall</code>、<code>main</code> 和原路径，例如 <code>source/lecture-28.ipynb</code>。核对输出保存选项，避免插入额外的 Colab 徽标单元格。提交前确认原稿没有被其他人更新。</li>
           </ol>
           <p class="lite-guide-note">Colab 的快捷键取决于当前文件来源，建议使用文件菜单。若无课程仓库选项，请检查 GitHub 账号与组织授权。保留目录中的 <code>#scrollTo</code>、锚点和原始图片链接。构建时会尝试恢复缺失的分页与图片，发布后仍需核验。</p>
         </section>
         <section class="lite-guide-panel" id="publish">
           <h2>确认网站更新</h2>
           <ol>
-            <li>在<a href="https://github.com/QiuzhenPython/python4data-26fall/commits/main/" target="_blank" rel="noopener">提交记录</a>中核对提交说明、文件路径和修改内容。</li>
-            <li>在<a href="https://github.com/QiuzhenPython/python4data-26fall/actions/workflows/pages.yml" target="_blank" rel="noopener">GitHub Actions 发布记录</a>中找到对应提交，等待 <strong>build</strong> 和 <strong>deploy</strong> 均成功。</li>
+            <li>核对<a href="https://github.com/QiuzhenPython/python4data-26fall/commits/main/" target="_blank" rel="noopener">JupyterLite 提交</a>或<a href="https://github.com/QiuzhenCourse/python4data-26fall/commits/main/" target="_blank" rel="noopener">Colab 提交</a>。主站每 15 分钟安排一次同步，GitHub 可能延迟。</li>
+            <li>在<a href="https://github.com/QiuzhenCourse/python4data-26fall/actions/workflows/pages.yml" target="_blank" rel="noopener">GitHub Actions 发布记录</a>中查看收到更新的 <strong>sync</strong> 任务或主仓库的直接提交，等待 <strong>build</strong> 和 <strong>deploy</strong> 均成功。</li>
             <li>从<a href="../#modules" target="_blank" rel="noopener">课程首页</a>检查阅读页、运行入口和 SlideShow。建议使用新浏览器窗口或无痕窗口核对发布版，特别检查跨篇跳转和输出。</li>
           </ol>
           <p class="lite-guide-note">JupyterLite 按讲次保留各版本文件。Colab 在课程链接跳转前比较原稿版本，无法检查私人 Drive 文件。参阅<a href="../jupyterlite-guide/#notebook-updates">浏览器副本说明</a>和<a href="../colab-guide/#notebook-updates">Colab 版本检测</a>。</p>
